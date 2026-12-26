@@ -1,15 +1,16 @@
 import React from 'react';
-import { useNavStore } from '../../store/useNavStore';
+import { useNavStore, CameraViewMode } from '../../store/useNavStore';
 import { floors } from '../../data/building';
-import { 
-  Layers, 
-  Eye, 
-  EyeOff, 
-  Maximize2, 
-  Compass, 
-  MapPin, 
+import {
+  Layers,
+  Eye,
+  EyeOff,
+  Compass,
   Sliders,
-  RotateCcw
+  RotateCcw,
+  Footprints,
+  Map as MapIcon,
+  Box,
 } from 'lucide-react';
 
 interface SceneControlsProps {
@@ -32,18 +33,25 @@ export const SceneControls: React.FC<SceneControlsProps> = ({
     setIsolateFloor,
     explode,
     setExplode,
+    cameraViewMode,
+    setCameraViewMode,
     route,
   } = useNavStore();
 
+  const viewModes: Array<{ id: CameraViewMode; label: string; icon: any; disabled?: boolean }> = [
+    { id: 'first-person', label: '1st Person', icon: Footprints, disabled: !route },
+    { id: 'overhead', label: 'Overhead', icon: Compass },
+    { id: 'orbit-3d', label: '3D Orbit', icon: Box },
+    { id: '2d-plan', label: '2D Plan', icon: MapIcon },
+  ];
+
   return (
     <div className="absolute top-4 right-4 z-20 flex flex-col gap-2 pointer-events-none">
-      {/* Blueprint Control Panel */}
-      <div className="blueprint-card rounded-xl p-3 shadow-2xl pointer-events-auto backdrop-blur-md flex flex-col gap-3 min-w-[220px]">
-        {/* Header */}
+      <div className="blueprint-card rounded-xl p-3 shadow-2xl pointer-events-auto backdrop-blur-md flex flex-col gap-3 min-w-[235px]">
         <div className="flex items-center justify-between border-b border-cyan/20 pb-2">
           <div className="flex items-center gap-1.5 text-xs font-mono text-cyan tracking-wider uppercase">
             <Sliders className="w-3.5 h-3.5 text-cyan animate-pulse" />
-            <span>3D Visualizer</span>
+            <span>Map & Camera</span>
           </div>
           {onToggle2DMode && (
             <button
@@ -54,16 +62,40 @@ export const SceneControls: React.FC<SceneControlsProps> = ({
                   : 'bg-navy-800 text-slate-300 border-slate-700 hover:border-cyan/50'
               }`}
             >
-              {is2DMode ? '2D BLUEPRINT' : '3D HOLOGRAM'}
+              {is2DMode ? '2D PLAN' : '3D LIVE'}
             </button>
           )}
+        </div>
+
+        {/* 4 View Modes Switcher */}
+        <div className="grid grid-cols-2 gap-1">
+          {viewModes.map((vm) => {
+            const Icon = vm.icon;
+            const active = cameraViewMode === vm.id;
+            return (
+              <button
+                key={vm.id}
+                disabled={vm.disabled}
+                onClick={() => setCameraViewMode(vm.id)}
+                className={`flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg text-[10px] font-mono border transition-all disabled:opacity-40 disabled:cursor-not-allowed ${
+                  active
+                    ? 'bg-gradient-to-r from-blue-600 to-violet-600 text-white border-cyan-300 font-bold shadow-md'
+                    : 'bg-navy-800/80 text-slate-300 border-slate-700 hover:border-cyan/50'
+                }`}
+                title={vm.disabled ? 'Select a destination route first to walk in First-Person' : vm.label}
+              >
+                <Icon className="w-3 h-3" />
+                <span>{vm.label}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Floor Selection Strip */}
         <div>
           <label className="text-[11px] font-mono text-slate-400 mb-1 flex items-center justify-between">
             <span>FLOOR LEVEL</span>
-            <span className="text-cyan font-bold">F{selectedFloor}</span>
+            <span className="text-cyan font-bold">{selectedFloor === 0 ? 'Ground' : `Floor ${selectedFloor}`}</span>
           </label>
           <div className="grid grid-cols-7 gap-1">
             {floors.map((f) => (
@@ -85,7 +117,6 @@ export const SceneControls: React.FC<SceneControlsProps> = ({
 
         {!is2DMode && (
           <>
-            {/* Explode Slider */}
             <div>
               <div className="flex justify-between items-center text-[11px] font-mono text-slate-400 mb-1">
                 <span className="flex items-center gap-1">
@@ -105,14 +136,9 @@ export const SceneControls: React.FC<SceneControlsProps> = ({
               />
             </div>
 
-            {/* Isolate Floor Toggle */}
             <div className="flex items-center justify-between pt-1 border-t border-cyan/10">
               <span className="text-[11px] font-mono text-slate-300 flex items-center gap-1.5">
-                {isolateFloor ? (
-                  <Eye className="w-3.5 h-3.5 text-cyan" />
-                ) : (
-                  <EyeOff className="w-3.5 h-3.5 text-slate-500" />
-                )}
+                {isolateFloor ? <Eye className="w-3.5 h-3.5 text-cyan" /> : <EyeOff className="w-3.5 h-3.5 text-slate-500" />}
                 Isolate Floor
               </span>
               <button
@@ -129,13 +155,11 @@ export const SceneControls: React.FC<SceneControlsProps> = ({
               </button>
             </div>
 
-            {/* Quick Camera Presets */}
             <div className="flex gap-1.5 pt-1 border-t border-cyan/10">
               {onResetCamera && (
                 <button
                   onClick={onResetCamera}
                   className="flex-1 flex items-center justify-center gap-1 text-[10px] font-mono py-1 rounded bg-navy-800 hover:bg-slate-800 text-slate-300 border border-slate-700 hover:border-cyan/40 transition-colors"
-                  title="Reset 3D Perspective View"
                 >
                   <RotateCcw className="w-3 h-3 text-cyan" />
                   Perspective
@@ -145,25 +169,13 @@ export const SceneControls: React.FC<SceneControlsProps> = ({
                 <button
                   onClick={onTopDownView}
                   className="flex-1 flex items-center justify-center gap-1 text-[10px] font-mono py-1 rounded bg-navy-800 hover:bg-slate-800 text-slate-300 border border-slate-700 hover:border-cyan/40 transition-colors"
-                  title="Plan / Top-Down View"
                 >
                   <Compass className="w-3 h-3 text-cyan" />
-                  Top-Down
+                  Overhead
                 </button>
               )}
             </div>
           </>
-        )}
-
-        {/* Active Route Indicator */}
-        {route && (
-          <div className="mt-1 p-2 rounded bg-cyan/10 border border-cyan/30 text-[11px] font-mono flex items-center justify-between text-cyan">
-            <span className="flex items-center gap-1">
-              <MapPin className="w-3 h-3 animate-bounce" />
-              Route Active
-            </span>
-            <span>{route.totalDistance}m ({Math.ceil(route.estimatedSeconds / 60)} min)</span>
-          </div>
         )}
       </div>
     </div>

@@ -10,13 +10,15 @@ import {
   Command, 
   Menu, 
   X,
-  ShieldAlert,
   Compass,
   User,
   LogOut,
   ChevronDown,
   Sparkles,
-  UserCheck
+  UserCheck,
+  Camera,
+  Video,
+  QrCode
 } from 'lucide-react';
 import { useNavStore } from '../../store/useNavStore';
 import { useAuthStore } from '../../store/useAuthStore';
@@ -30,13 +32,13 @@ export const Navbar: React.FC = () => {
   const logout = useAuthStore((state) => state.logout);
 
   const navLinks = [
-    { to: '/campus', label: '3D Campus', icon: Compass, badge: 'AMC' },
-    { to: '/indoor', label: 'Indoor 3D', icon: Box },
-    { to: '/navigate', label: 'Navigate', icon: Navigation2 },
-    { to: '/visitor', label: 'Visitor Entry', icon: UserCheck },
-    { to: '/floors', label: 'Floors', icon: Layers },
-    { to: '/departments', label: 'Departments', icon: GraduationCap },
-    { to: '/emergency', label: 'Emergency', icon: AlertTriangle, highlight: true },
+    { to: '/navigate', label: 'Indoor Nav', icon: Navigation2, badge: 'LIVE' },
+    { to: '/campus', label: '3D Campus', icon: Compass },
+    { to: '/camera-explore', label: 'Camera', icon: Camera },
+    { to: '/tour', label: 'Virtual Tour', icon: Video },
+    { to: '/qr', label: 'QR Codes', icon: QrCode },
+    { to: '/visitor', label: 'Visitor', icon: UserCheck },
+    { to: '/emergency', label: 'SOS', icon: AlertTriangle, highlight: true },
   ];
 
   const isActive = (path: string) => {
@@ -118,20 +120,18 @@ export const Navbar: React.FC = () => {
                 to={
                   user.role === 'student'
                     ? '/student/dashboard'
-                    : user.role === 'teacher'
-                    ? '/teacher/dashboard'
-                    : '/admin'
+                    : user.role === 'faculty' || user.role === 'teacher'
+                    ? '/faculty/dashboard'
+                    : '/visitor/dashboard'
                 }
                 className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 border border-cyan-500/30 text-xs text-white hover:bg-white/10 transition-all"
               >
-                <img
-                  src={user.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50'}
-                  alt={user.name}
-                  className="w-5 h-5 rounded-full object-cover"
-                />
+                <div className="w-5 h-5 rounded-full bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-[10px] font-bold text-cyan-200">
+                  {user.name.charAt(0).toUpperCase()}
+                </div>
                 <span className="font-medium truncate max-w-[100px]">{user.name.split(' ')[0]}</span>
                 <span className="text-[9px] font-mono uppercase text-cyan-400 px-1 py-0.2 rounded bg-cyan-500/10">
-                  {user.role}
+                  {user.role === 'teacher' ? 'faculty' : user.role}
                 </span>
               </Link>
               <button
@@ -149,7 +149,7 @@ export const Navbar: React.FC = () => {
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-xs font-semibold transition-all"
               >
                 <User className="w-3.5 h-3.5" />
-                <span>Portals</span>
+                <span>Sign In</span>
                 <ChevronDown className="w-3.5 h-3.5 text-cyan-400" />
               </button>
 
@@ -159,46 +159,30 @@ export const Navbar: React.FC = () => {
                   onClick={() => setPortalsDropdownOpen(false)}
                 >
                   <Link
-                    to="/visitor"
+                    to="/auth?role=visitor"
                     className="flex items-center gap-2 px-3 py-2 rounded-xl text-slate-300 hover:text-emerald-300 hover:bg-white/5 transition-colors"
                   >
                     <UserCheck className="w-4 h-4 text-emerald-400" />
-                    <span>Visitor Entry</span>
+                    <span>Visitor Account</span>
                   </Link>
                   <Link
-                    to="/student/login"
+                    to="/auth?role=student"
                     className="flex items-center gap-2 px-3 py-2 rounded-xl text-slate-300 hover:text-cyan-300 hover:bg-white/5 transition-colors"
                   >
                     <GraduationCap className="w-4 h-4 text-cyan-400" />
                     <span>Student Portal</span>
                   </Link>
                   <Link
-                    to="/teacher/login"
+                    to="/auth?role=faculty"
                     className="flex items-center gap-2 px-3 py-2 rounded-xl text-slate-300 hover:text-amber-300 hover:bg-white/5 transition-colors"
                   >
                     <Sparkles className="w-4 h-4 text-amber-400" />
                     <span>Faculty Portal</span>
                   </Link>
-                  <Link
-                    to="/admin/login"
-                    className="flex items-center gap-2 px-3 py-2 rounded-xl text-slate-300 hover:text-cyan-300 hover:bg-white/5 transition-colors border-t border-white/5 mt-1 pt-2"
-                  >
-                    <ShieldAlert className="w-4 h-4 text-cyan-400" />
-                    <span>Admin Console</span>
-                  </Link>
                 </div>
               )}
             </div>
           )}
-
-          {/* Admin shortcut */}
-          <Link
-            to="/admin"
-            className="p-2 rounded-xl text-slate-400 hover:text-cyan-400 hover:bg-white/5 transition-colors"
-            title="Campus Admin"
-          >
-            <ShieldAlert className="w-4 h-4" />
-          </Link>
 
           {/* Mobile menu trigger */}
           <button

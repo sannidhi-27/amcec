@@ -1,0 +1,381 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model — AMC WAYFINDER Smart Campus System
+    // ===============================================================
+    //
+    // Collection: admins/{uid}
+    //   Managed exclusively via Firebase Console / Admin CLI.
+    //   No client writes permitted.
+    //
+    // Collection: users/{uid}
+    //   Document ID: Firebase Auth UID
+    //   Required Fields:
+    //     - uid: string (1..128, immutable, == uid)
+    //     - email: string (3..180, valid email, immutable for owner)
+    //     - fullName: string (2..120)
+    //     - role: string ('student' | 'faculty' | 'visitor'; NEVER 'admin')
+    //     - status: string ('active' | 'suspended'; must be 'active' on create)
+    //     - createdAt: timestamp (immutable)
+    //   Optional Fields:
+    //     - phone: string (0..25)
+    //     - usn: string (0..40, admin-only on update)
+    //     - department: string (0..100)
+    //     - semester: string (0..30) | int (1..12)
+    //     - facultyId: string (0..40, admin-only on update)
+    //     - designation: string (0..100)
+    //     - purpose: string (0..200)
+    //     - departmentOrPerson: string (0..120)
+    //     - lastLoginAt: timestamp
+    //     - emailVerified: bool
+    //   Forbidden Fields: password, passwordHash, token, secret
+    //
+    // Collection: loginEvents/{eventId} (append-only)
+    //   Required: uid (string), email (string 3..180), role ('student'|'faculty'|'visitor'|'admin'),
+    //             status ('success'), createdAt (timestamp)
+    //   Optional: userAgent (string 0..300)
+    //
+    // Collection: failedLogins/{eventId} (append-only, unauthenticated create allowed)
+    //   Required: email (string 1..180), portal ('user'|'admin'),
+    //             reason (string 1..120), createdAt (timestamp)
+    //   Optional: userAgent (string 0..200)
+    //
+    // Collection: qrScans/{scanId} (append-only)
+    //   Required: uid (string), checkpointId (string 2..40), nodeId (string 2..64),
+    //             label (string 1..140), floor (int -2..20),
+    //             role ('student'|'faculty'|'visitor'|'admin'), createdAt (timestamp)
+    //
+    // Collection: navHistory/{entryId} (append-only)
+    //   Required: uid (string), startNodeId (string 2..64), startLabel (string 1..140),
+    //             destinationRoomId (string 1..64), destinationName (string 1..140),
+    //             floorFrom (int -2..20), floorTo (int -2..20),
+    //             distanceM (number 0..10000), createdAt (timestamp)
+    //
+    // Collection: qrCheckpoints/{checkpointId} (admin-managed, authenticated read)
+    //   Required: id (string == checkpointId), nodeId (string 2..64),
+    //             label (string 1..160), floor (int -2..20), enabled (bool)
+    //   Optional: shortLabel (string 1..60), floorLabel (string 1..60),
+    //             zone ('entrance'|'lobby'|'corridor'|'stairs'|'lift'|'landmark'),
+    //             description (string 0..300), arHeadingDeg (number 0..360),
+    //             status ('ready'|'pending_plan'), createdAt (timestamp),
+    //             updatedAt (timestamp), updatedBy (string 1..128),
+    //             regeneratedAt (timestamp), version (int >= 1)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Core Auth & Role Helper Functions
+    // ===============================================================
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isActiveUser() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'active';
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // ===============================================================
+    // Schema & Field Validation Helpers
+    // ===============================================================
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 3 &&
+        email.size() <= 180 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) || isValidString(data[field], minLen, maxLen);
+    }
+
+    function isValidOptionalTimestamp(data, field) {
+      return !(field in data) || data[field] is timestamp;
+    }
+
+    function isValidOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    function isValidSemester(data) {
+      return !('semester' in data) ||
+        (data.semester is string && data.semester.size() <= 30) ||
+        (data.semester is int && data.semester >= 1 && data.semester <= 12);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidUser(data, uid) {
+      let allowedKeys = [
+        'uid', 'email', 'fullName', 'phone', 'role', 'status',
+        'usn', 'department', 'semester', 'facultyId', 'designation',
+        'purpose', 'departmentOrPerson', 'createdAt', 'lastLoginAt',
+        'emailVerified'
+      ];
+      let requiredKeys = ['uid', 'email', 'fullName', 'role', 'status', 'createdAt'];
+      let forbiddenKeys = ['password', 'passwordHash', 'token', 'secret'];
+
+      return hasOnlyAllowedFields(data, allowedKeys) &&
+        hasRequiredFields(data, requiredKeys) &&
+        !data.keys().hasAny(forbiddenKeys) &&
+        isValidString(data.uid, 1, 128) &&
+        data.uid == uid &&
+        isValidEmail(data.email) &&
+        isValidString(data.fullName, 2, 120) &&
+        data.role in ['student', 'faculty', 'visitor'] &&
+        data.status in ['active', 'suspended'] &&
+        data.createdAt is timestamp &&
+        isValidOptionalString(data, 'phone', 0, 25) &&
+        isValidOptionalString(data, 'usn', 0, 40) &&
+        isValidOptionalString(data, 'department', 0, 100) &&
+        isValidSemester(data) &&
+        isValidOptionalString(data, 'facultyId', 0, 40) &&
+        isValidOptionalString(data, 'designation', 0, 100) &&
+        isValidOptionalString(data, 'purpose', 0, 200) &&
+        isValidOptionalString(data, 'departmentOrPerson', 0, 120) &&
+        isValidOptionalTimestamp(data, 'lastLoginAt') &&
+        isValidOptionalBool(data, 'emailVerified');
+    }
+
+    function isOwnerUpdatableUserFieldsOnly() {
+      let ownerEditableFields = [
+        'fullName', 'phone', 'department', 'semester',
+        'designation', 'purpose', 'departmentOrPerson',
+        'lastLoginAt', 'emailVerified'
+      ];
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(ownerEditableFields) &&
+        areImmutableFieldsUnchanged(['uid', 'email', 'role', 'status', 'createdAt', 'usn', 'facultyId']) &&
+        request.resource.data.uid == resource.data.uid &&
+        request.resource.data.email == resource.data.email &&
+        request.resource.data.role == resource.data.role &&
+        request.resource.data.status == resource.data.status &&
+        request.resource.data.createdAt == resource.data.createdAt;
+    }
+
+    function isValidLoginEvent(data) {
+      let allowedKeys = ['uid', 'email', 'role', 'status', 'createdAt', 'userAgent'];
+      let requiredKeys = ['uid', 'email', 'role', 'status', 'createdAt'];
+
+      return hasOnlyAllowedFields(data, allowedKeys) &&
+        hasRequiredFields(data, requiredKeys) &&
+        isValidString(data.uid, 1, 128) &&
+        data.uid == request.auth.uid &&
+        isValidEmail(data.email) &&
+        data.status == 'success' &&
+        (
+          (isAdmin() && data.role in ['student', 'faculty', 'visitor', 'admin']) ||
+          (!isAdmin() && data.role in ['student', 'faculty', 'visitor'])
+        ) &&
+        data.createdAt is timestamp &&
+        isValidOptionalString(data, 'userAgent', 0, 300);
+    }
+
+    function isValidFailedLogin(data) {
+      let allowedKeys = ['email', 'portal', 'reason', 'createdAt', 'userAgent'];
+      let requiredKeys = ['email', 'portal', 'reason', 'createdAt'];
+
+      return hasOnlyAllowedFields(data, allowedKeys) &&
+        hasRequiredFields(data, requiredKeys) &&
+        isValidString(data.email, 1, 180) &&
+        data.portal in ['user', 'admin'] &&
+        isValidString(data.reason, 1, 120) &&
+        data.createdAt is timestamp &&
+        isValidOptionalString(data, 'userAgent', 0, 200);
+    }
+
+    function isValidQrScan(data) {
+      let allowedKeys = ['uid', 'checkpointId', 'nodeId', 'label', 'floor', 'role', 'createdAt'];
+
+      return hasOnlyAllowedFields(data, allowedKeys) &&
+        hasRequiredFields(data, allowedKeys) &&
+        isValidString(data.uid, 1, 128) &&
+        data.uid == request.auth.uid &&
+        isValidString(data.checkpointId, 2, 40) &&
+        data.checkpointId.matches("^[A-Za-z0-9_-]{2,40}$") &&
+        isValidString(data.nodeId, 2, 64) &&
+        data.nodeId.matches("^[A-Za-z0-9_-]{2,64}$") &&
+        isValidString(data.label, 1, 140) &&
+        data.floor is int && data.floor >= -2 && data.floor <= 20 &&
+        (
+          (isAdmin() && data.role in ['student', 'faculty', 'visitor', 'admin']) ||
+          (!isAdmin() && data.role in ['student', 'faculty', 'visitor'])
+        ) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidNavHistory(data) {
+      let allowedKeys = [
+        'uid', 'startNodeId', 'startLabel', 'destinationRoomId',
+        'destinationName', 'floorFrom', 'floorTo', 'distanceM', 'createdAt'
+      ];
+
+      return hasOnlyAllowedFields(data, allowedKeys) &&
+        hasRequiredFields(data, allowedKeys) &&
+        isValidString(data.uid, 1, 128) &&
+        data.uid == request.auth.uid &&
+        isValidString(data.startNodeId, 2, 64) &&
+        data.startNodeId.matches("^[A-Za-z0-9_-]{2,64}$") &&
+        isValidString(data.startLabel, 1, 140) &&
+        isValidString(data.destinationRoomId, 1, 64) &&
+        isValidString(data.destinationName, 1, 140) &&
+        data.floorFrom is int && data.floorFrom >= -2 && data.floorFrom <= 20 &&
+        data.floorTo is int && data.floorTo >= -2 && data.floorTo <= 20 &&
+        data.distanceM is number && data.distanceM >= 0 && data.distanceM <= 10000 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidQrCheckpoint(data, checkpointId) {
+      let allowedKeys = [
+        'id', 'nodeId', 'label', 'shortLabel', 'floor', 'floorLabel',
+        'zone', 'description', 'arHeadingDeg', 'status', 'enabled',
+        'createdAt', 'updatedAt', 'updatedBy', 'regeneratedAt', 'version'
+      ];
+      let requiredKeys = ['id', 'nodeId', 'label', 'floor', 'enabled'];
+
+      return hasOnlyAllowedFields(data, allowedKeys) &&
+        hasRequiredFields(data, requiredKeys) &&
+        isValidString(data.id, 2, 40) &&
+        data.id == checkpointId &&
+        data.id.matches("^[A-Za-z0-9_-]{2,40}$") &&
+        isValidString(data.nodeId, 2, 64) &&
+        data.nodeId.matches("^[A-Za-z0-9_-]{2,64}$") &&
+        isValidString(data.label, 1, 160) &&
+        data.floor is int && data.floor >= -2 && data.floor <= 20 &&
+        data.enabled is bool &&
+        isValidOptionalString(data, 'shortLabel', 1, 60) &&
+        isValidOptionalString(data, 'floorLabel', 1, 60) &&
+        (!('zone' in data) || data.zone in ['entrance', 'lobby', 'corridor', 'stairs', 'lift', 'landmark']) &&
+        isValidOptionalString(data, 'description', 0, 300) &&
+        (!('arHeadingDeg' in data) || (data.arHeadingDeg is number && data.arHeadingDeg >= 0 && data.arHeadingDeg <= 360)) &&
+        (!('status' in data) || data.status in ['ready', 'pending_plan']) &&
+        isValidOptionalTimestamp(data, 'createdAt') &&
+        isValidOptionalTimestamp(data, 'updatedAt') &&
+        isValidOptionalString(data, 'updatedBy', 1, 128) &&
+        isValidOptionalTimestamp(data, 'regeneratedAt') &&
+        (!('version' in data) || (data.version is int && data.version >= 1 && data.version <= 1000000));
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // 1. Admins registry — read-only from client; provisioned via Console/CLI only
+    match /admins/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow write: if false;
+    }
+
+    // 2. Users collection — strict self-onboarding + owner/admin separation; no client deletes
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+
+      allow create: if isOwner(uid) &&
+        isValidUser(request.resource.data, uid) &&
+        request.resource.data.status == 'active';
+
+      allow update: if isValidUser(request.resource.data, uid) && (
+        (
+          isAdmin() &&
+          areImmutableFieldsUnchanged(['uid', 'createdAt']) &&
+          request.resource.data.uid == resource.data.uid &&
+          request.resource.data.createdAt == resource.data.createdAt
+        ) ||
+        (
+          isOwner(uid) &&
+          resource.data.status == 'active' &&
+          isOwnerUpdatableUserFieldsOnly()
+        )
+      );
+
+      allow delete: if false;
+    }
+
+    // 3. Login events — append-only audit log for active users and admins
+    match /loginEvents/{eventId} {
+      allow read: if isSignedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if isSignedIn() &&
+        (isAdmin() || isActiveUser()) &&
+        isValidLoginEvent(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // 4. Failed logins — append-only, admin-readable only.
+    // SECURITY NOTE (Spark plan / no Cloud Functions):
+    // Unauthenticated creates are permitted because failed login attempts occur before
+    // a Firebase Auth session exists. Although strict field allowlisting (.hasOnly) and
+    // tight byte bounds mitigate payload abuse, an unauthenticated attacker could still
+    // spam small documents (write-amplification / quota exhaustion).
+    // RECOMMENDATION: Enable Firebase App Check (reCAPTCHA v3 / Enterprise) in the Firebase
+    // Console and enforce App Check for Cloud Firestore before production launch.
+    match /failedLogins/{eventId} {
+      allow read: if isAdmin();
+      allow create: if isValidFailedLogin(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // 5. QR Scans — append-only scan telemetry for active users and admins
+    match /qrScans/{scanId} {
+      allow read: if isSignedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if isSignedIn() &&
+        (isAdmin() || isActiveUser()) &&
+        isValidQrScan(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // 6. Navigation History — append-only route history for active users and admins
+    match /navHistory/{entryId} {
+      allow read: if isSignedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if isSignedIn() &&
+        (isAdmin() || isActiveUser()) &&
+        isValidNavHistory(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // 7. QR Checkpoints — authenticated read for scanner verification; admin-only management
+    match /qrCheckpoints/{checkpointId} {
+      allow read: if isSignedIn();
+      allow create: if isAdmin() && isValidQrCheckpoint(request.resource.data, checkpointId);
+      allow update: if isAdmin() &&
+        isValidQrCheckpoint(request.resource.data, checkpointId) &&
+        (!('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt);
+      allow delete: if isAdmin();
+    }
+
+    // Default deny all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

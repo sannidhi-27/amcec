@@ -1,23 +1,24 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import {
   Layers,
-  Move,
   Plus,
   Trash2,
-  Lock,
-  Unlock,
   CheckCircle2,
   AlertTriangle,
   ZoomIn,
   ZoomOut,
   RotateCcw,
-  Sparkles,
-  Info
+  Info,
+  ShieldCheck,
+  Upload,
+  Download,
+  Sliders,
 } from 'lucide-react';
 import { useNavStore } from '../../store/useNavStore';
-import { getRoomsByFloor, floors } from '../../data/building';
+import { floors } from '../../data/building';
 import { campusDataService } from '../../services/campusDataService';
-import { NavNode, NavEdge, Room } from '../../data/types';
+import { NavNode, NavEdge, WallSegment } from '../../data/types';
+import { TopologyValidationReport } from '../../lib/nav/validator';
 
 export const FloorPlanEditor: React.FC = () => {
   const { selectedFloor, setSelectedFloor, blockedEdges, toggleEdgeBlock } = useNavStore();
@@ -25,28 +26,39 @@ export const FloorPlanEditor: React.FC = () => {
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [connectingFromId, setConnectingFromId] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState<string | null>(null);
+  const [validationReport, setValidationReport] = useState<TopologyValidationReport | null>(null);
+  const [editorMsg, setEditorMsg] = useState<string | null>(null);
+  const [refreshTick, setRefreshTick] = useState(0);
 
-  // Read live nodes and edges from service
+  const forceRefresh = () => setRefreshTick((t) => t + 1);
+
   const allNodes = campusDataService.getNodes();
   const allEdges = campusDataService.getEdges();
+  const floorRooms = campusDataService.getRoomsList().filter((r) => r.floor === selectedFloor);
+  const floorWalls = campusDataService.getFloorWalls(selectedFloor);
+  const isVerified = campusDataService.isFloorGeometryVerified(selectedFloor);
 
-  // Filter for current floor
-  const floorRooms = getRoomsByFloor(selectedFloor);
-  const floorNodes = Object.values(allNodes).filter((n) => n.floor === selectedFloor);
+  const floorNodes = Object.values(allNodes).filter(
+    (n) => n.floor === selectedFloor && !n.type.startsWith('outdoor')
+  );
   const floorEdges = allEdges.filter((e) => {
     const nodeA = allNodes[e.from];
     const nodeB = allNodes[e.to];
-    return nodeA?.floor === selectedFloor && nodeB?.floor === selectedFloor;
+    return (
+      nodeA?.floor === selectedFloor &&
+      nodeB?.floor === selectedFloor &&
+      !nodeA.type.startsWith('outdoor') &&
+      !nodeB.type.startsWith('outdoor')
+    );
   });
 
-  // Coordinate mapping for SVG: x: -50 to +50 -> 50 to 750, y: -40 to +40 -> 50 to 550
-  const canvasWidth = 800;
+  const canvasWidth = 840;
   const canvasHeight = 600;
 
-  const toSvgX = (x: number) => ((x + 45) / 90) * (canvasWidth - 100) + 50;
-  const toSvgY = (y: number) => ((y + 35) / 70) * (canvasHeight - 100) + 50;
-  const toWorldX = (svgX: number) => ((svgX - 50) / (canvasWidth - 100)) * 90 - 45;
-  const toWorldY = (svgY: number) => ((svgY - 50) / (canvasHeight - 100)) * 70 - 35;
+  const toSvgX = (x: number) => ((x + 42) / 84) * (canvasWidth - 80) + 40;
+  const toSvgY = (y: number) => ((30 - y) / 60) * (canvasHeight - 80) + 40;
+  const toWorldX = (svgX: number) => ((svgX - 40) / (canvasWidth - 80)) * 84 - 42;
+  const toWorldY = (svgY: number) => 30 - ((svgY - 40) / (canvasHeight - 80)) * 60;
 
   const handleSvgMouseMove = (e: React.MouseEvent<SVGSVGElement>) => {
     if (!isDragging) return;
@@ -56,24 +68,26 @@ export const FloorPlanEditor: React.FC = () => {
 
     const node = allNodes[isDragging];
     if (node) {
-      const updatedNode: NavNode = {
+      campusDataService.saveNode({
         ...node,
         x: Math.round(toWorldX(svgX) * 10) / 10,
         y: Math.round(toWorldY(svgY) * 10) / 10,
-      };
-      campusDataService.saveNode(updatedNode);
+      });
+      forceRefresh();
     }
   };
 
   const handleNodeClick = (nodeId: string, e: React.MouseEvent) => {
     e.stopPropagation();
     if (connectingFromId && connectingFromId !== nodeId) {
-      // Create new edge between connectingFromId and nodeId
+      const nA = allNodes[connectingFromId];
+      const nB = allNodes[nodeId];
+      const dist = nA && nB ? Math.round(Math.hypot(nA.x - nB.x, nA.y - nB.y) * 10) / 10 : 5.0;
       const newEdge: NavEdge = {
-        id: `edge_${connectingFromId}_${nodeId}`,
+        id: `edge_${connectingFromId}_${nodeId}_${Date.now().toString().slice(-3)}`,
         from: connectingFromId,
         to: nodeId,
-        distance: 8.0,
+        distance: Math.max(1, dist),
         isApproximate: true,
         type: 'corridor',
         accessible: true,
@@ -81,6 +95,7 @@ export const FloorPlanEditor: React.FC = () => {
       };
       campusDataService.saveEdge(newEdge);
       setConnectingFromId(null);
+      forceRefresh();
     } else {
       setSelectedNodeId(nodeId);
     }
@@ -88,42 +103,123 @@ export const FloorPlanEditor: React.FC = () => {
 
   const handleAddNode = () => {
     const id = `node_f${selectedFloor}_custom_${Date.now().toString().slice(-4)}`;
-    const newNode: NavNode = {
+    campusDataService.saveNode({
       id,
       floor: selectedFloor,
       x: 0,
-      y: 0,
+      y: 16,
       type: 'corridor',
       accessible: true,
       isExit: false,
-      name: `Custom Node F${selectedFloor}`,
-    };
-    campusDataService.saveNode(newNode);
+      name: `Corridor Node F${selectedFloor}`,
+    });
     setSelectedNodeId(id);
+    forceRefresh();
+  };
+
+  const handleAddWall = () => {
+    const newWall: WallSegment = {
+      id: `w-custom-f${selectedFloor}-${Date.now().toString().slice(-4)}`,
+      x1: -10,
+      y1: 12,
+      x2: 10,
+      y2: 12,
+      thickness: 0.25,
+      kind: 'partition',
+      verified: false,
+    };
+    campusDataService.saveFloorWalls(selectedFloor, [...floorWalls, newWall], isVerified);
+    setEditorMsg('Added wall segment. Export JSON to inspect or edit exact coordinates.');
+    forceRefresh();
   };
 
   const handleDeleteSelectedNode = () => {
     if (selectedNodeId) {
       campusDataService.deleteNode(selectedNodeId);
       setSelectedNodeId(null);
+      forceRefresh();
+    }
+  };
+
+  const handleRunValidator = () => {
+    const report = campusDataService.validateTopology();
+    setValidationReport(report);
+  };
+
+  const handleToggleFloorVerified = () => {
+    campusDataService.saveFloorWalls(selectedFloor, floorWalls, !isVerified);
+    setEditorMsg(
+      !isVerified
+        ? `Floor ${selectedFloor} marked Verified.`
+        : `Floor ${selectedFloor} marked Unverified.`
+    );
+    forceRefresh();
+  };
+
+  const handleExportFloorJson = () => {
+    const json = campusDataService.exportFloorPlanJson(selectedFloor);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `floor-${selectedFloor}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleImportFloorJson = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const text = await file.text();
+    const res = campusDataService.importFloorPlanJson(selectedFloor, text);
+    if (res.success) {
+      setEditorMsg(`Imported traced JSON into Floor ${selectedFloor} successfully.`);
+      setValidationReport(campusDataService.validateTopology());
+      forceRefresh();
+    } else {
+      setEditorMsg(`Import failed: ${res.error}`);
     }
   };
 
   const getNodeColor = (type: NavNode['type']) => {
     switch (type) {
-      case 'door': return '#10B981'; // emerald
-      case 'stairs': return '#F59E0B'; // amber
-      case 'lift': return '#A855F7'; // purple
-      case 'exit': return '#EF4444'; // red
-      default: return '#22D3EE'; // cyan
+      case 'door':
+        return '#10B981';
+      case 'stairs':
+        return '#F59E0B';
+      case 'lift':
+        return '#A855F7';
+      case 'exit':
+        return '#EF4444';
+      default:
+        return '#22D3EE';
     }
   };
 
+  const selectedNode = selectedNodeId ? allNodes[selectedNodeId] : null;
+
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" key={refreshTick}>
+      {/* Unverified Floor Alert */}
+      {!isVerified && (
+        <div className="p-3.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+            <span>
+              <strong>Unverified Map Data (Floor {selectedFloor}):</strong> Coordinates are schematic until traced CAD/photo JSON is dropped in.
+            </span>
+          </div>
+          <button
+            onClick={handleToggleFloorVerified}
+            className="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-bold text-[11px]"
+          >
+            Mark Floor Verified
+          </button>
+        </div>
+      )}
+
       {/* Top Toolbar */}
-      <div className="bg-[#050B1F]/90 backdrop-blur-xl border border-cyan-500/30 rounded-2xl p-4 shadow-xl flex flex-wrap items-center justify-between gap-4">
-        {/* Floor switcher */}
+      <div className="bg-[#050B1F]/90 backdrop-blur-xl border border-cyan-500/30 rounded-2xl p-4 shadow-xl flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <span className="text-xs font-mono text-cyan-400 font-bold flex items-center gap-1.5">
             <Layers className="w-4 h-4" />
@@ -136,7 +232,7 @@ export const FloorPlanEditor: React.FC = () => {
                 onClick={() => setSelectedFloor(f.floor)}
                 className={`px-3 py-1 text-xs font-mono rounded-lg transition-all ${
                   selectedFloor === f.floor
-                    ? 'bg-cyan-500 text-slate-950 font-bold shadow-md shadow-cyan-500/20'
+                    ? 'bg-cyan-500 text-slate-950 font-bold shadow-md'
                     : 'bg-white/5 text-slate-300 hover:bg-white/10 border border-white/5'
                 }`}
               >
@@ -146,21 +242,50 @@ export const FloorPlanEditor: React.FC = () => {
           </div>
         </div>
 
-        {/* Action Buttons */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={handleRunValidator}
+            className="py-1.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold font-mono flex items-center gap-1.5"
+          >
+            <ShieldCheck className="w-3.5 h-3.5" />
+            <span>Validate Map</span>
+          </button>
+
           <button
             onClick={handleAddNode}
-            className="py-1.5 px-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-xs font-bold font-mono flex items-center gap-1.5 transition-all"
+            className="py-1.5 px-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-xs font-bold font-mono flex items-center gap-1.5"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Node</span>
+          </button>
+
+          <button
+            onClick={handleAddWall}
+            className="py-1.5 px-3 rounded-xl bg-violet-500/20 hover:bg-violet-500/30 border border-violet-500/40 text-violet-200 text-xs font-bold font-mono flex items-center gap-1.5"
+          >
+            <Sliders className="w-3.5 h-3.5" />
+            <span>+ Wall</span>
+          </button>
+
+          <label className="py-1.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-mono font-bold flex items-center gap-1.5 cursor-pointer">
+            <Upload className="w-3.5 h-3.5" />
+            <span>Drop-In JSON</span>
+            <input type="file" accept="application/json" onChange={handleImportFloorJson} className="hidden" />
+          </label>
+
+          <button
+            onClick={handleExportFloorJson}
+            className="py-1.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-mono font-bold flex items-center gap-1.5"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Export JSON</span>
           </button>
 
           {selectedNodeId && (
             <>
               <button
                 onClick={() => setConnectingFromId(connectingFromId ? null : selectedNodeId)}
-                className={`py-1.5 px-3 rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 transition-all ${
+                className={`py-1.5 px-3 rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 ${
                   connectingFromId
                     ? 'bg-amber-500 text-slate-950 animate-pulse'
                     : 'bg-white/10 hover:bg-white/20 text-white'
@@ -168,134 +293,170 @@ export const FloorPlanEditor: React.FC = () => {
               >
                 <span>{connectingFromId ? 'Click target node...' : 'Connect Edge'}</span>
               </button>
-
               <button
                 onClick={handleDeleteSelectedNode}
-                className="p-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-400 text-xs"
-                title="Delete Selected Node"
+                className="p-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-400"
+                title="Delete Node"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
             </>
           )}
 
-          {/* Zoom controls */}
           <div className="flex items-center gap-1 bg-white/5 rounded-xl p-1 border border-white/10">
-            <button
-              onClick={() => setZoom((z) => Math.max(0.6, z - 0.15))}
-              className="p-1 hover:bg-white/10 rounded text-slate-300"
-              title="Zoom Out"
-            >
+            <button onClick={() => setZoom((z) => Math.max(0.6, z - 0.15))} className="p-1 text-slate-300">
               <ZoomOut className="w-3.5 h-3.5" />
             </button>
             <span className="text-[10px] font-mono text-slate-400 px-1">{Math.round(zoom * 100)}%</span>
-            <button
-              onClick={() => setZoom((z) => Math.min(2.0, z + 0.15))}
-              className="p-1 hover:bg-white/10 rounded text-slate-300"
-              title="Zoom In"
-            >
+            <button onClick={() => setZoom((z) => Math.min(2.0, z + 0.15))} className="p-1 text-slate-300">
               <ZoomIn className="w-3.5 h-3.5" />
             </button>
-            <button
-              onClick={() => setZoom(1.0)}
-              className="p-1 hover:bg-white/10 rounded text-slate-300"
-              title="Reset Zoom"
-            >
+            <button onClick={() => setZoom(1.0)} className="p-1 text-slate-300">
               <RotateCcw className="w-3 h-3" />
             </button>
           </div>
         </div>
       </div>
 
-      {/* Interactive 2D Canvas Area */}
-      <div className="relative bg-[#030712] rounded-2xl border border-cyan-500/30 overflow-hidden shadow-2xl p-4 select-none">
-        {/* Instructions helper overlay */}
-        <div className="absolute top-4 left-4 z-10 bg-slate-900/80 backdrop-blur-md rounded-xl p-2.5 border border-white/10 text-[11px] font-mono text-slate-300 space-y-1">
-          <div className="flex items-center gap-1.5 text-cyan-400 font-bold">
-            <Info className="w-3.5 h-3.5" />
-            <span>2D FLOOR-PLAN EDITOR • LEVEL {selectedFloor}</span>
+      {editorMsg && (
+        <div className="p-3 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-xs font-mono text-cyan-200">
+          {editorMsg}
+        </div>
+      )}
+
+      {/* Topology Validation Results Panel */}
+      {validationReport && (
+        <div
+          className={`rounded-2xl p-4 border space-y-3 ${
+            validationReport.valid
+              ? 'bg-emerald-950/50 border-emerald-500/40 text-emerald-200'
+              : 'bg-rose-950/50 border-rose-500/40 text-rose-200'
+          }`}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 font-heading font-bold text-sm">
+              {validationReport.valid ? (
+                <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+              ) : (
+                <AlertTriangle className="w-5 h-5 text-rose-400" />
+              )}
+              <span>
+                Topology Check:{' '}
+                {validationReport.valid
+                  ? 'ALL CHECKS PASSED (0 wall crossings, 0 unreachable rooms)'
+                  : `${validationReport.issues.length} Issues Detected`}
+              </span>
+            </div>
+            <div className="flex gap-3 text-[11px] font-mono">
+              <span>Unreachable: {validationReport.stats.unreachableRooms}</span>
+              <span>Wall Crossings: {validationReport.stats.wallCrossings}</span>
+              <span>Detached Doors: {validationReport.stats.detachedDoors}</span>
+              <span>Missing Connectors: {validationReport.stats.missingConnectors}</span>
+            </div>
           </div>
-          <p className="text-slate-400">
-            • Drag nodes to reposition • Click edge to toggle blocked corridor • Emerald = Doors, Cyan = Corridors
-          </p>
+
+          {validationReport.issues.length > 0 && (
+            <div className="max-h-40 overflow-y-auto space-y-1 text-xs font-mono">
+              {validationReport.issues.map((iss) => (
+                <div key={iss.id} className="p-2 rounded bg-black/40 border border-white/10">
+                  [{iss.code}] Floor {iss.floor}: {iss.message}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Selected Node Coordinate Precision Box */}
+      {selectedNode && (
+        <div className="bg-slate-900 border border-cyan-500/30 rounded-xl p-3 flex flex-wrap items-center gap-3 text-xs font-mono">
+          <span className="text-cyan-400 font-bold">{selectedNode.id}</span>
+          <label className="flex items-center gap-1">
+            X:
+            <input
+              type="number"
+              step="0.5"
+              value={selectedNode.x}
+              onChange={(e) => {
+                campusDataService.saveNode({ ...selectedNode, x: Number(e.target.value) });
+                forceRefresh();
+              }}
+              className="w-20 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-white"
+            />
+          </label>
+          <label className="flex items-center gap-1">
+            Y:
+            <input
+              type="number"
+              step="0.5"
+              value={selectedNode.y}
+              onChange={(e) => {
+                campusDataService.saveNode({ ...selectedNode, y: Number(e.target.value) });
+                forceRefresh();
+              }}
+              className="w-20 px-2 py-1 rounded bg-slate-950 border border-slate-700 text-white"
+            />
+          </label>
+          <span className="text-slate-400">Type: {selectedNode.type}</span>
+        </div>
+      )}
+
+      {/* Interactive 2D SVG Canvas */}
+      <div className="relative bg-[#030712] rounded-2xl border border-cyan-500/30 overflow-hidden shadow-2xl p-4 select-none">
+        <div className="mb-2 flex items-center gap-2 text-[11px] font-mono text-slate-300">
+          <Info className="w-3.5 h-3.5 text-cyan-400" />
+          <span>
+            Map Editor • Level {selectedFloor} • Drag nodes to move • White lines = Walls ({floorWalls.length}) • Emerald = Doors
+          </span>
         </div>
 
-        <div className="overflow-auto max-h-[550px] flex justify-center">
+        <div className="overflow-auto max-h-[560px] flex justify-center">
           <svg
             width={canvasWidth * zoom}
             height={canvasHeight * zoom}
             viewBox={`0 0 ${canvasWidth} ${canvasHeight}`}
             onMouseMove={handleSvgMouseMove}
             onMouseUp={() => setIsDragging(null)}
-            className="cursor-crosshair bg-slate-950/70 rounded-xl"
+            className="cursor-crosshair bg-slate-950 rounded-xl"
           >
-            {/* Blueprint Grid */}
-            <defs>
-              <pattern id="editorGrid" width="20" height="20" patternUnits="userSpaceOnUse">
-                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#0F172A" strokeWidth="0.8" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#editorGrid)" />
+            {/* Walls */}
+            {floorWalls.map((w) => (
+              <line
+                key={w.id}
+                x1={toSvgX(w.x1)}
+                y1={toSvgY(w.y1)}
+                x2={toSvgX(w.x2)}
+                y2={toSvgY(w.y2)}
+                stroke={w.kind === 'exterior' ? '#E2E8F0' : '#94A3B8'}
+                strokeWidth={w.kind === 'exterior' ? 3 : 2}
+              />
+            ))}
 
-            {/* Central Core & Elevators Indicator */}
-            <rect
-              x={toSvgX(-8)}
-              y={toSvgY(-12)}
-              width={toSvgX(8) - toSvgX(-8)}
-              height={toSvgY(12) - toSvgY(-12)}
-              fill="#1E293B"
-              stroke="#A855F7"
-              strokeWidth="1.5"
-              strokeDasharray="4 4"
-              rx={6}
-              opacity={0.4}
-            />
-            <text
-              x={canvasWidth / 2}
-              y={canvasHeight / 2}
-              textAnchor="middle"
-              fill="#A855F7"
-              fontSize="11"
-              fontFamily="monospace"
-              opacity={0.6}
-            >
-              CENTRAL LIFT & CORE
-            </text>
-
-            {/* Render Rooms as Blueprint Rectangles */}
+            {/* Rooms */}
             {floorRooms.map((room) => {
               const rx = toSvgX(room.bounds.x - room.bounds.width / 2);
-              const ry = toSvgY(room.bounds.y - room.bounds.depth / 2);
-              const rw = Math.max(16, toSvgX(room.bounds.x + room.bounds.width / 2) - rx);
-              const rh = Math.max(16, toSvgY(room.bounds.y + room.bounds.depth / 2) - ry);
-
-              let roomFill = '#0F172A';
-              if (room.type === 'hod') roomFill = '#78350F';
-              else if (room.type === 'lab') roomFill = '#064E3B';
-              else if (room.type === 'washroom') roomFill = '#0E7490';
-              else if (room.type === 'staff') roomFill = '#581C87';
-
+              const ry = toSvgY(room.bounds.y + room.bounds.depth / 2);
+              const rw = Math.max(14, toSvgX(room.bounds.x + room.bounds.width / 2) - rx);
+              const rh = Math.max(14, toSvgY(room.bounds.y - room.bounds.depth / 2) - ry);
               return (
-                <g key={room.id} className="cursor-pointer group">
+                <g key={room.id}>
                   <rect
                     x={rx}
                     y={ry}
                     width={rw}
                     height={rh}
-                    fill={roomFill}
+                    fill="#0F172A"
                     stroke="#38BDF8"
                     strokeWidth="1"
-                    rx={3}
-                    opacity={0.7}
+                    opacity={0.75}
                   />
                   <text
                     x={rx + rw / 2}
                     y={ry + rh / 2 + 3}
                     textAnchor="middle"
                     fill="#E2E8F0"
-                    fontSize="9"
+                    fontSize="8"
                     fontFamily="monospace"
-                    fontWeight="bold"
                   >
                     {room.number}
                   </text>
@@ -303,58 +464,38 @@ export const FloorPlanEditor: React.FC = () => {
               );
             })}
 
-            {/* Render Edges */}
+            {/* Edges */}
             {floorEdges.map((edge) => {
               const nA = allNodes[edge.from];
               const nB = allNodes[edge.to];
               if (!nA || !nB) return null;
-
-              const x1 = toSvgX(nA.x);
-              const y1 = toSvgY(nA.y);
-              const x2 = toSvgX(nB.x);
-              const y2 = toSvgY(nB.y);
-
               const isBlocked = blockedEdges.some(
                 (b) =>
                   (b.from === edge.from && b.to === edge.to) ||
                   (b.from === edge.to && b.to === edge.from)
               );
-
               return (
-                <g
+                <line
                   key={edge.id}
-                  className="cursor-pointer"
                   onClick={() => toggleEdgeBlock(edge.from, edge.to)}
-                >
-                  <line
-                    x1={x1}
-                    y1={y1}
-                    x2={x2}
-                    y2={y2}
-                    stroke={isBlocked ? '#EF4444' : '#22D3EE'}
-                    strokeWidth={isBlocked ? 3.5 : 2}
-                    strokeDasharray={isBlocked ? '4 4' : undefined}
-                    opacity={isBlocked ? 0.9 : 0.6}
-                  />
-                  {isBlocked && (
-                    <circle
-                      cx={(x1 + x2) / 2}
-                      cy={(y1 + y2) / 2}
-                      r={5}
-                      fill="#EF4444"
-                    />
-                  )}
-                </g>
+                  x1={toSvgX(nA.x)}
+                  y1={toSvgY(nA.y)}
+                  x2={toSvgX(nB.x)}
+                  y2={toSvgY(nB.y)}
+                  stroke={isBlocked ? '#EF4444' : '#22D3EE'}
+                  strokeWidth={isBlocked ? 3 : 1.5}
+                  strokeDasharray={isBlocked ? '4 4' : undefined}
+                  opacity={0.75}
+                  className="cursor-pointer"
+                />
               );
             })}
 
-            {/* Render Nodes */}
+            {/* Nodes */}
             {floorNodes.map((node) => {
               const cx = toSvgX(node.x);
               const cy = toSvgY(node.y);
               const isSelected = selectedNodeId === node.id;
-              const isConnecting = connectingFromId === node.id;
-
               return (
                 <g
                   key={node.id}
@@ -368,26 +509,15 @@ export const FloorPlanEditor: React.FC = () => {
                   <circle
                     cx={cx}
                     cy={cy}
-                    r={isSelected || isConnecting ? 7 : 4.5}
+                    r={isSelected ? 7 : 4.5}
                     fill={getNodeColor(node.type)}
-                    stroke={isSelected ? '#FFFFFF' : '#050B1F'}
+                    stroke="#050B1F"
                     strokeWidth={1.5}
                   />
-                  {(isSelected || isConnecting) && (
-                    <circle
-                      cx={cx}
-                      cy={cy}
-                      r={11}
-                      fill="none"
-                      stroke={getNodeColor(node.type)}
-                      strokeWidth={1}
-                      strokeDasharray="2 2"
-                    />
-                  )}
                   {isSelected && (
                     <text
                       x={cx}
-                      y={cy - 12}
+                      y={cy - 10}
                       textAnchor="middle"
                       fill="#38BDF8"
                       fontSize="9"

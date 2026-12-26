@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Navigation2, Shield, Info, Compass } from 'lucide-react';
+import { Navigation2, Info } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
@@ -56,14 +56,6 @@ export const Footer: React.FC = () => {
           <p className="text-[10px] leading-relaxed text-slate-400">
             Distances are approximate and labelled so until laser-measured. Items marked [CONFIRM] are retained as unverified in the dataset.
           </p>
-          <div className="pt-2">
-            <Link
-              to="/admin"
-              className="text-[10px] font-mono text-slate-400 hover:text-cyan border border-slate-700/80 hover:border-cyan/40 px-2 py-1 rounded inline-flex items-center gap-1"
-            >
-              <Shield className="w-3 h-3 text-cyan" /> Admin Portal
-            </Link>
-          </div>
         </div>
       </div>
 

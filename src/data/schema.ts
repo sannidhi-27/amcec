@@ -72,6 +72,20 @@ export const RoomSchema = z.object({
   confirmReason: z.string().optional().nullable(),
   description: z.string().optional().nullable(),
   accessible: z.boolean().default(true),
+  imageUrl: z.string().optional(),
+  aliases: z.array(z.string()).optional(),
+  visitorPermitted: z.boolean().optional(),
+});
+
+export const WallSegmentSchema = z.object({
+  id: z.string(),
+  x1: z.number(),
+  y1: z.number(),
+  x2: z.number(),
+  y2: z.number(),
+  thickness: z.number().default(0.25),
+  kind: z.enum(['exterior', 'partition', 'core']).default('partition'),
+  verified: z.boolean().default(false),
 });
 
 export const FloorInfoSchema = z.object({
@@ -81,6 +95,8 @@ export const FloorInfoSchema = z.object({
   description: z.string(),
   elevation: z.number(),
   buildingId: z.string(),
+  geometryVerified: z.boolean().default(false).optional(),
+  walls: z.array(WallSegmentSchema).optional(),
 });
 
 export const NodeTypeEnum = z.enum([
@@ -109,7 +125,7 @@ export const NavNodeSchema = z.object({
   accessible: z.boolean().default(true),
 });
 
-export const EdgeTypeEnum = z.enum(['outdoor', 'corridor', 'stairs', 'lift', 'door', 'entry']);
+export const EdgeTypeEnum = z.enum(['outdoor', 'corridor', 'stairs', 'lift', 'door', 'entry', 'exit']);
 
 export const NavEdgeSchema = z.object({
   id: z.string(),
@@ -120,6 +136,19 @@ export const NavEdgeSchema = z.object({
   accessible: z.boolean().default(true),
   type: EdgeTypeEnum,
   bidirectional: z.boolean().default(true),
+});
+
+export const FloorPlanFileSchema = z.object({
+  floor: z.number(),
+  name: z.string(),
+  shortName: z.string(),
+  elevation: z.number(),
+  geometryVerified: z.boolean().default(false),
+  verificationNote: z.string().default('Unverified map data — schematic coordinates awaiting traced CAD plan or floor photo calibration.'),
+  walls: z.array(WallSegmentSchema).default([]),
+  rooms: z.array(RoomSchema),
+  nodes: z.array(NavNodeSchema),
+  edges: z.array(NavEdgeSchema),
 });
 
 export const FacilitySchema = z.object({
@@ -182,17 +211,26 @@ export const EventSchema = z.object({
   registeredCount: z.number().default(0),
 });
 
-export const UserRoleEnum = z.enum(['student', 'teacher', 'admin']);
+export const UserRoleEnum = z.enum(['student', 'faculty', 'teacher', 'visitor', 'admin']);
 
 export const UserSchema = z.object({
   id: z.string(),
   email: z.string().email(),
   name: z.string(),
   role: UserRoleEnum,
+  status: z.enum(['active', 'suspended']).optional(),
+  emailVerified: z.boolean().optional(),
   avatar: z.string().optional(),
+  phone: z.string().optional(),
+  city: z.string().optional(),
+  usn: z.string().optional(),
   department: z.string().optional(),
   studentId: z.string().optional(),
   employeeId: z.string().optional(),
+  facultyId: z.string().optional(),
+  designation: z.string().optional(),
+  purpose: z.string().optional(),
+  departmentOrPerson: z.string().optional(),
   semester: z.string().optional(),
   attendancePercentage: z.number().optional(),
   favouriteRooms: z.array(z.string()).default([]),
@@ -242,3 +280,5 @@ export type Notice = z.infer<typeof NoticeSchema>;
 export type CampusEvent = z.infer<typeof EventSchema>;
 export type User = z.infer<typeof UserSchema>;
 export type UserRole = z.infer<typeof UserRoleEnum>;
+export type WallSegment = z.infer<typeof WallSegmentSchema>;
+export type FloorPlanFile = z.infer<typeof FloorPlanFileSchema>;

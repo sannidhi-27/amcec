@@ -1,16 +1,24 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Html5Qrcode } from 'html5-qrcode';
-import { 
-  QrCode, 
-  X, 
-  Camera, 
-  CheckCircle2, 
-  AlertCircle, 
+import jsQR from 'jsqr';
+import {
+  QrCode,
+  X,
+  Camera,
+  CheckCircle2,
+  AlertCircle,
   Sparkles,
-  MapPin
+  ExternalLink,
+  Upload,
+  ShieldCheck,
 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useNavStore } from '../../store/useNavStore';
-import { nodes, roomsList } from '../../data/building';
+import { useVisitorStore } from '../../store/useVisitorStore';
+import { useAuthStore } from '../../store/useAuthStore';
+import { nodes } from '../../data/building';
+import { getRegisteredCheckpoints, parseCheckpointQrPayload, QrCheckpoint } from '../../data/qrCheckpoints';
+import { fetchLiveCheckpoints } from '../../services/firestoreTelemetry';
 
 interface QrScannerModalProps {
   isOpen: boolean;
@@ -18,11 +26,28 @@ interface QrScannerModalProps {
 }
 
 export const QrScannerModal: React.FC<QrScannerModalProps> = ({ isOpen, onClose }) => {
+  const navigate = useNavigate();
   const { setStartNodeId, setSelectedFloor } = useNavStore();
+  const recordCheckpointScan = useVisitorStore((s) => s.recordCheckpointScan);
+
+  const { user, isAuthenticated } = useAuthStore();
   const [cameraActive, setCameraActive] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [scannedResult, setScannedResult] = useState<string | null>(null);
+  const [manualId, setManualId] = useState('');
+  const [registry, setRegistry] = useState<QrCheckpoint[]>(() => getRegisteredCheckpoints());
   const scannerRef = useRef<Html5Qrcode | null>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      fetchLiveCheckpoints().then(setRegistry);
+    }
+  }, [isOpen, isAuthenticated]);
+  const isSecure =
+    typeof window !== 'undefined' &&
+    (window.location.protocol === 'https:' ||
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1');
 
   useEffect(() => {
     if (!isOpen) {
@@ -34,25 +59,32 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({ isOpen, onClose 
 
   const startCamera = async () => {
     setErrorMsg(null);
+    if (!isSecure) {
+      setErrorMsg('Camera QR scanning requires HTTPS. Please upload a QR photo or type the checkpoint ID below.');
+      return;
+    }
+
     try {
       const html5QrCode = new Html5Qrcode('qr-reader');
       scannerRef.current = html5QrCode;
       setCameraActive(true);
 
       await html5QrCode.start(
-        { facingMode: 'environment' },
+        { facingMode: 'environment' }, // Prefer rear camera
         {
           fps: 10,
-          qrbox: { width: 250, height: 250 },
+          qrbox: { width: 240, height: 240 },
         },
         (decodedText) => {
           handleQrResult(decodedText);
         },
         () => {}
       );
-    } catch (err: any) {
+    } catch (err) {
       console.warn('QR camera error:', err);
-      setErrorMsg('Camera access was blocked or is unavailable. You can use the Quick Test Codes below.');
+      setErrorMsg(
+        'Camera permission was denied or unavailable on this device. Use "Upload QR Image" or enter the checkpoint ID manually below.'
+      );
       setCameraActive(false);
     }
   };
@@ -69,111 +101,198 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({ isOpen, onClose 
     setCameraActive(false);
   };
 
-  const handleQrResult = (rawText: string) => {
-    // Format: "campusnav:<nodeId>"
-    let nodeId = rawText.trim();
-    if (nodeId.startsWith('campusnav:')) {
-      nodeId = nodeId.replace('campusnav:', '');
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setErrorMsg(null);
+
+    try {
+      const bitmap = await createImageBitmap(file);
+      const canvas = document.createElement('canvas');
+      canvas.width = bitmap.width;
+      canvas.height = bitmap.height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        setErrorMsg('Unable to process uploaded image.');
+        return;
+      }
+      ctx.drawImage(bitmap, 0, 0);
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const decoded = jsQR(imgData.data, imgData.width, imgData.height);
+      if (decoded?.data) {
+        handleQrResult(decoded.data);
+      } else {
+        setErrorMsg('Could not detect a valid QR code in the uploaded image. Try a clearer photo or type the Checkpoint ID.');
+      }
+    } catch {
+      setErrorMsg('Failed to read image file for QR decoding.');
+    }
+  };
+
+  const handleQrResult = async (rawText: string) => {
+    const parsed = parseCheckpointQrPayload(rawText, registry);
+    if (!parsed.valid || !parsed.nodeId || !parsed.checkpoint) {
+      setErrorMsg(parsed.reason || 'Invalid or disabled checkpoint QR.');
+      return;
     }
 
-    const matchedNode = nodes[nodeId];
-    if (matchedNode) {
-      const room = roomsList.find((r) => r.doorNodeId === nodeId);
-      setStartNodeId(nodeId, room ? room.number : matchedNode.name);
-      setSelectedFloor(matchedNode.floor);
-      setScannedResult(`Verified: ${room ? `Room ${room.number}` : matchedNode.name} (Floor ${matchedNode.floor})`);
-      stopCamera();
-      setTimeout(() => {
-        onClose();
-      }, 1200);
-    } else {
-      setErrorMsg(`Unrecognized door node code: "${nodeId}"`);
+    const matchedNode = nodes[parsed.nodeId];
+    if (!matchedNode) {
+      setErrorMsg(`Checkpoint "${parsed.checkpoint.id}" points to an unmapped node.`);
+      return;
     }
+
+    // Never bypass auth via QR code
+    if (!isAuthenticated || !user) {
+      sessionStorage.setItem('amc_pending_qr_checkpoint', parsed.checkpoint.id);
+      await stopCamera();
+      onClose();
+      navigate(`/checkpoint/${encodeURIComponent(parsed.checkpoint.id)}`);
+      return;
+    }
+
+    setStartNodeId(parsed.nodeId, parsed.checkpoint.shortLabel, parsed.checkpoint.id);
+    setSelectedFloor(matchedNode.floor);
+    await recordCheckpointScan(parsed.checkpoint.id);
+    setScannedResult(`Verified: ${parsed.checkpoint.label} (${parsed.checkpoint.floorLabel})`);
+    await stopCamera();
+    setTimeout(() => {
+      onClose();
+      navigate('/navigate');
+    }, 1000);
   };
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/80 backdrop-blur-md animate-in fade-in">
-      <div className="blueprint-card rounded-2xl p-6 border border-cyan/40 shadow-2xl max-w-md w-full space-y-4">
-        <div className="flex items-center justify-between border-b border-cyan/20 pb-3">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/85 backdrop-blur-md">
+      <div className="bg-white text-slate-900 rounded-2xl p-6 border border-slate-200 shadow-2xl max-w-lg w-full space-y-4 max-h-[90vh] overflow-y-auto">
+        <div className="flex items-center justify-between border-b border-slate-100 pb-3">
           <div className="flex items-center gap-2">
-            <QrCode className="w-5 h-5 text-cyan animate-pulse" />
-            <h2 className="font-heading font-bold text-slate-100 text-base">
-              Scan Door QR Code
-            </h2>
+            <div className="p-2 rounded-xl bg-violet-100 text-violet-700">
+              <QrCode className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="font-heading font-bold text-[#0B173D] text-base">
+                Scan QR Code (Indoor Positioning)
+              </h2>
+              <p className="text-[11px] font-mono text-slate-500">
+                Prefers rear camera • Verified checkpoints only
+              </p>
+            </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-slate-400 hover:text-cyan"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <p className="text-xs text-slate-400 font-mono">
-          Scan the QR placard placed outside any classroom door or exit to set your current location.
-        </p>
+        {/* Permission explanation */}
+        <div className="p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 flex items-start gap-2">
+          <ShieldCheck className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
+          <span>
+            Camera video is decoded locally on your device strictly to read wall/floor checkpoint QR codes. Public campus entry QRs cannot set your indoor room location.
+          </span>
+        </div>
 
-        {/* Video stream container */}
-        <div className="relative aspect-square w-full rounded-xl bg-navy-950 border border-slate-800 overflow-hidden flex flex-col items-center justify-center">
+        {/* Viewfinder */}
+        <div className="relative aspect-[4/3] w-full rounded-xl bg-[#0B173D] border border-slate-200 overflow-hidden flex flex-col items-center justify-center">
           <div id="qr-reader" className="w-full h-full" />
 
           {!cameraActive && !scannedResult && (
             <div className="text-center p-6 space-y-3">
-              <Camera className="w-10 h-10 text-cyan/70 mx-auto" />
-              <button
-                onClick={startCamera}
-                className="px-4 py-2 rounded-xl bg-cyan text-navy-950 font-bold text-xs shadow-lg shadow-cyan/25 hover:bg-cyan-300 transition-colors"
-              >
-                Launch Device Camera
-              </button>
+              <Camera className="w-10 h-10 text-blue-300 mx-auto" />
+              <div className="flex flex-wrap justify-center gap-2">
+                <button
+                  onClick={startCamera}
+                  className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 text-white font-bold text-xs shadow-lg"
+                >
+                  Enable Rear Camera
+                </button>
+                <label className="px-4 py-2.5 rounded-xl bg-white text-[#0B173D] font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-lg">
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>Upload QR Image</span>
+                  <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
+                </label>
+              </div>
             </div>
           )}
 
           {scannedResult && (
-            <div className="absolute inset-0 bg-navy-950/95 flex flex-col items-center justify-center p-4 text-center space-y-2 animate-in zoom-in-95">
+            <div className="absolute inset-0 bg-[#0B173D]/95 flex flex-col items-center justify-center p-4 text-center space-y-2">
               <CheckCircle2 className="w-12 h-12 text-emerald-400 animate-bounce" />
-              <div className="text-sm font-heading font-bold text-slate-100">
-                Location Calibrated!
+              <div className="text-sm font-heading font-bold text-white">
+                Checkpoint Confirmed!
               </div>
-              <div className="text-xs font-mono text-emerald-300">
-                {scannedResult}
-              </div>
+              <div className="text-xs font-mono text-emerald-300">{scannedResult}</div>
             </div>
           )}
         </div>
 
         {errorMsg && (
-          <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs font-mono text-amber-300 flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0" />
+          <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-mono text-amber-800 flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
             <span>{errorMsg}</span>
           </div>
         )}
 
-        {/* Quick Testing Codes (Instant simulator for non-camera testers) */}
-        <div className="pt-2 border-t border-cyan/15 space-y-2">
-          <div className="text-[11px] font-mono text-slate-400 flex items-center gap-1">
-            <Sparkles className="w-3 h-3 text-cyan" />
-            <span>OR TEST WITH SIMULATED DOOR QR:</span>
+        {/* Fallback: Type Checkpoint ID or choose verified checkpoint */}
+        <div className="pt-2 border-t border-slate-100 space-y-2.5">
+          <div className="flex items-center justify-between text-[11px] font-mono text-slate-600">
+            <span className="flex items-center gap-1 font-semibold">
+              <Sparkles className="w-3.5 h-3.5 text-violet-600" />
+              TYPE CHECKPOINT ID OR PICK VERIFIED LANDMARK:
+            </span>
+            <button
+              onClick={() => {
+                onClose();
+                navigate('/qr');
+              }}
+              className="text-blue-600 hover:underline flex items-center gap-1 font-semibold"
+            >
+              <span>All QRs</span>
+              <ExternalLink className="w-3 h-3" />
+            </button>
           </div>
-          <div className="grid grid-cols-3 gap-1.5 text-xs font-mono">
-            {[
-              { label: 'Room 001', code: 'campusnav:door_room_001_f0_0' },
-              { label: 'Room 101', code: 'campusnav:door_room_101_f1_2_col' },
-              { label: 'Room 201', code: 'campusnav:door_room_201_f2_2_col' },
-              { label: 'Room 224', code: 'campusnav:door_room_224_f2_3_col' },
-              { label: 'Room 301', code: 'campusnav:door_room_301_f3_3_col' },
-              { label: 'Seminar 6', code: 'campusnav:door_room_seminar-hall_f6_0_col' },
-            ].map((testItem) => (
-              <button
-                key={testItem.code}
-                onClick={() => handleQrResult(testItem.code)}
-                className="py-1 px-2 rounded bg-navy-800 hover:bg-cyan/20 text-slate-300 hover:text-cyan border border-slate-700 text-[10px]"
-              >
-                {testItem.label}
-              </button>
-            ))}
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (manualId.trim()) handleQrResult(manualId);
+            }}
+            className="flex gap-2"
+          >
+            <input
+              type="text"
+              value={manualId}
+              onChange={(e) => setManualId(e.target.value)}
+              placeholder="e.g. GF-ENT-01, GF-GN-01, F1-LOB-01"
+              className="flex-1 bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs font-mono text-slate-900 focus:outline-none focus:border-blue-600"
+            />
+            <button
+              type="submit"
+              className="px-4 py-2 rounded-lg bg-[#0B173D] text-white text-xs font-bold hover:bg-blue-900"
+            >
+              Verify ID
+            </button>
+          </form>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs font-mono">
+            {registry
+              .filter((c) => c.status === 'ready' && c.enabled)
+              .slice(0, 6)
+              .map((cp) => (
+                <button
+                  key={cp.id}
+                  onClick={() => handleQrResult(cp.id)}
+                  className="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 text-[10px] font-semibold truncate text-left"
+                  title={cp.label}
+                >
+                  {cp.id}: {cp.shortLabel}
+                </button>
+              ))}
           </div>
         </div>
       </div>

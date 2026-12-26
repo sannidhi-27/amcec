@@ -163,6 +163,22 @@ export const LandingPage: React.FC = () => {
                 <Box className="w-4 h-4 text-cyan" />
                 <span>Indoor 7 Floors</span>
               </Link>
+
+              <Link
+                to="/camera-explore"
+                className="px-5 py-3.5 rounded-xl bg-violet-600/20 hover:bg-violet-600/35 text-violet-200 border border-violet-500/40 font-heading font-semibold text-sm flex items-center gap-2 transition-all"
+              >
+                <Sparkles className="w-4 h-4 text-violet-300" />
+                <span>Explore with Camera</span>
+              </Link>
+
+              <Link
+                to="/tour"
+                className="px-5 py-3.5 rounded-xl bg-blue-600/20 hover:bg-blue-600/35 text-blue-200 border border-blue-500/40 font-heading font-semibold text-sm flex items-center gap-2 transition-all"
+              >
+                <Compass className="w-4 h-4 text-blue-300" />
+                <span>Virtual Campus Tour</span>
+              </Link>
             </div>
 
             {/* Quick Metrics Strip */}
@@ -231,8 +247,7 @@ export const LandingPage: React.FC = () => {
                     alt="AMC Engineering College Aerial Campus View"
                     className="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700"
                     onError={(e) => {
-                      // Fallback if base URL differs
-                      (e.target as HTMLImageElement).src = '/campusnav-3d/amc_aerial.jpg';
+                      (e.target as HTMLImageElement).src = './amc_aerial.jpg';
                     }}
                   />
                   {/* Blueprint scanline / tint overlay */}

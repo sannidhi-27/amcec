@@ -1,8 +1,10 @@
 import rawConfig from '../data/campus.config.json';
-import { CampusConfig, Building, Room, NavNode, NavEdge, Notice, CampusEvent, TimetableSlot } from '../data/types';
-import { CampusConfigSchema } from '../data/schema';
+import { CampusConfig, Building, Room, NavNode, NavEdge, Notice, CampusEvent, TimetableSlot, WallSegment, FloorPlanFile } from '../data/types';
+import { CampusConfigSchema, FloorPlanFileSchema } from '../data/schema';
+import { FLOOR_PLANS } from '../data/floors';
+import { validateCampusTopology, TopologyValidationReport } from '../lib/nav/validator';
 
-const STORAGE_KEY = 'campusnav_campus_config_v4';
+const STORAGE_KEY = 'amc_wayfinder_config_v6';
 
 class CampusDataService {
   private config: CampusConfig;
@@ -183,6 +185,144 @@ class CampusDataService {
 
   public getTeacherTimetable(): TimetableSlot[] {
     return this.config.timetables.teacher;
+  }
+
+  // Personal Search / Navigation Log History
+  public logSearch(query: string, roomId?: string): void {
+    try {
+      const key = 'amc_wayfinder_nav_history_v1';
+      const cur = this.getRecentNavLogs();
+      const next = [{ query, roomId, timestamp: Date.now() }, ...cur].slice(0, 25);
+      localStorage.setItem(key, JSON.stringify(next));
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  public getRecentNavLogs(): Array<{ query: string; roomId?: string; timestamp: number }> {
+    try {
+      const raw = localStorage.getItem('amc_wayfinder_nav_history_v1');
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  // Floor-wise geometry, walls, verification state & drop-in JSON import/export
+  public getFloorWalls(floor: number): WallSegment[] {
+    const fl = this.config.floors.find((f) => f.floor === floor);
+    if (fl?.walls && fl.walls.length > 0) return fl.walls;
+    return FLOOR_PLANS[floor]?.walls || [];
+  }
+
+  public isFloorGeometryVerified(floor: number): boolean {
+    const fl = this.config.floors.find((f) => f.floor === floor);
+    if (fl && typeof fl.geometryVerified === 'boolean') return fl.geometryVerified;
+    return FLOOR_PLANS[floor]?.geometryVerified ?? false;
+  }
+
+  public getFloorVerificationNote(floor: number): string {
+    return (
+      FLOOR_PLANS[floor]?.verificationNote ||
+      'Unverified map data — schematic coordinates pending official floor plan.'
+    );
+  }
+
+  public saveFloorWalls(floor: number, walls: WallSegment[], verified = false): void {
+    const updatedFloors = this.config.floors.map((f) =>
+      f.floor === floor ? { ...f, walls, geometryVerified: verified } : f
+    );
+    this.saveConfig({ ...this.config, floors: updatedFloors });
+  }
+
+  public exportFloorPlanJson(floor: number): string {
+    const fl = this.config.floors.find((f) => f.floor === floor);
+    const rooms = Object.values(this.config.rooms).filter((r) => r.floor === floor);
+    const nodes = Object.values(this.config.nodes).filter((n) => n.floor === floor);
+    const nodeIds = new Set(nodes.map((n) => n.id));
+    const edges = this.config.edges.filter((e) => nodeIds.has(e.from) || nodeIds.has(e.to));
+
+    const payload: FloorPlanFile = {
+      floor,
+      name: fl?.name || `Floor ${floor}`,
+      shortName: fl?.shortName || String(floor),
+      elevation: fl?.elevation ?? floor * 4,
+      geometryVerified: this.isFloorGeometryVerified(floor),
+      verificationNote: this.getFloorVerificationNote(floor),
+      walls: this.getFloorWalls(floor),
+      rooms,
+      nodes,
+      edges,
+    };
+    return JSON.stringify(payload, null, 2);
+  }
+
+  public importFloorPlanJson(floor: number, jsonString: string): { success: boolean; error?: string } {
+    try {
+      const parsed = JSON.parse(jsonString);
+      const validated = FloorPlanFileSchema.safeParse({ ...parsed, floor });
+      if (!validated.success) {
+        return {
+          success: false,
+          error: validated.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; '),
+        };
+      }
+
+      const data = validated.data;
+      const nextRooms = { ...this.config.rooms };
+      for (const id of Object.keys(nextRooms)) {
+        if (nextRooms[id].floor === floor) delete nextRooms[id];
+      }
+      for (const r of data.rooms) nextRooms[r.id] = r;
+
+      const nextNodes = { ...this.config.nodes };
+      const removedNodeIds = new Set<string>();
+      for (const id of Object.keys(nextNodes)) {
+        if (nextNodes[id].floor === floor && !nextNodes[id].type.startsWith('outdoor')) {
+          removedNodeIds.add(id);
+          delete nextNodes[id];
+        }
+      }
+      for (const n of data.nodes) nextNodes[n.id] = n;
+
+      const incomingEdgeIds = new Set(data.edges.map((e) => e.id));
+      const keptEdges = this.config.edges.filter(
+        (e) => !incomingEdgeIds.has(e.id) && !(removedNodeIds.has(e.from) && removedNodeIds.has(e.to))
+      );
+      const nextEdges = [...keptEdges, ...data.edges];
+
+      const nextFloors = this.config.floors.map((f) =>
+        f.floor === floor
+          ? { ...f, walls: data.walls, geometryVerified: data.geometryVerified }
+          : f
+      );
+
+      this.saveConfig({
+        ...this.config,
+        floors: nextFloors,
+        rooms: nextRooms,
+        nodes: nextNodes,
+        edges: nextEdges,
+      });
+
+      return { success: true };
+    } catch (e: any) {
+      return { success: false, error: e?.message || 'Invalid JSON floor file' };
+    }
+  }
+
+  public validateTopology(): TopologyValidationReport {
+    const wallsByFloor: Record<number, WallSegment[]> = {};
+    for (const fl of this.config.floors) {
+      wallsByFloor[fl.floor] = this.getFloorWalls(fl.floor);
+    }
+    return validateCampusTopology({
+      rooms: Object.values(this.config.rooms),
+      nodes: this.config.nodes,
+      edges: this.config.edges,
+      wallsByFloor,
+      startNodeId: 'node_exit_north',
+    });
   }
 }
 

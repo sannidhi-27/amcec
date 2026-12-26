@@ -2,7 +2,6 @@ import React, { useRef, useState, useEffect, Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, PerspectiveCamera } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
-import * as THREE from 'three';
 import { floors } from '../../data/building';
 import { useNavStore } from '../../store/useNavStore';
 import { FloorMesh } from './FloorMesh';
@@ -10,16 +9,15 @@ import { CoreMesh } from './CoreMesh';
 import { RouteMesh } from './RouteMesh';
 import { BeaconMesh } from './BeaconMesh';
 import { GaneshaShrineMesh } from './GaneshaShrineMesh';
+import { FirstPersonWalker } from './FirstPersonWalker';
 import { SceneControls } from './SceneControls';
 import { SvgBlueprintFallback } from './SvgBlueprintFallback';
-import { Loader2 } from 'lucide-react';
 
 interface BuildingSceneProps {
   className?: string;
   force2D?: boolean;
 }
 
-// Error Boundary for WebGL context failure or unsupported environments
 class WebGLErrorBoundary extends React.Component<
   { children: React.ReactNode; fallback: React.ReactNode },
   { hasError: boolean }
@@ -33,7 +31,7 @@ class WebGLErrorBoundary extends React.Component<
     return { hasError: true };
   }
 
-  componentDidCatch(error: any) {
+  componentDidCatch(error: unknown) {
     console.warn('WebGL Rendering Error, falling back to 2D SVG Blueprint:', error);
   }
 
@@ -49,12 +47,10 @@ export const BuildingScene: React.FC<BuildingSceneProps> = ({
   className = '',
   force2D = false,
 }) => {
-  const { explode, selectedFloor, isolateFloor } = useNavStore();
+  const { explode, selectedFloor, isolateFloor, cameraViewMode, setCameraViewMode } = useNavStore();
   const controlsRef = useRef<OrbitControlsImpl>(null);
-  const [is2DMode, setIs2DMode] = useState(force2D);
   const [webglSupported, setWebglSupported] = useState(true);
 
-  // Check WebGL availability on mount
   useEffect(() => {
     try {
       const canvas = document.createElement('canvas');
@@ -62,12 +58,13 @@ export const BuildingScene: React.FC<BuildingSceneProps> = ({
       if (!gl) {
         setWebglSupported(false);
       }
-    } catch (e) {
+    } catch {
       setWebglSupported(false);
     }
   }, []);
 
   const handleResetCamera = () => {
+    setCameraViewMode('orbit-3d');
     if (controlsRef.current) {
       const targetY = isolateFloor ? selectedFloor * 4.0 * (1 + explode * 2.5) : 10;
       controlsRef.current.target.set(0, targetY, 0);
@@ -77,6 +74,7 @@ export const BuildingScene: React.FC<BuildingSceneProps> = ({
   };
 
   const handleTopDownView = () => {
+    setCameraViewMode('overhead');
     if (controlsRef.current) {
       const targetY = selectedFloor * 4.0 * (1 + explode * 2.5);
       controlsRef.current.target.set(0, targetY, 0);
@@ -85,13 +83,15 @@ export const BuildingScene: React.FC<BuildingSceneProps> = ({
     }
   };
 
-  if (!webglSupported || is2DMode || force2D) {
+  const is2DMode = !webglSupported || force2D || cameraViewMode === '2d-plan';
+
+  if (is2DMode) {
     return (
       <div className={`relative w-full h-full min-h-[450px] ${className}`}>
         <SvgBlueprintFallback />
         <SceneControls
           is2DMode={true}
-          onToggle2DMode={() => setIs2DMode(false)}
+          onToggle2DMode={() => setCameraViewMode('orbit-3d')}
         />
       </div>
     );
@@ -99,18 +99,15 @@ export const BuildingScene: React.FC<BuildingSceneProps> = ({
 
   return (
     <div className={`relative w-full h-full min-h-[450px] bg-navy-900 select-none overflow-hidden ${className}`}>
-      {/* Background blueprint subtle grid */}
       <div className="absolute inset-0 bg-blueprint-grid opacity-30 pointer-events-none" />
 
-      {/* Floating 3D HUD Controls */}
       <SceneControls
         onResetCamera={handleResetCamera}
         onTopDownView={handleTopDownView}
         is2DMode={false}
-        onToggle2DMode={() => setIs2DMode(true)}
+        onToggle2DMode={() => setCameraViewMode('2d-plan')}
       />
 
-      {/* WebGL Canvas */}
       <WebGLErrorBoundary fallback={<SvgBlueprintFallback />}>
         <Canvas
           shadows
@@ -119,74 +116,59 @@ export const BuildingScene: React.FC<BuildingSceneProps> = ({
         >
           <PerspectiveCamera
             makeDefault
-            position={[48, 42, 54]}
-            fov={45}
-            near={0.5}
+            position={[34, 22, 38]}
+            fov={cameraViewMode === 'first-person' ? 58 : 42}
+            near={0.2}
             far={1000}
           />
           <OrbitControls
             ref={controlsRef}
+            enabled={cameraViewMode !== 'first-person'}
             enableDamping
             dampingFactor={0.08}
-            minDistance={10}
+            minDistance={6}
             maxDistance={180}
-            maxPolarAngle={Math.PI / 2 + 0.05} // don't go too far below ground plane
+            maxPolarAngle={Math.PI / 2 + 0.05}
             target={[0, isolateFloor ? selectedFloor * 4.0 * (1 + explode * 2.5) : 10, 0]}
           />
 
-          {/* Lighting */}
-          <ambientLight intensity={0.8} color="#0C1E4A" />
+          <ambientLight intensity={cameraViewMode === 'first-person' ? 1.15 : 0.85} color="#DBEAFE" />
           <directionalLight
             position={[40, 60, 30]}
             intensity={1.2}
             color="#E0F2FE"
             castShadow
           />
-          <directionalLight
-            position={[-40, 50, -30]}
-            intensity={0.6}
-            color="#38BDF8"
-          />
-          <pointLight position={[0, 30, 0]} intensity={0.5} color="#22D3EE" />
+          <directionalLight position={[-40, 50, -30]} intensity={0.65} color="#38BDF8" />
+          <pointLight position={[0, 30, 0]} intensity={0.55} color="#8B5CF6" />
 
-          {/* Ground Foundation Grid */}
-          <gridHelper
-            args={[120, 60, '#0284C7', '#0A173B']}
-            position={[0, -0.2, 0]}
-          />
+          <gridHelper args={[120, 60, '#0284C7', '#0A173B']} position={[0, -0.2, 0]} />
 
-          {/* Procedural Building Model */}
           <Suspense fallback={null}>
             <group position={[0, 0, 0]}>
-              {/* Floors */}
               {floors.map((floor) => (
-                <FloorMesh
-                  key={floor.floor}
-                  floor={floor}
-                  explodeFactor={explode}
-                />
+                <FloorMesh key={floor.floor} floor={floor} explodeFactor={explode} />
               ))}
 
-              {/* Central Core & Elevators */}
               <CoreMesh explodeFactor={explode} />
-
-              {/* Animated Glowing Route */}
               <RouteMesh explodeFactor={explode} />
-
-              {/* Start & Destination Beacons */}
               <BeaconMesh explodeFactor={explode} />
-
-              {/* Ground Floor Auspicious Lord Ganesha Shrine */}
               <GaneshaShrineMesh explodeFactor={explode} />
+              <FirstPersonWalker explodeFactor={explode} controlsRef={controlsRef} />
             </group>
           </Suspense>
         </Canvas>
       </WebGLErrorBoundary>
 
-      {/* Campus Compass Rose Watermark */}
-      <div className="absolute bottom-4 left-4 pointer-events-none flex items-center gap-2 text-slate-400 font-mono text-[11px] bg-navy-950/70 px-2.5 py-1 rounded border border-cyan/20">
+      <div className="absolute bottom-4 left-4 pointer-events-none flex items-center gap-2 text-slate-300 font-mono text-[11px] bg-navy-950/85 px-3 py-1.5 rounded-lg border border-cyan/30 backdrop-blur-md">
         <span className="w-2 h-2 rounded-full bg-cyan animate-ping" />
-        <span>NORTH ↑ • 7 FLOORS (G - 6) • LIVE 3D</span>
+        <span>
+          {cameraViewMode === 'first-person'
+            ? 'FIRST-PERSON CORRIDOR WALK • LIVE ROUTE'
+            : cameraViewMode === 'overhead'
+            ? 'OVERHEAD TRACKING VIEW • LIVE ROUTE'
+            : 'NORTH ↑ • 7 FLOORS (G - 6) • LIVE 3D'}
+        </span>
       </div>
     </div>
   );

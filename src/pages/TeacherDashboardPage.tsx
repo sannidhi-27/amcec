@@ -1,282 +1,430 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import {
   Briefcase,
   Calendar,
-  Clock,
-  MapPin,
   Navigation,
-  Bell,
-  Users,
   Building2,
-  Sparkles,
-  ChevronRight,
-  Layers,
-  CheckCircle2,
-  AlertCircle,
   DoorOpen,
-  PhoneCall
+  Search,
+  QrCode,
+  Volume2,
+  Save,
+  Bookmark,
+  Trash2,
 } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore';
 import { useNavStore } from '../store/useNavStore';
 import { campusDataService } from '../services/campusDataService';
+import { fetchUserNavHistory, fetchUserQrScans, NavHistoryRecord, QrScanRecord } from '../services/firestoreTelemetry';
 import { roomsList } from '../data/building';
+import { PersonalDashboardLayout, DashboardSectionId } from '../components/dashboard/PersonalDashboardLayout';
+import { VOICE_LANGUAGES } from '../lib/voice/translations';
+
+const SAVED_FACULTY_KEY = 'amc_wayfinder_faculty_saved_v1';
 
 export const TeacherDashboardPage: React.FC = () => {
   const navigate = useNavigate();
-  const user = useAuthStore((state) => state.user);
-  const { setDestinationRoomId, setSelectedFloor, setSelectedRoomId } = useNavStore();
+  const { user, updateOwnProfile, logout } = useAuthStore();
+  const { setDestinationRoomId, setSelectedFloor, setSelectedRoomId, voiceLang, setVoiceLang } = useNavStore();
 
+  const [activeSection, setActiveSection] = useState<DashboardSectionId>('dashboard');
   const [activeDay, setActiveDay] = useState<'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday'>('Monday');
 
-  const timetable = campusDataService.getTeacherTimetable();
-  const notices = campusDataService.getNotices();
-  const daySlots = timetable.filter((slot) => slot.day === activeDay);
+  const [navHistory, setNavHistory] = useState<NavHistoryRecord[]>([]);
+  const [qrScans, setQrScans] = useState<QrScanRecord[]>([]);
+  const [roomSearch, setRoomSearch] = useState('');
 
-  const handleNavigateToRoom = (roomNumber: string) => {
-    const room = roomsList.find((r) => r.number.toLowerCase() === roomNumber.toLowerCase());
+  const [savedIds, setSavedIds] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem(`${SAVED_FACULTY_KEY}_${user?.id || 'default'}`);
+      if (raw) return JSON.parse(raw);
+    } catch {
+      // ignore
+    }
+    return ['room_224_f2_3_col', 'room_223_f2_3_col', 'room_seminar-hall_f6_0_col', 'room_004_f0_2'];
+  });
+
+  const [editName, setEditName] = useState(user?.name || '');
+  const [editPhone, setEditPhone] = useState(user?.phone || '');
+  const [editDept, setEditDept] = useState(user?.department || '');
+  const [editDesignation, setEditDesignation] = useState(user?.designation || '');
+  const [profileMsg, setProfileMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!user?.id) return;
+    fetchUserNavHistory(user.id).then(setNavHistory);
+    fetchUserQrScans(user.id).then(setQrScans);
+  }, [user?.id]);
+
+  const timetable = campusDataService.getTeacherTimetable();
+  const daySlots = timetable.filter((slot) => slot.day === activeDay);
+  const savedRooms = roomsList.filter((r) => savedIds.includes(r.id));
+
+  const persistSaved = (next: string[]) => {
+    setSavedIds(next);
+    localStorage.setItem(`${SAVED_FACULTY_KEY}_${user?.id || 'default'}`, JSON.stringify(next));
+  };
+
+  const handleNavigateToRoom = (roomIdOrNumber: string) => {
+    const room =
+      roomsList.find((r) => r.id === roomIdOrNumber) ||
+      roomsList.find((r) => r.number.toLowerCase() === roomIdOrNumber.toLowerCase());
     if (room) {
       setSelectedFloor(room.floor);
       setSelectedRoomId(room.id);
       setDestinationRoomId(room.id, room.number);
       navigate('/navigate');
     } else {
-      navigate(`/search?q=${encodeURIComponent(roomNumber)}`);
+      navigate(`/search?q=${encodeURIComponent(roomIdOrNumber)}`);
     }
   };
 
-  const assignedRooms = [
-    { number: '224', name: 'HOD CSE Cabin', floor: 2, type: 'Office / HOD', status: 'Occupied by You' },
-    { number: '223', name: 'CSE Advanced Research Lab', floor: 2, type: 'Lab', status: 'Available' },
-    { number: '221', name: 'Cloud Computing Lab', floor: 2, type: 'Lab', status: 'Class in Progress' },
-    { number: 'Seminar-Hall', name: 'Main Seminar Hall', floor: 6, type: 'Seminar', status: 'Reserved 2:00 PM' },
-  ];
+  const handleSaveProfile = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const res = await updateOwnProfile({
+      fullName: editName,
+      phone: editPhone,
+      department: editDept,
+      designation: editDesignation,
+    });
+    setProfileMsg(res.success ? 'Faculty profile saved to Firestore.' : res.error || 'Update failed.');
+    setTimeout(() => setProfileMsg(null), 3500);
+  };
 
-  const days: Array<'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday'> = [
-    'Monday',
-    'Tuesday',
-    'Wednesday',
-    'Thursday',
-    'Friday',
-  ];
+  const officeMatches = roomsList
+    .filter((r) => {
+      const q = roomSearch.trim().toLowerCase();
+      if (!q) return r.type === 'hod' || r.type === 'staff' || r.type === 'lab' || r.type === 'seminar';
+      return (
+        r.name.toLowerCase().includes(q) ||
+        r.number.toLowerCase().includes(q) ||
+        (r.department || '').toLowerCase().includes(q)
+      );
+    })
+    .slice(0, 12);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-4 lg:p-8 max-w-7xl mx-auto space-y-8">
-      {/* Top Welcome & Profile Bar */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#170E03] via-slate-900 to-[#1F1404] border border-amber-500/30 p-6 lg:p-8 shadow-2xl">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <div className="relative">
-              <img
-                src={user?.avatar || 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80'}
-                alt={user?.name || 'Faculty Member'}
-                className="w-16 h-16 rounded-2xl object-cover border-2 border-amber-400 shadow-lg shadow-amber-500/20"
-              />
-              <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-amber-400 border-2 border-slate-900 rounded-full" title="Faculty Active" />
-            </div>
+    <PersonalDashboardLayout
+      activeSection={activeSection}
+      onSelectSection={setActiveSection}
+      userName={user?.name || 'Faculty Member'}
+      userRoleBadge="FACULTY PORTAL"
+      userSubtext={`${user?.facultyId || 'Faculty ID'} • ${user?.department || 'AMC Engineering College'}`}
+      onLogout={logout}
+      showVtuMarks={false}
+    >
+      {activeSection === 'dashboard' && (
+        <div className="space-y-6">
+          <div className="rounded-3xl bg-gradient-to-r from-[#0B173D] via-[#1B2B65] to-[#4C1D95] text-white p-6 sm:p-7 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold">
-                  FACULTY & HOD PORTAL
-                </span>
-                <span className="text-xs text-slate-400 font-mono">Cabin: Room 224 (Floor 2)</span>
+              <div className="text-[11px] font-mono text-amber-200 uppercase">
+                AMC WAYFINDER • FACULTY & OFFICE WORKSPACE
               </div>
-              <h1 className="text-2xl lg:text-3xl font-heading font-black text-white">
-                {user?.name || 'Dr. Sunita Rao'}
+              <h1 className="text-2xl sm:text-3xl font-heading font-extrabold mt-1">
+                {user?.name || 'Faculty Member'}
               </h1>
-              <p className="text-xs text-slate-300 mt-0.5">
-                Professor & Head of Department • Computer Science & Engineering • AMC Engineering College
+              <p className="text-xs text-slate-200 mt-1">
+                ID: <span className="font-mono font-bold">{user?.facultyId || '—'}</span> •{' '}
+                {user?.designation || 'Faculty'} • {user?.department || 'Department'}
               </p>
+              <p className="text-[11px] font-mono text-blue-200 mt-0.5">{user?.email}</p>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              <Link
+                to="/navigate"
+                className="px-4 py-2.5 rounded-xl bg-white text-[#0B173D] font-heading font-bold text-xs flex items-center gap-1.5 shadow-md"
+              >
+                <Navigation className="w-4 h-4 text-blue-600" />
+                <span>Open 7-Floor Nav</span>
+              </Link>
+              <Link
+                to="/campus"
+                className="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-bold text-xs flex items-center gap-1.5 shadow-md"
+              >
+                <DoorOpen className="w-4 h-4" />
+                <span>3D Campus</span>
+              </Link>
             </div>
           </div>
 
-          {/* Quick Action Buttons */}
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => handleNavigateToRoom('224')}
-              className="px-4 py-2.5 rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-bold flex items-center gap-2 transition-all"
-            >
-              <DoorOpen className="w-4 h-4" />
-              <span>Route to My Cabin (224)</span>
-            </button>
-            <Link
-              to="/campus"
-              className="px-4 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold text-xs flex items-center gap-2 shadow-lg shadow-amber-500/20 transition-all"
-            >
-              <Navigation className="w-4 h-4" />
-              <span>Campus 3D</span>
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Faculty Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left 2 Cols: Teaching Schedule */}
-        <div className="lg:col-span-2 space-y-6">
-          {/* Day Selector */}
-          <div className="bg-[#050B1F]/90 backdrop-blur-xl border border-amber-500/30 rounded-2xl p-4 shadow-xl">
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
-              <div className="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase font-bold">
-                <Calendar className="w-4 h-4" />
-                <span>TEACHING & LECTURE TIMETABLE</span>
+          {/* Search Classrooms & Faculty Offices */}
+          <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h2 className="font-heading font-bold text-[#0B173D] text-base flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-blue-600" />
+                <span>Search Classrooms, Labs & Faculty Cabins</span>
+              </h2>
+              <div className="relative sm:w-72">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={roomSearch}
+                  onChange={(e) => setRoomSearch(e.target.value)}
+                  placeholder="Room number, lab, HOD cabin..."
+                  className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs"
+                />
               </div>
-              <span className="text-xs text-slate-400 font-mono">Academic Year 2026</span>
             </div>
 
-            <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
-              {days.map((day) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {officeMatches.map((r) => (
                 <button
-                  key={day}
-                  onClick={() => setActiveDay(day)}
-                  className={`flex-1 min-w-[90px] py-2 px-3 rounded-xl font-mono text-xs transition-all ${
-                    activeDay === day
-                      ? 'bg-amber-500 text-slate-950 font-bold shadow-lg shadow-amber-500/20'
-                      : 'bg-white/5 text-slate-300 hover:bg-white/10 border border-white/5'
-                  }`}
+                  key={r.id}
+                  onClick={() => handleNavigateToRoom(r.id)}
+                  className="p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 text-left flex items-center justify-between gap-2 transition-all"
                 >
-                  {day}
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-mono font-bold text-blue-700">
+                      {r.number} • {r.floor === 0 ? 'Ground' : `Floor ${r.floor}`}
+                    </div>
+                    <div className="font-bold text-xs text-[#0B173D] truncate">{r.name}</div>
+                  </div>
+                  <Navigation className="w-4 h-4 text-blue-600 shrink-0" />
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Timetable slots */}
-          <div className="space-y-3">
-            {daySlots.length === 0 ? (
-              <div className="p-8 text-center bg-white/5 rounded-2xl border border-white/5 text-slate-400">
-                <p>No teaching sessions scheduled for {activeDay}. Department research and office hours.</p>
+          {/* Academic Timetable Shortcut */}
+          <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div className="flex items-center gap-2 font-heading font-bold text-[#0B173D] text-base">
+                <Calendar className="w-4 h-4 text-blue-600" />
+                <span>Lecture & Seminar Room Shortcuts</span>
               </div>
-            ) : (
-              daySlots.map((slot) => (
-                <div
-                  key={slot.id}
-                  className="bg-[#050B1F]/80 backdrop-blur-md border border-amber-500/20 hover:border-amber-500/50 rounded-2xl p-4 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
-                >
-                  <div className="flex items-start gap-3.5">
-                    <div className="px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 font-mono font-bold text-center shrink-0">
-                      <span className="block text-xs text-slate-400">{slot.time.split(' - ')[0]}</span>
-                      <span className="text-sm">{slot.roomNumber}</span>
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h3 className="font-heading font-bold text-base text-white group-hover:text-amber-300 transition-colors">
-                          {slot.subject}
-                        </h3>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 text-slate-300">
-                          {slot.subjectCode}
-                        </span>
-                      </div>
-                      <div className="text-xs text-slate-400 font-mono mt-1 flex flex-wrap items-center gap-2">
-                        <span>Cohort: 6th Sem CS-A</span>
-                        <span>•</span>
-                        <span className="text-amber-400">
-                          Floor {roomsList.find((r) => r.number === slot.roomNumber)?.floor ?? 2}
-                        </span>
-                        <span>•</span>
-                        <span>{slot.time}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2 shrink-0">
-                    <button
-                      onClick={() => handleNavigateToRoom(slot.roomNumber)}
-                      className="py-2 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-md shadow-amber-500/20 transition-all active:scale-95"
-                    >
-                      <Navigation className="w-3.5 h-3.5" />
-                      <span>Navigate to Lecture</span>
-                    </button>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-
-          {/* Assigned Rooms & Laboratories */}
-          <div className="bg-[#050B1F]/90 backdrop-blur-xl border border-amber-500/30 rounded-2xl p-5 shadow-xl space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-white/10 text-amber-400 font-mono text-xs uppercase font-bold">
-              <span className="flex items-center gap-2">
-                <Building2 className="w-4 h-4" />
-                DEPARTMENT ROOMS & LABS IN-CHARGE
-              </span>
-              <span className="text-slate-400 text-[11px]">Floor 2</span>
+              <div className="flex gap-1.5 overflow-x-auto">
+                {(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] as const).map((d) => (
+                  <button
+                    key={d}
+                    onClick={() => setActiveDay(d)}
+                    className={`px-3 py-1 rounded-lg text-xs font-semibold ${
+                      activeDay === d ? 'bg-[#0B173D] text-white' : 'bg-slate-100 text-slate-600'
+                    }`}
+                  >
+                    {d.slice(0, 3)}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {assignedRooms.map((r) => (
-                <div key={r.number} className="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-xs font-bold border border-amber-500/30">
-                      {r.number}
-                    </span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                      {r.status}
-                    </span>
-                  </div>
+            <div className="space-y-2.5">
+              {daySlots.map((slot) => (
+                <div
+                  key={slot.id}
+                  className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3"
+                >
                   <div>
-                    <h4 className="font-bold text-white text-xs">{r.name}</h4>
-                    <p className="text-[11px] text-slate-400 font-mono">Floor {r.floor} • {r.type}</p>
+                    <div className="font-bold text-xs text-[#0B173D]">
+                      {slot.subject} ({slot.subjectCode})
+                    </div>
+                    <div className="text-[11px] font-mono text-slate-500">
+                      Room {slot.roomNumber} • {slot.time}
+                    </div>
                   </div>
                   <button
-                    onClick={() => handleNavigateToRoom(r.number)}
-                    className="w-full py-1.5 px-2 rounded-lg bg-white/5 hover:bg-amber-500/20 hover:text-amber-300 text-slate-300 text-[11px] font-mono flex items-center justify-center gap-1.5 transition-colors border border-white/5"
+                    onClick={() => handleNavigateToRoom(slot.roomNumber)}
+                    className="px-3 py-1.5 rounded-lg bg-[#0B173D] text-white text-xs font-bold shrink-0"
                   >
-                    <Navigation className="w-3 h-3" />
-                    <span>Route to {r.number}</span>
+                    Route →
                   </button>
                 </div>
               ))}
             </div>
           </div>
         </div>
+      )}
 
-        {/* Right Col: Notices & Administrative Support */}
-        <div className="space-y-6">
-          {/* Department Circulars */}
-          <div className="bg-[#050B1F]/90 backdrop-blur-xl border border-amber-500/30 rounded-2xl p-5 shadow-xl space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-white/10">
-              <div className="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase font-bold">
-                <Bell className="w-4 h-4 text-amber-400" />
-                <span>FACULTY & DEPT NOTICES</span>
-              </div>
-              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+      {(activeSection === 'profile' || activeSection === 'details') && (
+        <form onSubmit={handleSaveProfile} className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xl font-heading font-extrabold text-[#0B173D]">
+              Faculty Profile & Credentials
+            </h2>
+            <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-violet-100 text-violet-800 font-bold">
+              FACULTY
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div className="text-slate-500 font-mono">REGISTERED EMAIL</div>
+              <div className="font-mono font-bold text-sm text-[#0B173D] mt-0.5">{user?.email}</div>
             </div>
-
-            <div className="space-y-3">
-              {notices.map((n) => (
-                <div key={n.id} className="p-3 rounded-xl bg-white/5 border border-white/5 text-xs space-y-1">
-                  <div className="flex items-center justify-between text-[11px] font-mono">
-                    <span className="text-amber-300 font-semibold uppercase">{n.category}</span>
-                    <span className="text-slate-400">{n.date}</span>
-                  </div>
-                  <h4 className="font-bold text-white text-xs">{n.title}</h4>
-                  <p className="text-slate-300 text-[11px] leading-relaxed">{n.content}</p>
-                </div>
-              ))}
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div className="text-slate-500 font-mono">FACULTY ID (ADMIN LOCKED)</div>
+              <div className="font-mono font-bold text-sm text-[#0B173D] mt-0.5">{user?.facultyId || '—'}</div>
             </div>
           </div>
 
-          {/* Quick Contacts */}
-          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 text-xs space-y-3">
-            <div className="flex items-center gap-2 text-slate-300 font-mono font-bold uppercase">
-              <PhoneCall className="w-4 h-4 text-amber-400" />
-              <span>ACADEMIC DIRECTORY</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div>
+              <label className="font-mono font-bold text-slate-600 block mb-1">FULL NAME</label>
+              <input
+                type="text"
+                value={editName}
+                onChange={(e) => setEditName(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300"
+              />
             </div>
-            <p className="text-slate-300 text-[11px]">
-              Dean of Academics Office: <strong className="text-white font-mono">Ext 1002</strong>
-            </p>
-            <p className="text-slate-300 text-[11px]">
-              Examination Cell: <strong className="text-white font-mono">Ext 1045</strong>
-            </p>
-            <p className="text-slate-300 text-[11px]">
-              IT & Network Support Desk: <strong className="text-white font-mono">Ext 2200</strong>
-            </p>
+            <div>
+              <label className="font-mono font-bold text-slate-600 block mb-1">PHONE NUMBER</label>
+              <input
+                type="tel"
+                value={editPhone}
+                onChange={(e) => setEditPhone(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300"
+              />
+            </div>
+            <div>
+              <label className="font-mono font-bold text-slate-600 block mb-1">DEPARTMENT</label>
+              <input
+                type="text"
+                value={editDept}
+                onChange={(e) => setEditDept(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300"
+              />
+            </div>
+            <div>
+              <label className="font-mono font-bold text-slate-600 block mb-1">DESIGNATION</label>
+              <input
+                type="text"
+                value={editDesignation}
+                onChange={(e) => setEditDesignation(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300"
+              />
+            </div>
+          </div>
+
+          {profileMsg && (
+            <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-semibold">
+              {profileMsg}
+            </div>
+          )}
+
+          <button
+            type="submit"
+            className="px-5 py-2.5 rounded-xl bg-[#0B173D] text-white text-xs font-bold flex items-center gap-2"
+          >
+            <Save className="w-4 h-4" />
+            <span>Save Faculty Details</span>
+          </button>
+        </form>
+      )}
+
+      {activeSection === 'visits' && (
+        <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
+          <h2 className="text-xl font-heading font-extrabold text-[#0B173D]">
+            Navigation & QR Checkpoint Activity
+          </h2>
+          <div className="space-y-2">
+            <div className="text-xs font-mono font-bold text-slate-500">RECENT ROUTES ({navHistory.length})</div>
+            {navHistory.length === 0 ? (
+              <p className="text-xs text-slate-500">No routes logged yet.</p>
+            ) : (
+              navHistory.map((item) => (
+                <div key={item.id} className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
+                  <div>
+                    <div className="font-bold text-[#0B173D]">
+                      {item.startLabel} → {item.destinationName}
+                    </div>
+                    <div className="font-mono text-[11px] text-slate-500">
+                      Floors {item.floorFrom === 0 ? 'G' : item.floorFrom}→{item.floorTo === 0 ? 'G' : item.floorTo} • {item.distanceM}m • {new Date(item.createdAtMs).toLocaleString()}
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => handleNavigateToRoom(item.destinationRoomId)}
+                    className="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-semibold"
+                  >
+                    Route Again
+                  </button>
+                </div>
+              ))
+            )}
+          </div>
+
+          <div className="space-y-2 pt-3 border-t border-slate-100">
+            <div className="text-xs font-mono font-bold text-slate-500">QR CHECKPOINTS SCANNED ({qrScans.length})</div>
+            {qrScans.length === 0 ? (
+              <p className="text-xs text-slate-500">No QR checkpoint scans recorded yet.</p>
+            ) : (
+              qrScans.map((scan) => (
+                <div key={scan.id} className="p-3 rounded-xl bg-violet-50 border border-violet-200 flex items-center justify-between text-xs">
+                  <div className="flex items-center gap-2">
+                    <QrCode className="w-4 h-4 text-violet-700" />
+                    <div>
+                      <div className="font-bold text-[#0B173D]">{scan.label} ({scan.checkpointId})</div>
+                      <div className="font-mono text-[11px] text-slate-500">
+                        Floor {scan.floor === 0 ? 'G' : scan.floor} • {new Date(scan.createdAtMs).toLocaleString()}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))
+            )}
           </div>
         </div>
-      </div>
-    </div>
+      )}
+
+      {activeSection === 'saved' && (
+        <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h2 className="text-xl font-heading font-extrabold text-[#0B173D] flex items-center gap-2">
+            <Bookmark className="w-5 h-5 text-blue-600" />
+            <span>Saved Rooms & Labs</span>
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {savedRooms.map((r) => (
+              <div key={r.id} className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="font-mono font-bold text-xs text-blue-700">{r.number}</div>
+                  <div className="font-bold text-sm text-[#0B173D] truncate">{r.name}</div>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    onClick={() => handleNavigateToRoom(r.id)}
+                    className="px-3 py-1.5 rounded-lg bg-[#0B173D] text-white text-xs font-bold"
+                  >
+                    Go
+                  </button>
+                  <button
+                    onClick={() => persistSaved(savedIds.filter((x) => x !== r.id))}
+                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {activeSection === 'settings' && (
+        <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h2 className="text-xl font-heading font-extrabold text-[#0B173D] flex items-center gap-2">
+            <Volume2 className="w-5 h-5 text-blue-600" />
+            <span>Voice Navigation Language</span>
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {VOICE_LANGUAGES.map((l) => (
+              <button
+                key={l.code}
+                onClick={() => setVoiceLang(l.code)}
+                className={`px-4 py-2 rounded-xl text-xs font-semibold border ${
+                  voiceLang === l.code
+                    ? 'bg-[#0B173D] text-white border-[#0B173D]'
+                    : 'bg-slate-50 text-slate-700 border-slate-200'
+                }`}
+              >
+                {l.label} ({l.nativeLabel})
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </PersonalDashboardLayout>
   );
 };
+
+export const FacultyDashboardPage = TeacherDashboardPage;

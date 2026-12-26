@@ -1,325 +1,384 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { 
-  UserCheck, 
-  MapPin, 
-  Navigation, 
-  Compass, 
-  LogOut, 
-  Clock, 
-  Building, 
-  Layers, 
-  ArrowRight, 
-  CheckCircle, 
-  Coffee, 
-  BookOpen, 
-  Users, 
-  Sparkles,
+import {
+  MapPin,
+  Navigation,
+  Compass,
+  Building,
   Award,
-  ShieldCheck
+  BookOpen,
+  Users,
+  CheckCircle,
+  Camera,
+  QrCode,
+  Volume2,
+  Save,
 } from 'lucide-react';
-import { useVisitorStore } from '../store/useVisitorStore';
+import { useAuthStore } from '../store/useAuthStore';
 import { useNavStore } from '../store/useNavStore';
 import { CampusQrCard } from '../components/qr/CampusQrCard';
+import { PersonalDashboardLayout, DashboardSectionId } from '../components/dashboard/PersonalDashboardLayout';
+import { VOICE_LANGUAGES } from '../lib/voice/translations';
+import { fetchUserNavHistory, fetchUserQrScans, NavHistoryRecord, QrScanRecord } from '../services/firestoreTelemetry';
 
-interface QuickDestination {
-  id: string;
-  name: string;
-  category: string;
-  location: string;
-  floor?: number;
-  roomId?: string;
-  roomNumber?: string;
-  outdoorBuildingId?: string;
-  icon: any;
-  color: string;
-  description: string;
-}
-
-const VISITOR_DESTINATIONS: QuickDestination[] = [
+const VISITOR_DESTINATIONS = [
   {
     id: 'admissions-reception',
-    name: 'Reception & Admissions Desk',
-    category: 'Information & Entry',
-    location: 'Main Academic Block • Ground Floor',
+    name: 'Room 001 / Reception & Admissions',
+    category: 'Reception & Enquiry',
+    location: 'Main Building • Ground Floor',
     floor: 0,
-    roomId: 'room_002_f0_0',
-    roomNumber: '002',
+    roomId: 'room_001_f0_0_col',
+    roomNumber: '001',
     icon: Building,
-    color: '#22D3EE',
-    description: 'Admissions enquiry, visitor check-in badges, prospectus & campus assistance.',
-  },
-  {
-    id: 'admin-principal',
-    name: 'Administrative & Principal Office',
-    category: 'Administration',
-    location: 'Admin Block • North Courtyard',
-    outdoorBuildingId: 'admin-building',
-    icon: Award,
-    color: '#F59E0B',
-    description: 'Executive management, Principal chamber, registrar and accounts office.',
+    description: 'Admissions enquiry, visitor assistance, and department office.',
   },
   {
     id: 'central-library',
-    name: 'Central Library (Visitor Reading Wing)',
+    name: 'Room 004 · Library & Reading Centre',
     category: 'Academic Resource',
-    location: 'Central Library Block • South Campus',
-    outdoorBuildingId: 'central-library',
+    location: 'Main Building • Ground Floor',
+    floor: 0,
+    roomId: 'room_004_f0_2',
+    roomNumber: '004',
     icon: BookOpen,
-    color: '#818CF8',
-    description: 'Reference collections, digital library terminals, and visitor reading room.',
+    description: 'Central Library reading wing and visitor reading pass desk.',
+  },
+  {
+    id: 'ganesh-shrine',
+    name: 'Central Ganesh Idol (Ground Atrium)',
+    category: 'Central Landmark',
+    location: 'Ground Floor Lobby (Opposite Lift)',
+    floor: 0,
+    roomId: 'room_ganesh_f0',
+    roomNumber: 'Shrine',
+    icon: Compass,
+    description: 'Central Ground Floor orientation landmark opposite the main elevator.',
   },
   {
     id: 'seminar-hall',
     name: 'Main Seminar Hall & Auditorium',
-    category: 'Events & Convocations',
-    location: 'Main Academic Block • 6th Floor East',
+    category: 'Events & Conferences',
+    location: 'Main Building • 6th Floor',
     floor: 6,
     roomId: 'room_seminar-hall_f6_0_col',
     roomNumber: 'Seminar-Hall',
     icon: Users,
-    color: '#EC4899',
-    description: 'College conventions, guest keynote lectures, and department symposia.',
+    description: 'Guest lectures, placement talks, and institutional conventions.',
   },
   {
     id: 'cse-hod',
-    name: 'Computer Science (CSE) HOD Office',
-    category: 'Engineering Dept',
-    location: 'Main Academic Block • Floor 2 (Room 224)',
+    name: 'CSE HOD Office (Room 224)',
+    category: 'Department Office',
+    location: 'Main Building • 2nd Floor',
     floor: 2,
     roomId: 'room_224_f2_3_col',
     roomNumber: '224',
     icon: Navigation,
-    color: '#10B981',
-    description: 'Head of Department office, senior faculty cabins, and project labs.',
+    description: 'Computer Science & Engineering Head of Department office.',
   },
   {
     id: 'ece-hod',
-    name: 'Electronics & Comm (ECE) HOD Office',
-    category: 'Engineering Dept',
-    location: 'Main Academic Block • Floor 1 (Room 101)',
+    name: 'ECE HOD Office (Room 101)',
+    category: 'Department Office',
+    location: 'Main Building • 1st Floor',
     floor: 1,
     roomId: 'room_101_f1_0_col',
     roomNumber: '101',
     icon: Navigation,
-    color: '#38BDF8',
-    description: 'Department chair, VLSI labs, and academic mentoring wing.',
+    description: 'Electronics & Communication Engineering HOD office.',
   },
   {
-    id: 'ground-washrooms',
-    name: 'Restrooms (Ground Floor Core)',
-    category: 'Public Facilities',
-    location: 'Main Academic Block • Ground Floor Lift Core',
+    id: 'washrooms',
+    name: 'Ladies & Gents Washrooms',
+    category: 'Public Amenity',
+    location: 'Ground Floor Lift Core',
     floor: 0,
-    roomId: 'room-f0-core-gents',
-    roomNumber: 'Gents-WC-0',
+    roomId: 'room-f0-core-ladies',
+    roomNumber: 'Ladies-WC-0',
     icon: CheckCircle,
-    color: '#2DD4BF',
-    description: 'Gents and Ladies sanitized restrooms located adjacent to the central lift lobby.',
+    description: 'Restrooms adjacent to the central Ground Floor elevator.',
   },
   {
-    id: 'campus-canteen',
-    name: 'Campus Canteen & Cafeteria',
-    category: 'Food & Dining',
-    location: 'Student Center • West Green Belt',
-    outdoorBuildingId: 'student-center-canteen',
-    icon: Coffee,
-    color: '#F97316',
-    description: 'Fresh vegetarian meals, beverages, snacks, and open-air seating.',
-  },
-  {
-    id: 'cricket-ground',
-    name: 'AMC-IGKA Cricket Ground & Pavilion',
-    category: 'Sports & Athletics',
-    location: 'Central Campus Arena',
-    outdoorBuildingId: 'sports-pavilion',
-    icon: Compass,
-    color: '#84CC16',
-    description: 'Full-size cricket ground, sports pavilion, and athletic running tracks.',
+    id: 'admin-block',
+    name: '3D Campus Map (Admin & Canteen)',
+    category: 'Outdoor Campus',
+    location: 'Outdoor Campus • All Buildings',
+    icon: Award,
+    description: 'Inspect Admin Block, Boys Hostel, Girls Hostel, Cricket Ground, and Canteen in 3D.',
   },
 ];
 
 export const VisitorDashboardPage: React.FC = () => {
   const navigate = useNavigate();
-  const session = useVisitorStore((state) => state.session);
-  const clearVisitor = useVisitorStore((state) => state.clearVisitor);
+  const { user, updateOwnProfile, logout } = useAuthStore();
+  const { setStartNodeId, setDestinationRoomId, setSelectedFloor, voiceLang, setVoiceLang } = useNavStore();
 
-  const { setStartNodeId, setDestinationRoomId, setSelectedFloor } = useNavStore();
+  const [activeSection, setActiveSection] = useState<DashboardSectionId>('dashboard');
+  const [navHistory, setNavHistory] = useState<NavHistoryRecord[]>([]);
+  const [qrScans, setQrScans] = useState<QrScanRecord[]>([]);
 
-  const handleEndVisit = () => {
-    clearVisitor();
-    navigate('/');
-  };
+  const [editPurpose, setEditPurpose] = useState(user?.purpose || '');
+  const [editTarget, setEditTarget] = useState(user?.departmentOrPerson || '');
+  const [saveMsg, setSaveMsg] = useState<string | null>(null);
 
-  const handleNavigateToIndoor = (dest: QuickDestination) => {
-    if (dest.floor !== undefined && dest.roomId) {
-      setStartNodeId('node_exit_north', 'Main North Entrance');
-      setSelectedFloor(dest.floor);
-      setDestinationRoomId(dest.roomId, dest.roomNumber || dest.name);
+  useEffect(() => {
+    if (!user?.id) return;
+    fetchUserNavHistory(user.id).then(setNavHistory);
+    fetchUserQrScans(user.id).then(setQrScans);
+  }, [user?.id]);
+
+  const handleNavigateDest = (dest: (typeof VISITOR_DESTINATIONS)[0]) => {
+    if (dest.roomId) {
+      setStartNodeId('node_exit_north', 'Ground Floor Entrance');
+      setDestinationRoomId(dest.roomId, dest.roomNumber);
+      setSelectedFloor(dest.floor || 0);
       navigate('/navigate');
+    } else {
+      navigate('/campus');
     }
   };
 
-  const formattedTime = session
-    ? new Date(session.entryTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    : 'Active';
+  const handleUpdateVisitInfo = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const res = await updateOwnProfile({
+      purpose: editPurpose,
+      departmentOrPerson: editTarget,
+    });
+    setSaveMsg(res.success ? 'Visit details updated.' : res.error || 'Update failed.');
+    setTimeout(() => setSaveMsg(null), 3000);
+  };
 
   return (
-    <div className="min-h-screen bg-navy-900 text-slate-100 py-10 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-      {/* Background blueprint grid */}
-      <div className="absolute inset-0 bg-blueprint-grid opacity-25 pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto relative z-10 space-y-8">
-        {/* Top Welcome Banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="blueprint-card rounded-3xl p-6 sm:p-8 border border-cyan-500/30 bg-gradient-to-r from-navy-950 via-[#071330] to-navy-950 shadow-2xl relative overflow-hidden"
-        >
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 via-teal-400 to-amber-400" />
-
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+    <PersonalDashboardLayout
+      activeSection={activeSection}
+      onSelectSection={setActiveSection}
+      userName={user?.name || 'Campus Visitor'}
+      userRoleBadge="VISITOR ACCOUNT"
+      userSubtext={`${user?.purpose || 'Campus Visit'} • ${user?.departmentOrPerson || 'AMC Engineering College'}`}
+      onLogout={logout}
+      showVtuMarks={false}
+    >
+      {activeSection === 'dashboard' && (
+        <div className="space-y-6">
+          <div className="rounded-3xl bg-gradient-to-r from-[#0B173D] via-[#13255E] to-[#0F766E] text-white p-6 sm:p-7 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan text-xs font-mono mb-3">
-                <ShieldCheck className="w-4 h-4 text-cyan" />
-                <span>AMC WAYFINDER GUEST PASS • ACTIVE</span>
+              <div className="text-[11px] font-mono text-emerald-200 uppercase">
+                VERIFIED VISITOR PASS • AMC WAYFINDER
               </div>
-
-              <h1 className="text-2xl sm:text-4xl font-heading font-extrabold text-slate-100">
-                Welcome, {session?.name || 'Honored Guest'}!
+              <h1 className="text-2xl sm:text-3xl font-heading font-extrabold mt-1">
+                Welcome, {user?.name || 'Visitor'}
               </h1>
-              <p className="text-slate-300 text-sm mt-1">
-                You are registered at <span className="text-cyan font-semibold">AMC Engineering College</span> for{' '}
-                <span className="text-amber-300 font-mono font-semibold">{session?.purpose || 'Campus Visit'}</span>
-                {session?.department ? ` • ${session.department}` : ''}.
+              <p className="text-xs text-slate-200 mt-1">
+                Visiting: <span className="font-semibold">{user?.departmentOrPerson || 'Reception'}</span> • Purpose:{' '}
+                {user?.purpose || 'Campus Enquiry'}
               </p>
-
-              <div className="flex flex-wrap items-center gap-4 mt-4 text-xs font-mono text-slate-400">
-                <span className="flex items-center gap-1.5 bg-navy-900/80 px-2.5 py-1 rounded-md border border-slate-700">
-                  <Clock className="w-3.5 h-3.5 text-cyan-400" />
-                  Checked in at: {formattedTime}
-                </span>
-                {session?.mobile && (
-                  <span className="bg-navy-900/80 px-2.5 py-1 rounded-md border border-slate-700">
-                    Contact: +91 {session.mobile}
-                  </span>
-                )}
-                {session?.hostName && (
-                  <span className="bg-navy-900/80 px-2.5 py-1 rounded-md border border-slate-700">
-                    Host: {session.hostName}
-                  </span>
-                )}
-              </div>
+              <p className="text-[11px] font-mono text-blue-200 mt-0.5">{user?.email}</p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 self-start lg:self-center">
+            <div className="flex flex-wrap gap-2">
               <Link
-                to="/campus"
-                className="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-navy-950 font-heading font-bold text-xs sm:text-sm flex items-center gap-2 transition-all shadow-lg shadow-cyan-500/20"
+                to="/camera-explore"
+                className="px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-md"
               >
-                <Compass className="w-4 h-4" />
-                <span>View 3D Campus</span>
+                <Camera className="w-4 h-4" />
+                <span>Scan QR / Camera</span>
               </Link>
-
-              <button
-                onClick={handleEndVisit}
-                className="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-red-950/40 text-slate-300 hover:text-red-300 border border-slate-700 hover:border-red-500/40 font-heading text-xs sm:text-sm flex items-center gap-2 transition-all"
+              <Link
+                to="/navigate"
+                className="px-4 py-2.5 rounded-xl bg-white text-[#0B173D] font-bold text-xs flex items-center gap-1.5 shadow-md"
               >
-                <LogOut className="w-4 h-4" />
-                <span>End Visit</span>
-              </button>
+                <Navigation className="w-4 h-4 text-blue-600" />
+                <span>7-Floor Indoor Map</span>
+              </Link>
             </div>
           </div>
-        </motion.div>
 
-        {/* Common Visitor Destinations Section */}
-        <div>
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <div className="text-xs font-mono text-cyan uppercase tracking-wider">OFFICIAL PUBLIC DIRECTORY</div>
-              <h2 className="text-xl sm:text-2xl font-heading font-bold text-slate-100">
-                Frequent Visitor Destinations
-              </h2>
-            </div>
-            <span className="text-xs font-mono text-slate-400 hidden sm:inline">
-              1-Click Turn-by-Turn Guidance
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {VISITOR_DESTINATIONS.map((dest) => {
-              const Icon = dest.icon;
-              return (
-                <div
-                  key={dest.id}
-                  className="blueprint-card rounded-2xl p-5 border border-cyan-500/20 bg-navy-950/70 hover:border-cyan-400/50 transition-all flex flex-col justify-between group shadow-lg"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <span
-                        className="p-2.5 rounded-xl border"
-                        style={{
-                          backgroundColor: `${dest.color}15`,
-                          borderColor: `${dest.color}40`,
-                          color: dest.color,
-                        }}
-                      >
-                        <Icon className="w-4 h-4" />
-                      </span>
-                      <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-navy-900 border border-slate-700 text-slate-300">
-                        {dest.category}
-                      </span>
+          <div className="space-y-3">
+            <h2 className="text-lg font-heading font-extrabold text-[#0B173D]">
+              Permitted Visitor Destinations
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {VISITOR_DESTINATIONS.map((dest) => {
+                const Icon = dest.icon;
+                return (
+                  <div
+                    key={dest.id}
+                    className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between gap-4 hover:border-blue-400 transition-all"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="p-2 rounded-xl bg-blue-50 text-blue-700">
+                          <Icon className="w-4 h-4" />
+                        </span>
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 font-bold">
+                          {dest.category}
+                        </span>
+                      </div>
+                      <h3 className="font-heading font-bold text-sm text-[#0B173D]">{dest.name}</h3>
+                      <div className="text-[11px] font-mono text-slate-500 flex items-center gap-1">
+                        <MapPin className="w-3 h-3 text-blue-600" />
+                        <span>{dest.location}</span>
+                      </div>
+                      <p className="text-xs text-slate-600 leading-relaxed">{dest.description}</p>
                     </div>
-
-                    <h3 className="font-heading font-bold text-base text-slate-100 group-hover:text-cyan-300 transition-colors">
-                      {dest.name}
-                    </h3>
-                    <p className="text-xs font-mono text-cyan/70 mt-1 flex items-center gap-1">
-                      <MapPin className="w-3 h-3 flex-shrink-0" />
-                      <span>{dest.location}</span>
-                    </p>
-                    <p className="text-xs text-slate-400 mt-2 line-clamp-2">
-                      {dest.description}
-                    </p>
+                    <button
+                      onClick={() => handleNavigateDest(dest)}
+                      className="w-full py-2.5 rounded-xl bg-[#0B173D] hover:bg-blue-900 text-white text-xs font-bold flex items-center justify-center gap-1.5"
+                    >
+                      <Navigation className="w-3.5 h-3.5" />
+                      <span>Navigate Here</span>
+                    </button>
                   </div>
+                );
+              })}
+            </div>
+          </div>
 
-                  <div className="pt-4 mt-4 border-t border-slate-800/80 flex items-center justify-between">
-                    {dest.floor !== undefined ? (
-                      <button
-                        onClick={() => handleNavigateToIndoor(dest)}
-                        className="w-full py-2 px-3 rounded-lg bg-cyan-500/10 hover:bg-cyan-500 text-cyan-300 hover:text-navy-950 border border-cyan-500/30 font-heading font-semibold text-xs flex items-center justify-center gap-1.5 transition-all shadow-sm"
-                      >
-                        <Navigation className="w-3.5 h-3.5" />
-                        <span>Navigate Here (Indoor)</span>
-                        <ArrowRight className="w-3.5 h-3.5 ml-auto" />
-                      </button>
-                    ) : (
-                      <Link
-                        to="/campus"
-                        className="w-full py-2 px-3 rounded-lg bg-slate-800 hover:bg-cyan-500 text-slate-300 hover:text-navy-950 border border-slate-700 hover:border-cyan-400 font-heading font-semibold text-xs flex items-center justify-center gap-1.5 transition-all shadow-sm"
-                      >
-                        <Compass className="w-3.5 h-3.5" />
-                        <span>Locate on Campus</span>
-                        <ArrowRight className="w-3.5 h-3.5 ml-auto" />
-                      </Link>
-                    )}
+          <CampusQrCard title="Share Campus Wayfinder QR" />
+        </div>
+      )}
+
+      {(activeSection === 'profile' || activeSection === 'details') && (
+        <form onSubmit={handleUpdateVisitInfo} className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h2 className="text-xl font-heading font-extrabold text-[#0B173D]">Visitor Profile & Pass Details</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div className="text-slate-500 font-mono">FULL NAME</div>
+              <div className="font-bold text-sm text-[#0B173D] mt-0.5">{user?.name}</div>
+            </div>
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div className="text-slate-500 font-mono">REGISTERED EMAIL</div>
+              <div className="font-mono font-bold text-sm text-[#0B173D] mt-0.5">{user?.email}</div>
+            </div>
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div className="text-slate-500 font-mono">MOBILE NUMBER</div>
+              <div className="font-mono font-bold text-sm text-[#0B173D] mt-0.5">{user?.phone || '—'}</div>
+            </div>
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div className="text-slate-500 font-mono">ACCOUNT STATUS</div>
+              <div className="font-mono font-bold text-sm text-emerald-700 mt-0.5 uppercase">{user?.status || 'active'}</div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div>
+              <label className="font-mono font-bold text-slate-600 block mb-1">PURPOSE OF VISIT</label>
+              <input
+                type="text"
+                value={editPurpose}
+                onChange={(e) => setEditPurpose(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300"
+              />
+            </div>
+            <div>
+              <label className="font-mono font-bold text-slate-600 block mb-1">PERSON OR DEPARTMENT VISITED</label>
+              <input
+                type="text"
+                value={editTarget}
+                onChange={(e) => setEditTarget(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300"
+              />
+            </div>
+          </div>
+
+          {saveMsg && (
+            <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-semibold">
+              {saveMsg}
+            </div>
+          )}
+
+          <button
+            type="submit"
+            className="px-5 py-2.5 rounded-xl bg-[#0B173D] text-white text-xs font-bold flex items-center gap-2"
+          >
+            <Save className="w-4 h-4" />
+            <span>Update Visit Details</span>
+          </button>
+        </form>
+      )}
+
+      {activeSection === 'visits' && (
+        <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
+          <h2 className="text-xl font-heading font-extrabold text-[#0B173D]">My Visit & Navigation History</h2>
+          <div className="space-y-2">
+            {navHistory.length === 0 ? (
+              <p className="text-xs text-slate-500">No routes navigated yet during this session.</p>
+            ) : (
+              navHistory.map((h) => (
+                <div key={h.id} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center text-xs">
+                  <div>
+                    <div className="font-bold text-[#0B173D]">
+                      {h.startLabel} → {h.destinationName}
+                    </div>
+                    <div className="font-mono text-slate-500 mt-0.5">
+                      {h.distanceM}m • {new Date(h.createdAtMs).toLocaleString()}
+                    </div>
                   </div>
+                  <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-mono font-bold text-[10px]">
+                    Recorded
+                  </span>
                 </div>
-              );
-            })}
+              ))
+            )}
+          </div>
+
+          {qrScans.length > 0 && (
+            <div className="space-y-2 pt-3 border-t border-slate-100">
+              <div className="text-xs font-mono font-bold text-slate-500">QR CHECKPOINTS SCANNED</div>
+              {qrScans.map((s) => (
+                <div key={s.id} className="p-3 rounded-xl bg-violet-50 border border-violet-200 flex items-center gap-2 text-xs">
+                  <QrCode className="w-4 h-4 text-violet-700" />
+                  <span>{s.label} ({s.checkpointId}) • {new Date(s.createdAtMs).toLocaleString()}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {activeSection === 'saved' && (
+        <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+          <h2 className="text-xl font-heading font-extrabold text-[#0B173D]">Permitted Public Quick Links</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {VISITOR_DESTINATIONS.slice(0, 6).map((d) => (
+              <button
+                key={d.id}
+                onClick={() => handleNavigateDest(d)}
+                className="p-4 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 text-left flex items-center justify-between"
+              >
+                <div>
+                  <div className="font-bold text-sm text-[#0B173D]">{d.name}</div>
+                  <div className="text-xs text-slate-500">{d.location}</div>
+                </div>
+                <Navigation className="w-4 h-4 text-blue-600 shrink-0" />
+              </button>
+            ))}
           </div>
         </div>
+      )}
 
-        {/* QR Code Feature Card */}
-        <div className="pt-4">
-          <CampusQrCard
-            targetPath="visitor/dashboard"
-            title="Scan to Carry Your Navigation on Mobile"
-            description="Heading out? Scan this QR code with your smartphone camera to continue indoor turn-by-turn navigation directly on your device."
-          />
+      {activeSection === 'settings' && (
+        <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h2 className="text-xl font-heading font-extrabold text-[#0B173D] flex items-center gap-2">
+            <Volume2 className="w-5 h-5 text-blue-600" />
+            <span>Visitor Navigation Preferences</span>
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {VOICE_LANGUAGES.map((l) => (
+              <button
+                key={l.code}
+                onClick={() => setVoiceLang(l.code)}
+                className={`px-4 py-2 rounded-xl text-xs font-semibold border ${
+                  voiceLang === l.code ? 'bg-[#0B173D] text-white' : 'bg-slate-50 text-slate-700'
+                }`}
+              >
+                {l.label} ({l.nativeLabel})
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
-    </div>
+      )}
+    </PersonalDashboardLayout>
   );
 };

@@ -32,7 +32,7 @@
       "color": "#F8FAFC",
       "roofColor": "#64748B",
       "floorsCount": 7,
-      "entryNodeId": "node_exit_north",
+      "entryNodeId": "node_main_entrance_outdoor",
       "indoorAvailable": true,
       "departments": [
         "CSE",
@@ -351,7 +351,120 @@
         "maxX": 36,
         "minY": -26,
         "maxY": 26
-      }
+      },
+      "geometryVerified": false,
+      "walls": [
+        {
+          "id": "w-north-f0",
+          "x1": -37,
+          "y1": 25,
+          "x2": 37,
+          "y2": 25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-west-f0",
+          "x1": -37,
+          "y1": 25,
+          "x2": -37,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-east-f0",
+          "x1": 37,
+          "y1": 25,
+          "x2": 37,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-south-l-f0",
+          "x1": -37,
+          "y1": -25,
+          "x2": -3,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-south-r-f0",
+          "x1": 3,
+          "y1": -25,
+          "x2": 37,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-inner-n-l-f0",
+          "x1": -25.5,
+          "y1": 13.5,
+          "x2": -8,
+          "y2": 13.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-n-r-f0",
+          "x1": 8,
+          "y1": 13.5,
+          "x2": 25.5,
+          "y2": 13.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-w-f0",
+          "x1": -25.5,
+          "y1": 13.5,
+          "x2": -25.5,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-e-f0",
+          "x1": 25.5,
+          "y1": 13.5,
+          "x2": 25.5,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-s-l-f0",
+          "x1": -25.5,
+          "y1": -19.5,
+          "x2": -3,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-s-r-f0",
+          "x1": 3,
+          "y1": -19.5,
+          "x2": 25.5,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        }
+      ]
     },
     {
       "floor": 1,
@@ -364,7 +477,120 @@
         "maxX": 36,
         "minY": -26,
         "maxY": 26
-      }
+      },
+      "geometryVerified": false,
+      "walls": [
+        {
+          "id": "w-north-f1",
+          "x1": -37,
+          "y1": 25,
+          "x2": 37,
+          "y2": 25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-west-f1",
+          "x1": -37,
+          "y1": 25,
+          "x2": -37,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-east-f1",
+          "x1": 37,
+          "y1": 25,
+          "x2": 37,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-south-l-f1",
+          "x1": -37,
+          "y1": -25,
+          "x2": -3,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-south-r-f1",
+          "x1": 3,
+          "y1": -25,
+          "x2": 37,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-inner-n-l-f1",
+          "x1": -25.5,
+          "y1": 13.5,
+          "x2": -8,
+          "y2": 13.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-n-r-f1",
+          "x1": 8,
+          "y1": 13.5,
+          "x2": 25.5,
+          "y2": 13.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-w-f1",
+          "x1": -25.5,
+          "y1": 13.5,
+          "x2": -25.5,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-e-f1",
+          "x1": 25.5,
+          "y1": 13.5,
+          "x2": 25.5,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-s-l-f1",
+          "x1": -25.5,
+          "y1": -19.5,
+          "x2": -3,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-s-r-f1",
+          "x1": 3,
+          "y1": -19.5,
+          "x2": 25.5,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        }
+      ]
     },
     {
       "floor": 2,
@@ -377,7 +603,120 @@
         "maxX": 36,
         "minY": -26,
         "maxY": 26
-      }
+      },
+      "geometryVerified": false,
+      "walls": [
+        {
+          "id": "w-north-f2",
+          "x1": -37,
+          "y1": 25,
+          "x2": 37,
+          "y2": 25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-west-f2",
+          "x1": -37,
+          "y1": 25,
+          "x2": -37,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-east-f2",
+          "x1": 37,
+          "y1": 25,
+          "x2": 37,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-south-l-f2",
+          "x1": -37,
+          "y1": -25,
+          "x2": -3,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-south-r-f2",
+          "x1": 3,
+          "y1": -25,
+          "x2": 37,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-inner-n-l-f2",
+          "x1": -25.5,
+          "y1": 13.5,
+          "x2": -8,
+          "y2": 13.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-n-r-f2",
+          "x1": 8,
+          "y1": 13.5,
+          "x2": 25.5,
+          "y2": 13.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-w-f2",
+          "x1": -25.5,
+          "y1": 13.5,
+          "x2": -25.5,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-e-f2",
+          "x1": 25.5,
+          "y1": 13.5,
+          "x2": 25.5,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-s-l-f2",
+          "x1": -25.5,
+          "y1": -19.5,
+          "x2": -3,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-s-r-f2",
+          "x1": 3,
+          "y1": -19.5,
+          "x2": 25.5,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        }
+      ]
     },
     {
       "floor": 3,
@@ -390,7 +729,120 @@
         "maxX": 36,
         "minY": -26,
         "maxY": 26
-      }
+      },
+      "geometryVerified": false,
+      "walls": [
+        {
+          "id": "w-north-f3",
+          "x1": -37,
+          "y1": 25,
+          "x2": 37,
+          "y2": 25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-west-f3",
+          "x1": -37,
+          "y1": 25,
+          "x2": -37,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-east-f3",
+          "x1": 37,
+          "y1": 25,
+          "x2": 37,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-south-l-f3",
+          "x1": -37,
+          "y1": -25,
+          "x2": -3,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-south-r-f3",
+          "x1": 3,
+          "y1": -25,
+          "x2": 37,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-inner-n-l-f3",
+          "x1": -25.5,
+          "y1": 13.5,
+          "x2": -8,
+          "y2": 13.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-n-r-f3",
+          "x1": 8,
+          "y1": 13.5,
+          "x2": 25.5,
+          "y2": 13.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-w-f3",
+          "x1": -25.5,
+          "y1": 13.5,
+          "x2": -25.5,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-e-f3",
+          "x1": 25.5,
+          "y1": 13.5,
+          "x2": 25.5,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-s-l-f3",
+          "x1": -25.5,
+          "y1": -19.5,
+          "x2": -3,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-s-r-f3",
+          "x1": 3,
+          "y1": -19.5,
+          "x2": 25.5,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        }
+      ]
     },
     {
       "floor": 4,
@@ -403,7 +855,120 @@
         "maxX": 36,
         "minY": -26,
         "maxY": 26
-      }
+      },
+      "geometryVerified": false,
+      "walls": [
+        {
+          "id": "w-north-f4",
+          "x1": -37,
+          "y1": 25,
+          "x2": 37,
+          "y2": 25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-west-f4",
+          "x1": -37,
+          "y1": 25,
+          "x2": -37,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-east-f4",
+          "x1": 37,
+          "y1": 25,
+          "x2": 37,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-south-l-f4",
+          "x1": -37,
+          "y1": -25,
+          "x2": -3,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-south-r-f4",
+          "x1": 3,
+          "y1": -25,
+          "x2": 37,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-inner-n-l-f4",
+          "x1": -25.5,
+          "y1": 13.5,
+          "x2": -8,
+          "y2": 13.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-n-r-f4",
+          "x1": 8,
+          "y1": 13.5,
+          "x2": 25.5,
+          "y2": 13.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-w-f4",
+          "x1": -25.5,
+          "y1": 13.5,
+          "x2": -25.5,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-e-f4",
+          "x1": 25.5,
+          "y1": 13.5,
+          "x2": 25.5,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-s-l-f4",
+          "x1": -25.5,
+          "y1": -19.5,
+          "x2": -3,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-s-r-f4",
+          "x1": 3,
+          "y1": -19.5,
+          "x2": 25.5,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        }
+      ]
     },
     {
       "floor": 5,
@@ -416,7 +981,120 @@
         "maxX": 36,
         "minY": -26,
         "maxY": 26
-      }
+      },
+      "geometryVerified": false,
+      "walls": [
+        {
+          "id": "w-north-f5",
+          "x1": -37,
+          "y1": 25,
+          "x2": 37,
+          "y2": 25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-west-f5",
+          "x1": -37,
+          "y1": 25,
+          "x2": -37,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-east-f5",
+          "x1": 37,
+          "y1": 25,
+          "x2": 37,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-south-l-f5",
+          "x1": -37,
+          "y1": -25,
+          "x2": -3,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-south-r-f5",
+          "x1": 3,
+          "y1": -25,
+          "x2": 37,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-inner-n-l-f5",
+          "x1": -25.5,
+          "y1": 13.5,
+          "x2": -8,
+          "y2": 13.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-n-r-f5",
+          "x1": 8,
+          "y1": 13.5,
+          "x2": 25.5,
+          "y2": 13.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-w-f5",
+          "x1": -25.5,
+          "y1": 13.5,
+          "x2": -25.5,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-e-f5",
+          "x1": 25.5,
+          "y1": 13.5,
+          "x2": 25.5,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-s-l-f5",
+          "x1": -25.5,
+          "y1": -19.5,
+          "x2": -3,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-s-r-f5",
+          "x1": 3,
+          "y1": -19.5,
+          "x2": 25.5,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        }
+      ]
     },
     {
       "floor": 6,
@@ -429,14 +1107,127 @@
         "maxX": 36,
         "minY": -26,
         "maxY": 26
-      }
+      },
+      "geometryVerified": false,
+      "walls": [
+        {
+          "id": "w-north-f6",
+          "x1": -37,
+          "y1": 25,
+          "x2": 37,
+          "y2": 25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-west-f6",
+          "x1": -37,
+          "y1": 25,
+          "x2": -37,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-east-f6",
+          "x1": 37,
+          "y1": 25,
+          "x2": 37,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-south-l-f6",
+          "x1": -37,
+          "y1": -25,
+          "x2": -3,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-south-r-f6",
+          "x1": 3,
+          "y1": -25,
+          "x2": 37,
+          "y2": -25,
+          "thickness": 0.35,
+          "kind": "exterior",
+          "verified": false
+        },
+        {
+          "id": "w-inner-n-l-f6",
+          "x1": -25.5,
+          "y1": 13.5,
+          "x2": -8,
+          "y2": 13.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-n-r-f6",
+          "x1": 8,
+          "y1": 13.5,
+          "x2": 25.5,
+          "y2": 13.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-w-f6",
+          "x1": -25.5,
+          "y1": 13.5,
+          "x2": -25.5,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-e-f6",
+          "x1": 25.5,
+          "y1": 13.5,
+          "x2": 25.5,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-s-l-f6",
+          "x1": -25.5,
+          "y1": -19.5,
+          "x2": -3,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        },
+        {
+          "id": "w-inner-s-r-f6",
+          "x1": 3,
+          "y1": -19.5,
+          "x2": 25.5,
+          "y2": -19.5,
+          "thickness": 0.25,
+          "kind": "partition",
+          "verified": false
+        }
+      ]
     }
   ],
   "rooms": {
     "room-exit-north": {
       "id": "room-exit-north",
       "number": "Exit-Main",
-      "name": "Main North Entrance / Exit",
+      "name": "Ground Floor Main Entrance Lobby",
       "floor": 0,
       "type": "exit",
       "department": "General",
@@ -447,8 +1238,8 @@
         "width": 6,
         "depth": 3
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "main entrance",
         "front gate",
@@ -459,7 +1250,9 @@
       ],
       "description": "Main North Entrance / Exit on Floor 0",
       "accessible": true,
-      "occupant": null
+      "occupant": null,
+      "imageUrl": "images/campus/entrance.jpg",
+      "visitorPermitted": true
     },
     "room-exit-south": {
       "id": "room-exit-south",
@@ -475,8 +1268,8 @@
         "width": 6,
         "depth": 3
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "courtyard exit",
         "south exit",
@@ -484,7 +1277,9 @@
       ],
       "description": "South Courtyard Exit on Floor 0",
       "accessible": true,
-      "occupant": null
+      "occupant": null,
+      "imageUrl": "images/campus/exit.jpg",
+      "visitorPermitted": true
     },
     "room-exit-west": {
       "id": "room-exit-west",
@@ -500,8 +1295,8 @@
         "width": 4,
         "depth": 3
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "west exit",
         "emergency exit west",
@@ -525,8 +1320,8 @@
         "width": 4,
         "depth": 3
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "east exit",
         "emergency exit east",
@@ -539,10 +1334,10 @@
     "room_002_f0_0": {
       "id": "room_002_f0_0",
       "number": "002",
-      "name": "Room 002",
+      "name": "Room 002 · Chemistry Lab 1",
       "floor": 0,
-      "type": "classroom",
-      "department": "General",
+      "type": "lab",
+      "department": "Chemistry",
       "doorNodeId": "door_room_002_f0_0",
       "bounds": {
         "x": -23.6,
@@ -551,20 +1346,23 @@
         "depth": 5
       },
       "verified": false,
-      "confirmReason": "Potential duplicate room number 002 on ground floor",
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "002",
-        "Room 002",
-        "Classroom 002"
+        "chemistry lab",
+        "chemistry lab 1",
+        "chem lab"
       ],
-      "description": "Room 002 on Floor 0",
+      "description": "Department of Chemistry Laboratory 1 near Room 001 and Library.",
       "accessible": true,
-      "occupant": null
+      "occupant": null,
+      "imageUrl": "images/campus/002.jpg",
+      "visitorPermitted": true
     },
     "room_003_f0_1": {
       "id": "room_003_f0_1",
       "number": "003",
-      "name": "Room 003",
+      "name": "Room 003 (Location Unconfirmed)",
       "floor": 0,
       "type": "classroom",
       "department": "General",
@@ -575,8 +1373,8 @@
         "width": 4.4,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Room 003 location unconfirmed in Ground Floor walkthrough — edit in Floor Plan Config if verified.",
       "aliases": [
         "003",
         "Room 003"
@@ -588,10 +1386,10 @@
     "room_004_f0_2": {
       "id": "room_004_f0_2",
       "number": "004",
-      "name": "Room 004",
+      "name": "Room 004 · Library & Reading Centre",
       "floor": 0,
-      "type": "classroom",
-      "department": "General",
+      "type": "library",
+      "department": "Library Sciences",
       "doorNodeId": "door_room_004_f0_2",
       "bounds": {
         "x": -14,
@@ -599,23 +1397,27 @@
         "width": 4.4,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "004",
-        "Room 004"
+        "library",
+        "central library",
+        "reading room"
       ],
-      "description": "Room 004 on Floor 0",
+      "description": "Ground Floor Room 004 Central Library with digital catalog & reading hall.",
       "accessible": true,
-      "occupant": null
+      "occupant": null,
+      "imageUrl": "images/campus/004.jpg",
+      "visitorPermitted": true
     },
     "room_005_f0_3": {
       "id": "room_005_f0_3",
       "number": "005",
-      "name": "Room 005",
+      "name": "Room 005 · Chemistry Lab 2",
       "floor": 0,
-      "type": "classroom",
-      "department": "General",
+      "type": "lab",
+      "department": "Chemistry",
       "doorNodeId": "door_room_005_f0_3",
       "bounds": {
         "x": -9.2,
@@ -623,15 +1425,18 @@
         "width": 4.4,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "005",
-        "Room 005"
+        "chemistry lab",
+        "chemistry lab 2",
+        "chem lab"
       ],
-      "description": "Room 005 on Floor 0",
+      "description": "Department of Chemistry Laboratory 2 next to Room 006.",
       "accessible": true,
-      "occupant": null
+      "occupant": null,
+      "imageUrl": "images/campus/005.jpg"
     },
     "room_006_f0_4": {
       "id": "room_006_f0_4",
@@ -647,8 +1452,8 @@
         "width": 4.4,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "006",
         "Room 006"
@@ -671,15 +1476,16 @@
         "width": 5.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "007",
         "Room 007"
       ],
       "description": "Room 007 on Floor 0",
       "accessible": true,
-      "occupant": null
+      "occupant": null,
+      "imageUrl": "images/campus/007.jpg"
     },
     "room_008_f0_1": {
       "id": "room_008_f0_1",
@@ -695,8 +1501,8 @@
         "width": 5.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "008",
         "Room 008"
@@ -719,15 +1525,16 @@
         "width": 5.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "009",
         "Room 009"
       ],
       "description": "Room 009 on Floor 0",
       "accessible": true,
-      "occupant": null
+      "occupant": null,
+      "imageUrl": "images/campus/009.jpg"
     },
     "room_010_f0_3": {
       "id": "room_010_f0_3",
@@ -743,20 +1550,21 @@
         "width": 5.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "010",
         "Room 010"
       ],
       "description": "Room 010 on Floor 0",
       "accessible": true,
-      "occupant": null
+      "occupant": null,
+      "imageUrl": "images/campus/010.jpg"
     },
     "room_001_f0_0_col": {
       "id": "room_001_f0_0_col",
       "number": "001",
-      "name": "HOD Chemistry (Room 001)",
+      "name": "Room 001 · Dept Office & Chemistry HOD",
       "floor": 0,
       "type": "hod",
       "department": "Chemistry",
@@ -767,26 +1575,28 @@
         "width": 5.5,
         "depth": 29.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "001",
-        "HOD Chemistry",
-        "chem hod",
-        "chemistry head",
-        "hod chem"
+        "room 001",
+        "chemistry hod",
+        "reception",
+        "dept office"
       ],
       "description": "HOD Chemistry (Room 001) on Floor 0",
       "accessible": true,
-      "occupant": "Head of Chemistry Dept"
+      "occupant": "Head of Chemistry Dept",
+      "imageUrl": "images/campus/001.jpg",
+      "visitorPermitted": true
     },
     "room_011_f0_0_col": {
       "id": "room_011_f0_0_col",
       "number": "011",
-      "name": "Room 011",
+      "name": "Room 011 · Physics Lab 1",
       "floor": 0,
-      "type": "classroom",
-      "department": "General",
+      "type": "lab",
+      "department": "Physics",
       "doorNodeId": "door_room_011_f0_0_col",
       "bounds": {
         "x": 34,
@@ -798,19 +1608,21 @@
       "confirmReason": "Duplicate room number 011 recorded in survey",
       "aliases": [
         "011",
-        "Room 011"
+        "physics lab 1",
+        "physics lab"
       ],
-      "description": "Room 011 on Floor 0",
+      "description": "Department of Physics Laboratory 1 adjacent to Room 012.",
       "accessible": true,
-      "occupant": null
+      "occupant": null,
+      "imageUrl": "images/campus/011.jpg"
     },
     "room_012_f0_1_col": {
       "id": "room_012_f0_1_col",
       "number": "012",
-      "name": "Room 012",
+      "name": "Room 012 · Applied Physics Lab 2",
       "floor": 0,
-      "type": "classroom",
-      "department": "General",
+      "type": "lab",
+      "department": "Physics",
       "doorNodeId": "door_room_012_f0_1_col",
       "bounds": {
         "x": 34,
@@ -818,15 +1630,18 @@
         "width": 5.5,
         "depth": 6.9
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "012",
-        "Room 012"
+        "physics lab",
+        "physics lab 2",
+        "applied physics"
       ],
-      "description": "Room 012 on Floor 0",
+      "description": "Sir C.V. Raman Applied Physics Laboratory 2 on Ground Floor right wing.",
       "accessible": true,
-      "occupant": null
+      "occupant": null,
+      "imageUrl": "images/campus/012.jpg"
     },
     "room_ncl_f0_2_col": {
       "id": "room_ncl_f0_2_col",
@@ -842,8 +1657,8 @@
         "width": 5.5,
         "depth": 6.9
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "NCL",
         "National Chemical Lab",
@@ -869,8 +1684,8 @@
         "width": 5.5,
         "depth": 6.9
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "Physics",
         "Physics Lab",
@@ -885,7 +1700,7 @@
     "room-f0-core-gents": {
       "id": "room-f0-core-gents",
       "number": "Gents-WC-0",
-      "name": "Gents WC (Ground Floor Core)",
+      "name": "Gents' Washroom (Ground Floor Core)",
       "floor": 0,
       "type": "washroom",
       "department": "General",
@@ -896,8 +1711,8 @@
         "width": 4.5,
         "depth": 4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "gents wc",
         "mens toilet",
@@ -907,12 +1722,14 @@
       ],
       "description": "Gents WC (Ground Floor Core) on Floor 0",
       "accessible": true,
-      "occupant": null
+      "occupant": null,
+      "imageUrl": "images/campus/washroom.jpg",
+      "visitorPermitted": true
     },
     "room-f0-core-ladies": {
       "id": "room-f0-core-ladies",
       "number": "Ladies-WC-0",
-      "name": "Ladies WC (Ground Floor Core)",
+      "name": "Ladies' Washroom (Ground Floor)",
       "floor": 0,
       "type": "washroom",
       "department": "General",
@@ -923,8 +1740,8 @@
         "width": 4.5,
         "depth": 4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "ladies wc",
         "womens toilet",
@@ -934,12 +1751,14 @@
       ],
       "description": "Ladies WC (Ground Floor Core) on Floor 0",
       "accessible": true,
-      "occupant": null
+      "occupant": null,
+      "imageUrl": "images/campus/washroom.jpg",
+      "visitorPermitted": true
     },
     "room-f0-lift": {
       "id": "room-f0-lift",
       "number": "Lift-0",
-      "name": "Central Lift (Ground Floor)",
+      "name": "Central Lift & Restroom Core (Ground Floor)",
       "floor": 0,
       "type": "lift",
       "department": "General",
@@ -950,8 +1769,8 @@
         "width": 3,
         "depth": 3
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "lift ground",
         "elevator ground",
@@ -960,7 +1779,8 @@
       ],
       "description": "Central Lift (Ground Floor) on Floor 0",
       "accessible": true,
-      "occupant": null
+      "occupant": null,
+      "visitorPermitted": true
     },
     "room_103_f1_0": {
       "id": "room_103_f1_0",
@@ -1001,8 +1821,8 @@
         "width": 4.4,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "104",
         "Room 104"
@@ -1025,8 +1845,8 @@
         "width": 4.4,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "105",
         "Room 105"
@@ -1049,8 +1869,8 @@
         "width": 4.4,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "106",
         "Room 106"
@@ -1073,8 +1893,8 @@
         "width": 4.4,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "107",
         "Room 107"
@@ -1097,8 +1917,8 @@
         "width": 3.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "108",
         "Room 108"
@@ -1121,8 +1941,8 @@
         "width": 3.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "109",
         "Room 109"
@@ -1145,8 +1965,8 @@
         "width": 3.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "110",
         "Room 110"
@@ -1169,8 +1989,8 @@
         "width": 3.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "111",
         "Room 111"
@@ -1193,8 +2013,8 @@
         "width": 3.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "112",
         "Room 112"
@@ -1217,8 +2037,8 @@
         "width": 3.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "113",
         "Room 113"
@@ -1241,8 +2061,8 @@
         "width": 5.5,
         "depth": 9.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "103 west",
         "Room 103 ece",
@@ -1266,8 +2086,8 @@
         "width": 5.5,
         "depth": 9.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "102",
         "Room 102",
@@ -1291,8 +2111,8 @@
         "width": 5.5,
         "depth": 9.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "101",
         "HOD ECE",
@@ -1318,8 +2138,8 @@
         "width": 5.5,
         "depth": 9.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "114",
         "Room 114"
@@ -1342,8 +2162,8 @@
         "width": 5.5,
         "depth": 9.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "115",
         "Math Dept",
@@ -1369,8 +2189,8 @@
         "width": 5.5,
         "depth": 9.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "116",
         "HOD Math",
@@ -1395,8 +2215,8 @@
         "width": 3,
         "depth": 3
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "lift 1",
         "elevator 1"
@@ -1419,8 +2239,8 @@
         "width": 2,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "204",
         "Room 204"
@@ -1443,8 +2263,8 @@
         "width": 2,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "205",
         "Room 205"
@@ -1467,8 +2287,8 @@
         "width": 2,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "206",
         "Room 206"
@@ -1491,8 +2311,8 @@
         "width": 2,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "207",
         "Room 207"
@@ -1515,8 +2335,8 @@
         "width": 2,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "208",
         "Room 208"
@@ -1539,8 +2359,8 @@
         "width": 2,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "209",
         "Room 209"
@@ -1563,8 +2383,8 @@
         "width": 2,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "210",
         "Room 210"
@@ -1587,8 +2407,8 @@
         "width": 2,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "211",
         "Room 211"
@@ -1611,8 +2431,8 @@
         "width": 2,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "212",
         "Room 212"
@@ -1635,8 +2455,8 @@
         "width": 2,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "213",
         "Room 213"
@@ -1659,8 +2479,8 @@
         "width": 3.03,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "214",
         "Room 214"
@@ -1683,8 +2503,8 @@
         "width": 3.03,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "215",
         "Room 215"
@@ -1707,8 +2527,8 @@
         "width": 3.03,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "216",
         "Room 216"
@@ -1731,8 +2551,8 @@
         "width": 3.03,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "217",
         "Room 217"
@@ -1755,8 +2575,8 @@
         "width": 3.03,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "218",
         "Room 218"
@@ -1779,8 +2599,8 @@
         "width": 3.03,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "219",
         "Room 219"
@@ -1803,8 +2623,8 @@
         "width": 3.03,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "220",
         "Room 220"
@@ -1827,8 +2647,8 @@
         "width": 5.5,
         "depth": 9.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "203",
         "Room 203",
@@ -1852,8 +2672,8 @@
         "width": 5.5,
         "depth": 9.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "202",
         "ISE Staff",
@@ -1878,8 +2698,8 @@
         "width": 5.5,
         "depth": 9.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "201",
         "HOD ISE",
@@ -1905,8 +2725,8 @@
         "width": 5.5,
         "depth": 6.9
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "221",
         "Room 221"
@@ -1929,8 +2749,8 @@
         "width": 5.5,
         "depth": 6.9
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "222",
         "Room 222"
@@ -1953,8 +2773,8 @@
         "width": 5.5,
         "depth": 6.9
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "223",
         "Room 223",
@@ -1979,8 +2799,8 @@
         "width": 5.5,
         "depth": 6.9
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "224",
         "HOD CSE",
@@ -1990,7 +2810,8 @@
       ],
       "description": "HOD CSE (Room 224) on Floor 2",
       "accessible": true,
-      "occupant": "Head of CSE Dept"
+      "occupant": "Head of CSE Dept",
+      "visitorPermitted": true
     },
     "room-f2-core-ladies": {
       "id": "room-f2-core-ladies",
@@ -2006,8 +2827,8 @@
         "width": 4.5,
         "depth": 4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "ladies wc",
         "womens toilet floor 2",
@@ -2032,8 +2853,8 @@
         "width": 3,
         "depth": 3
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "lift 2",
         "elevator 2"
@@ -2056,8 +2877,8 @@
         "width": 2.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "305",
         "Room 305"
@@ -2080,8 +2901,8 @@
         "width": 2.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "306",
         "Room 306"
@@ -2104,8 +2925,8 @@
         "width": 2.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "307",
         "Room 307"
@@ -2128,8 +2949,8 @@
         "width": 2.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "308",
         "Room 308"
@@ -2152,8 +2973,8 @@
         "width": 2.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "309",
         "Room 309"
@@ -2176,8 +2997,8 @@
         "width": 2.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "310",
         "Room 310"
@@ -2200,8 +3021,8 @@
         "width": 2.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "311",
         "Room 311"
@@ -2224,8 +3045,8 @@
         "width": 2.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "312",
         "Room 312"
@@ -2272,8 +3093,8 @@
         "width": 3.03,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "314",
         "Room 314"
@@ -2296,8 +3117,8 @@
         "width": 3.03,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "315",
         "Room 315"
@@ -2320,8 +3141,8 @@
         "width": 3.03,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "316",
         "Room 316"
@@ -2344,8 +3165,8 @@
         "width": 3.03,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "317",
         "Room 317"
@@ -2368,8 +3189,8 @@
         "width": 3.03,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "318",
         "Room 318"
@@ -2392,8 +3213,8 @@
         "width": 3.03,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "319",
         "Room 319"
@@ -2416,8 +3237,8 @@
         "width": 5.5,
         "depth": 6.9
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "304",
         "Room 304"
@@ -2440,8 +3261,8 @@
         "width": 5.5,
         "depth": 6.9
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "303",
         "Room 303"
@@ -2464,8 +3285,8 @@
         "width": 5.5,
         "depth": 6.9
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "302",
         "Room 302"
@@ -2488,8 +3309,8 @@
         "width": 5.5,
         "depth": 6.9
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "301",
         "HOD 301",
@@ -2514,8 +3335,8 @@
         "width": 5.5,
         "depth": 9.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "319A",
         "Room 319A"
@@ -2538,8 +3359,8 @@
         "width": 5.5,
         "depth": 9.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "319B",
         "Staff Room 319B",
@@ -2563,8 +3384,8 @@
         "width": 5.5,
         "depth": 9.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "320",
         "HOD 320",
@@ -2589,8 +3410,8 @@
         "width": 4.5,
         "depth": 4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "gents wc",
         "mens toilet floor 3",
@@ -2615,8 +3436,8 @@
         "width": 3,
         "depth": 3
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "lift 3",
         "elevator 3"
@@ -2639,8 +3460,8 @@
         "width": 2.27,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "404",
         "Room 404"
@@ -2663,8 +3484,8 @@
         "width": 2.27,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "405",
         "Room 405"
@@ -2687,8 +3508,8 @@
         "width": 2.27,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "406",
         "Room 406"
@@ -2711,8 +3532,8 @@
         "width": 2.27,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "407",
         "Room 407"
@@ -2735,8 +3556,8 @@
         "width": 2.27,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "408",
         "Room 408"
@@ -2759,8 +3580,8 @@
         "width": 2.27,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "409",
         "Room 409"
@@ -2783,8 +3604,8 @@
         "width": 2.27,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "410",
         "Room 410"
@@ -2807,8 +3628,8 @@
         "width": 2.27,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "411",
         "Room 411"
@@ -2831,8 +3652,8 @@
         "width": 2.27,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "412",
         "Room 412"
@@ -2999,8 +3820,8 @@
         "width": 5.5,
         "depth": 9.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "403",
         "Room 403"
@@ -3023,8 +3844,8 @@
         "width": 5.5,
         "depth": 9.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "402",
         "Room 402"
@@ -3047,8 +3868,8 @@
         "width": 5.5,
         "depth": 9.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "401",
         "Room 401"
@@ -3071,8 +3892,8 @@
         "width": 5.5,
         "depth": 14.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "419",
         "HOD 419",
@@ -3097,8 +3918,8 @@
         "width": 5.5,
         "depth": 14.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "Staff room 4",
         "faculty staff room 4",
@@ -3122,8 +3943,8 @@
         "width": 3,
         "depth": 3
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "lift 4",
         "elevator 4"
@@ -3194,8 +4015,8 @@
         "width": 5.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "511",
         "Room 511"
@@ -3218,8 +4039,8 @@
         "width": 5.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "512",
         "Room 512"
@@ -3242,8 +4063,8 @@
         "width": 5.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "513",
         "Room 513"
@@ -3266,8 +4087,8 @@
         "width": 5.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "514",
         "Room 514"
@@ -3290,8 +4111,8 @@
         "width": 5.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "515",
         "Room 515"
@@ -3314,8 +4135,8 @@
         "width": 5.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "516",
         "Room 516"
@@ -3338,8 +4159,8 @@
         "width": 5.5,
         "depth": 9.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "503",
         "Room 503"
@@ -3362,8 +4183,8 @@
         "width": 5.5,
         "depth": 9.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "502",
         "Room 502"
@@ -3386,8 +4207,8 @@
         "width": 5.5,
         "depth": 9.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "501",
         "HOD 501",
@@ -3411,8 +4232,8 @@
         "width": 5.5,
         "depth": 6.9
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "517",
         "Room 517"
@@ -3435,8 +4256,8 @@
         "width": 5.5,
         "depth": 6.9
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "518",
         "Room 518"
@@ -3459,8 +4280,8 @@
         "width": 5.5,
         "depth": 6.9
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "Staff room 5",
         "faculty staff room 5"
@@ -3508,8 +4329,8 @@
         "width": 3,
         "depth": 3
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "lift 5",
         "elevator 5"
@@ -3532,8 +4353,8 @@
         "width": 4.4,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "603",
         "Room 603"
@@ -3556,8 +4377,8 @@
         "width": 4.4,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "604",
         "Room 604"
@@ -3580,8 +4401,8 @@
         "width": 4.4,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "605",
         "Room 605"
@@ -3604,8 +4425,8 @@
         "width": 4.4,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "606",
         "Room 606"
@@ -3628,8 +4449,8 @@
         "width": 4.4,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "607",
         "Room 607"
@@ -3676,8 +4497,8 @@
         "width": 11.6,
         "depth": 5
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "609",
         "Room 609"
@@ -3700,8 +4521,8 @@
         "width": 5.5,
         "depth": 9.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "602",
         "Room 602"
@@ -3724,8 +4545,8 @@
         "width": 5.5,
         "depth": 9.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "ladies toilet 6w",
         "girls restroom 6 west",
@@ -3750,8 +4571,8 @@
         "width": 5.5,
         "depth": 9.4
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "gents toilet 6w",
         "mens restroom 6 west",
@@ -3776,8 +4597,8 @@
         "width": 5.5,
         "depth": 6.9
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "seminar hall",
         "main auditorium",
@@ -3787,7 +4608,8 @@
       ],
       "description": "Main Seminar Hall (Floor 6 East) on Floor 6",
       "accessible": true,
-      "occupant": null
+      "occupant": null,
+      "visitorPermitted": true
     },
     "room_gents-toilet-6e_f6_1_col": {
       "id": "room_gents-toilet-6e_f6_1_col",
@@ -3803,8 +4625,8 @@
         "width": 5.5,
         "depth": 6.9
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "gents toilet 6e",
         "mens restroom 6 east",
@@ -3829,8 +4651,8 @@
         "width": 5.5,
         "depth": 6.9
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "ladies toilet 6e",
         "girls restroom 6 east",
@@ -3880,8 +4702,8 @@
         "width": 3,
         "depth": 3
       },
-      "verified": true,
-      "confirmReason": null,
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
       "aliases": [
         "lift 6",
         "elevator 6"
@@ -3889,6 +4711,133 @@
       "description": "Central Lift (Floor 6) on Floor 6",
       "accessible": true,
       "occupant": null
+    },
+    "room_ncc_f0": {
+      "id": "room_ncc_f0",
+      "buildingId": "main-academic-block",
+      "number": "NCC",
+      "name": "NCC Room (National Cadet Corps)",
+      "floor": 0,
+      "type": "office",
+      "department": "NCC & Student Activities",
+      "doorNodeId": "door_room_ncc_f0",
+      "bounds": {
+        "x": 34,
+        "y": 15,
+        "width": 4.5,
+        "depth": 5
+      },
+      "capacity": 25,
+      "facilities": [
+        "Cadet Gear",
+        "Activity Records"
+      ],
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "description": "National Cadet Corps (NCC) wing office at the right end of Ground Floor.",
+      "accessible": true,
+      "aliases": [
+        "ncc",
+        "ncc room",
+        "cadet"
+      ],
+      "visitorPermitted": true
+    },
+    "room_vending_f0": {
+      "id": "room_vending_f0",
+      "buildingId": "main-academic-block",
+      "number": "Vending",
+      "name": "Snack Vending Machine",
+      "floor": 0,
+      "type": "facility",
+      "department": "Amenities",
+      "doorNodeId": "node_corridor_core_f0",
+      "bounds": {
+        "x": 3.5,
+        "y": 12,
+        "width": 2.2,
+        "depth": 1.5
+      },
+      "capacity": 4,
+      "facilities": [
+        "24/7 Beverages & Snacks"
+      ],
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "description": "Automated snack and beverage vending kiosk between the lift area and Central Ganesh Idol.",
+      "accessible": true,
+      "imageUrl": "images/campus/vending.jpg",
+      "aliases": [
+        "vending",
+        "snack vending machine",
+        "snacks",
+        "drinks"
+      ],
+      "visitorPermitted": true
+    },
+    "room_ganesh_f0": {
+      "id": "room_ganesh_f0",
+      "buildingId": "main-academic-block",
+      "number": "Shrine",
+      "name": "Central Ganesh Idol (Ground Atrium)",
+      "floor": 0,
+      "type": "facility",
+      "department": "Campus Landmark",
+      "doorNodeId": "node_exit_north",
+      "bounds": {
+        "x": 0,
+        "y": 7,
+        "width": 2.6,
+        "depth": 2.6
+      },
+      "capacity": 15,
+      "facilities": [
+        "Sacred Atrium Landmark"
+      ],
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "description": "Auspicious Central Ganesh Idol directly opposite the Ground Floor central elevator.",
+      "accessible": true,
+      "aliases": [
+        "ganesh",
+        "ganesha",
+        "idol",
+        "shrine",
+        "temple"
+      ],
+      "visitorPermitted": true
+    },
+    "room_stairs_front_f0": {
+      "id": "room_stairs_front_f0",
+      "buildingId": "main-academic-block",
+      "number": "Stairs-1F",
+      "name": "Staircase towards First Floor",
+      "floor": 0,
+      "type": "stairs",
+      "department": "Circulation",
+      "doorNodeId": "node_stairs_front_f0",
+      "bounds": {
+        "x": -28,
+        "y": 13.5,
+        "width": 3.5,
+        "depth": 3.5
+      },
+      "capacity": 20,
+      "facilities": [
+        "Direct Ground to 1st Floor Connection"
+      ],
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "description": "Primary Ground Floor spiral/front staircase beside Room 001 ascending directly to 1st Floor.",
+      "accessible": false,
+      "imageUrl": "images/campus/stairs.jpg",
+      "aliases": [
+        "stairs",
+        "staircase",
+        "first floor stairs",
+        "spiral stairs"
+      ],
+      "visitorPermitted": true
     }
   },
   "facilities": [
@@ -5790,12 +6739,10 @@
     "node_exit_north": {
       "id": "node_exit_north",
       "floor": 0,
-      "buildingId": "main-academic-block",
-      "x": -22,
-      "y": -33,
+      "x": 0,
+      "y": 10,
       "type": "exit",
-      "name": "AMC Engineering College Main Entrance",
-      "roomId": null,
+      "name": "Main Ground Floor Entrance Lobby",
       "isExit": true,
       "accessible": true
     },
@@ -7547,6 +8494,37 @@
       "name": "Girls' Hostel Entrance",
       "accessible": true,
       "isExit": false
+    },
+    "node_main_entrance_outdoor": {
+      "id": "node_main_entrance_outdoor",
+      "floor": 0,
+      "buildingId": "main-academic-block",
+      "x": -22,
+      "y": -33,
+      "type": "building_entry",
+      "name": "AMC Engineering College Main Portico",
+      "isExit": true,
+      "accessible": true
+    },
+    "node_stairs_front_f0": {
+      "id": "node_stairs_front_f0",
+      "floor": 0,
+      "x": -28,
+      "y": 14,
+      "type": "stairs",
+      "name": "Ground-to-First-Floor Staircase",
+      "isExit": false,
+      "accessible": false
+    },
+    "door_room_ncc_f0": {
+      "id": "door_room_ncc_f0",
+      "floor": 0,
+      "x": 31,
+      "y": 15,
+      "type": "door",
+      "name": "NCC Room Door",
+      "isExit": false,
+      "accessible": true
     }
   },
   "edges": [
@@ -10955,24 +11933,6 @@
       "type": "outdoor"
     },
     {
-      "id": "edge_out_9",
-      "from": "node_junction_north",
-      "to": "node_exit_north",
-      "distance": 22,
-      "accessible": true,
-      "floor": 0,
-      "type": "outdoor"
-    },
-    {
-      "id": "edge_out_9_rev",
-      "from": "node_exit_north",
-      "to": "node_junction_north",
-      "distance": 22,
-      "accessible": true,
-      "floor": 0,
-      "type": "outdoor"
-    },
-    {
       "id": "edge_out_10",
       "from": "node_junction_north",
       "to": "node_entry_mechanical",
@@ -11045,22 +12005,64 @@
       "type": "outdoor"
     },
     {
-      "id": "edge_out_to_in",
-      "from": "node_exit_north",
-      "to": "node_corridor_core_f0",
-      "distance": 10,
+      "id": "edge_out_junction_to_portico",
+      "from": "node_junction_north",
+      "to": "node_main_entrance_outdoor",
+      "distance": 22.6,
+      "isApproximate": true,
       "accessible": true,
-      "floor": 0,
-      "type": "door"
+      "type": "outdoor",
+      "bidirectional": true
     },
     {
-      "id": "edge_out_to_in_rev",
-      "from": "node_corridor_core_f0",
+      "id": "edge_out_portico_to_lobby",
+      "from": "node_main_entrance_outdoor",
       "to": "node_exit_north",
-      "distance": 10,
+      "distance": 6,
+      "isApproximate": true,
       "accessible": true,
-      "floor": 0,
-      "type": "door"
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "edge_lobby_to_core_f0",
+      "from": "node_exit_north",
+      "to": "node_corridor_core_f0",
+      "distance": 6,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "edge_ncc_f0_to_ne",
+      "from": "door_room_ncc_f0",
+      "to": "node_corridor_ne_f0",
+      "distance": 3.2,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "edge_stairs_front_f0_to_nw",
+      "from": "node_stairs_front_f0",
+      "to": "node_corridor_nw_f0",
+      "distance": 2,
+      "isApproximate": true,
+      "accessible": false,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "edge_stairs_front_f0_to_f1",
+      "from": "node_stairs_front_f0",
+      "to": "node_corridor_nw_f1",
+      "distance": 6.5,
+      "isApproximate": true,
+      "accessible": false,
+      "type": "stairs",
+      "bidirectional": true
     }
   ],
   "timetables": {
@@ -11320,58 +12322,5 @@
       "registeredCount": 420
     }
   ],
-  "seedUsers": [
-    {
-      "id": "user-student-1",
-      "email": "student@demo.edu",
-      "name": "Alex Chen",
-      "role": "student",
-      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
-      "department": "Computer Science & Engineering",
-      "studentId": "CS-2024-042",
-      "semester": "6th Semester",
-      "attendancePercentage": 93.4,
-      "favouriteRooms": [
-        "224",
-        "101",
-        "Seminar-Hall"
-      ],
-      "assignedRooms": []
-    },
-    {
-      "id": "user-teacher-1",
-      "email": "teacher@demo.edu",
-      "name": "Dr. Sarah Jenkins",
-      "role": "teacher",
-      "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80",
-      "department": "Electronics & Communication Eng",
-      "employeeId": "FAC-ECE-108",
-      "attendancePercentage": 98,
-      "favouriteRooms": [
-        "101",
-        "102",
-        "116"
-      ],
-      "assignedRooms": [
-        "101",
-        "102",
-        "Seminar-Hall"
-      ]
-    },
-    {
-      "id": "user-admin-1",
-      "email": "admin@demo.edu",
-      "name": "Marcus Vance",
-      "role": "admin",
-      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80",
-      "department": "Campus Operations & Facilities",
-      "employeeId": "ADM-OPS-001",
-      "favouriteRooms": [
-        "001",
-        "201",
-        "Seminar-Hall"
-      ],
-      "assignedRooms": []
-    }
-  ]
+  "seedUsers": []
 }

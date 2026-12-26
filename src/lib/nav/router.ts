@@ -178,6 +178,60 @@ export function findRoute(
   return null;
 }
 
+/**
+ * Finds alternative valid routes (e.g. Lift vs Stairs or opposite corridor wing)
+ * when available without ever routing through walls or blocked edges.
+ */
+export function findAlternativeRoutes(
+  startNodeId: string,
+  destinationNodeId: string,
+  options: RouteOptions = {}
+): NavigationRoute[] {
+  const primary = findRoute(startNodeId, destinationNodeId, options);
+  if (!primary) return [];
+
+  const results: NavigationRoute[] = [primary];
+  const seenSignatures = new Set<string>([primary.path.join('->')]);
+
+  // Try opposite mode: if fastest used stairs, compute avoid-stairs; otherwise try accessible
+  const altModes: NavigationMode[] =
+    options.mode === 'accessible'
+      ? []
+      : primary.hasStairs
+      ? ['accessible']
+      : ['fastest', 'avoid-stairs'];
+
+  for (const altMode of altModes) {
+    const candidate = findRoute(startNodeId, destinationNodeId, {
+      ...options,
+      mode: altMode,
+    });
+    if (candidate && !seenSignatures.has(candidate.path.join('->'))) {
+      seenSignatures.add(candidate.path.join('->'));
+      results.push(candidate);
+    }
+  }
+
+  // Try penalizing the middle corridor/stair edge of the primary route to discover an alternate wing route
+  if (primary.path.length >= 4 && options.mode !== 'accessible') {
+    const midIdx = Math.floor(primary.path.length / 2);
+    const detourBlocked: BlockedEdge[] = [
+      ...(options.blockedEdges || []),
+      { from: primary.path[midIdx - 1], to: primary.path[midIdx] },
+    ];
+    const detour = findRoute(startNodeId, destinationNodeId, {
+      ...options,
+      blockedEdges: detourBlocked,
+    });
+    if (detour && !seenSignatures.has(detour.path.join('->'))) {
+      seenSignatures.add(detour.path.join('->'));
+      results.push(detour);
+    }
+  }
+
+  return results;
+}
+
 function buildRoute(
   startNodeId: string,
   destNodeId: string,
@@ -346,21 +400,29 @@ function generateSteps(pathNodes: NavNode[], destinationRoomId?: string): RouteS
 
     const roundedDist = Math.max(1, Math.round(accumulatedDistance));
     let instruction = '';
+    const nextNode = pathNodes[k + 1];
+    const nextLandmark = nextNode?.name && !nextNode.name.startsWith('node_') ? nextNode.name : '';
 
     if (i === 0) {
-      instruction = `Start from ${current.name || 'current location'}, head straight ${roundedDist}m along the corridor`;
+      instruction = `Start from ${current.name || 'verified checkpoint'} and walk straight for ${roundedDist} metres.`;
     } else if (lastDir === 'left') {
-      instruction = `Turn left and continue ${roundedDist}m down the corridor`;
+      instruction = nextLandmark
+        ? `Turn left near ${nextLandmark} and continue for ${roundedDist} metres.`
+        : `Turn left and continue for ${roundedDist} metres.`;
     } else if (lastDir === 'right') {
-      instruction = `Turn right and continue ${roundedDist}m down the corridor`;
+      instruction = nextLandmark
+        ? `Turn right near ${nextLandmark} and continue for ${roundedDist} metres.`
+        : `Turn right and continue for ${roundedDist} metres.`;
+    } else if (k + 1 === pathNodes.length - 1) {
+      instruction = `Continue towards ${destName} (${roundedDist} metres ahead).`;
     } else {
-      instruction = `Continue straight for ${roundedDist}m`;
+      instruction = `Walk straight for ${roundedDist} metres.`;
     }
 
     // Landmark mention
     let landmark: string | undefined;
-    if (pathNodes[k + 1].name && pathNodes[k + 1].name?.includes('Junction')) {
-      landmark = pathNodes[k + 1].name;
+    if (nextLandmark) {
+      landmark = nextLandmark;
     }
 
     steps.push({

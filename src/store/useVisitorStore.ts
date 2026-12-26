@@ -1,51 +1,43 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { logQrScan } from '../services/firestoreTelemetry';
+import { useAuthStore } from './useAuthStore';
+import { QR_CHECKPOINTS } from '../data/qrCheckpoints';
 
-export interface VisitorSession {
-  name: string;
-  mobile: string;
-  purpose: string;
-  department: string;
-  hostName?: string;
-  destinationRoomId?: string;
-  destinationName?: string;
-  entryTime: number;
-  isRegistered: boolean;
+interface VisitorTelemetryState {
+  lastCheckpointId: string | null;
+  recordCheckpointScan: (checkpointIdOrLabel: string) => Promise<void>;
 }
 
-interface VisitorState {
-  session: VisitorSession | null;
-  registerVisitor: (data: Omit<VisitorSession, 'entryTime' | 'isRegistered'>) => void;
-  clearVisitor: () => void;
-  setDestination: (roomId: string, roomName: string) => void;
-}
+export const useVisitorStore = create<VisitorTelemetryState>()((set) => ({
+  lastCheckpointId: null,
 
-export const useVisitorStore = create<VisitorState>()(
-  persist(
-    (set) => ({
-      session: null,
-      registerVisitor: (data) => {
-        set({
-          session: {
-            ...data,
-            entryTime: Date.now(),
-            isRegistered: true,
-          },
-        });
-      },
-      clearVisitor: () => {
-        set({ session: null });
-      },
-      setDestination: (roomId, roomName) => {
-        set((state) => ({
-          session: state.session
-            ? { ...state.session, destinationRoomId: roomId, destinationName: roomName }
-            : null,
-        }));
-      },
-    }),
-    {
-      name: 'amc_wayfinder_visitor_session_v1',
-    }
-  )
-);
+  recordCheckpointScan: async (checkpointIdOrLabel) => {
+    const cp =
+      QR_CHECKPOINTS.find(
+        (c) =>
+          c.id.toUpperCase() === checkpointIdOrLabel.trim().toUpperCase() ||
+          c.shortLabel.toLowerCase() === checkpointIdOrLabel.trim().toLowerCase()
+      ) || null;
+
+    set({ lastCheckpointId: cp?.id || checkpointIdOrLabel });
+
+    const user = useAuthStore.getState().user;
+    if (!user?.id) return;
+
+    const normalizedRole =
+      user.role === 'teacher'
+        ? 'faculty'
+        : user.role === 'student' || user.role === 'faculty' || user.role === 'visitor'
+        ? user.role
+        : 'visitor';
+
+    await logQrScan({
+      uid: user.id,
+      checkpointId: cp?.id || checkpointIdOrLabel.slice(0, 40) || 'MANUAL-SCAN',
+      nodeId: cp?.nodeId || 'node_exit_north',
+      label: cp?.label || checkpointIdOrLabel,
+      floor: cp?.floor ?? 0,
+      role: normalizedRole,
+    });
+  },
+}));

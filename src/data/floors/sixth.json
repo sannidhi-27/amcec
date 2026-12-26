@@ -1,0 +1,1213 @@
+{
+  "floor": 6,
+  "name": "Sixth Floor",
+  "shortName": "6",
+  "elevation": 24,
+  "geometryVerified": false,
+  "verificationNote": "Schematic Floor 6 layout — coordinates marked verified: false pending official floor plan upload.",
+  "walls": [
+    {
+      "id": "w-north-f6",
+      "x1": -37,
+      "y1": 25,
+      "x2": 37,
+      "y2": 25,
+      "thickness": 0.35,
+      "kind": "exterior",
+      "verified": false
+    },
+    {
+      "id": "w-west-f6",
+      "x1": -37,
+      "y1": 25,
+      "x2": -37,
+      "y2": -25,
+      "thickness": 0.35,
+      "kind": "exterior",
+      "verified": false
+    },
+    {
+      "id": "w-east-f6",
+      "x1": 37,
+      "y1": 25,
+      "x2": 37,
+      "y2": -25,
+      "thickness": 0.35,
+      "kind": "exterior",
+      "verified": false
+    },
+    {
+      "id": "w-south-l-f6",
+      "x1": -37,
+      "y1": -25,
+      "x2": -3,
+      "y2": -25,
+      "thickness": 0.35,
+      "kind": "exterior",
+      "verified": false
+    },
+    {
+      "id": "w-south-r-f6",
+      "x1": 3,
+      "y1": -25,
+      "x2": 37,
+      "y2": -25,
+      "thickness": 0.35,
+      "kind": "exterior",
+      "verified": false
+    },
+    {
+      "id": "w-inner-n-l-f6",
+      "x1": -25.5,
+      "y1": 13.5,
+      "x2": -8,
+      "y2": 13.5,
+      "thickness": 0.25,
+      "kind": "partition",
+      "verified": false
+    },
+    {
+      "id": "w-inner-n-r-f6",
+      "x1": 8,
+      "y1": 13.5,
+      "x2": 25.5,
+      "y2": 13.5,
+      "thickness": 0.25,
+      "kind": "partition",
+      "verified": false
+    },
+    {
+      "id": "w-inner-w-f6",
+      "x1": -25.5,
+      "y1": 13.5,
+      "x2": -25.5,
+      "y2": -19.5,
+      "thickness": 0.25,
+      "kind": "partition",
+      "verified": false
+    },
+    {
+      "id": "w-inner-e-f6",
+      "x1": 25.5,
+      "y1": 13.5,
+      "x2": 25.5,
+      "y2": -19.5,
+      "thickness": 0.25,
+      "kind": "partition",
+      "verified": false
+    },
+    {
+      "id": "w-inner-s-l-f6",
+      "x1": -25.5,
+      "y1": -19.5,
+      "x2": -3,
+      "y2": -19.5,
+      "thickness": 0.25,
+      "kind": "partition",
+      "verified": false
+    },
+    {
+      "id": "w-inner-s-r-f6",
+      "x1": 3,
+      "y1": -19.5,
+      "x2": 25.5,
+      "y2": -19.5,
+      "thickness": 0.25,
+      "kind": "partition",
+      "verified": false
+    }
+  ],
+  "rooms": [
+    {
+      "id": "room_603_f6_0",
+      "number": "603",
+      "name": "Room 603",
+      "floor": 6,
+      "type": "classroom",
+      "department": "Administration",
+      "doorNodeId": "door_room_603_f6_0",
+      "bounds": {
+        "x": -23.6,
+        "y": 22,
+        "width": 4.4,
+        "depth": 5
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "603",
+        "Room 603"
+      ],
+      "description": "Room 603 on Floor 6",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_604_f6_1",
+      "number": "604",
+      "name": "Room 604",
+      "floor": 6,
+      "type": "classroom",
+      "department": "Administration",
+      "doorNodeId": "door_room_604_f6_1",
+      "bounds": {
+        "x": -18.8,
+        "y": 22,
+        "width": 4.4,
+        "depth": 5
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "604",
+        "Room 604"
+      ],
+      "description": "Room 604 on Floor 6",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_605_f6_2",
+      "number": "605",
+      "name": "Room 605",
+      "floor": 6,
+      "type": "classroom",
+      "department": "Administration",
+      "doorNodeId": "door_room_605_f6_2",
+      "bounds": {
+        "x": -14,
+        "y": 22,
+        "width": 4.4,
+        "depth": 5
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "605",
+        "Room 605"
+      ],
+      "description": "Room 605 on Floor 6",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_606_f6_3",
+      "number": "606",
+      "name": "Room 606",
+      "floor": 6,
+      "type": "classroom",
+      "department": "Administration",
+      "doorNodeId": "door_room_606_f6_3",
+      "bounds": {
+        "x": -9.2,
+        "y": 22,
+        "width": 4.4,
+        "depth": 5
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "606",
+        "Room 606"
+      ],
+      "description": "Room 606 on Floor 6",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_607_f6_4",
+      "number": "607",
+      "name": "Room 607",
+      "floor": 6,
+      "type": "classroom",
+      "department": "Administration",
+      "doorNodeId": "door_room_607_f6_4",
+      "bounds": {
+        "x": -4.4,
+        "y": 22,
+        "width": 4.4,
+        "depth": 5
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "607",
+        "Room 607"
+      ],
+      "description": "Room 607 on Floor 6",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_608_f6_0",
+      "number": "608",
+      "name": "Room 608",
+      "floor": 6,
+      "type": "classroom",
+      "department": "Administration",
+      "doorNodeId": "door_room_608_f6_0",
+      "bounds": {
+        "x": 8,
+        "y": 22,
+        "width": 11.6,
+        "depth": 5
+      },
+      "verified": false,
+      "confirmReason": "Room 608 missing / skipped between 607 and 609",
+      "aliases": [
+        "608",
+        "Room 608"
+      ],
+      "description": "Room 608 [CONFIRM Missing] on Floor 6",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_609_f6_1",
+      "number": "609",
+      "name": "Room 609",
+      "floor": 6,
+      "type": "classroom",
+      "department": "Administration",
+      "doorNodeId": "door_room_609_f6_1",
+      "bounds": {
+        "x": 20,
+        "y": 22,
+        "width": 11.6,
+        "depth": 5
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "609",
+        "Room 609"
+      ],
+      "description": "Room 609 on Floor 6",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_602_f6_0_col",
+      "number": "602",
+      "name": "Room 602",
+      "floor": 6,
+      "type": "classroom",
+      "department": "Administration",
+      "doorNodeId": "door_room_602_f6_0_col",
+      "bounds": {
+        "x": -34,
+        "y": 7,
+        "width": 5.5,
+        "depth": 9.4
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "602",
+        "Room 602"
+      ],
+      "description": "Room 602 on Floor 6",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_ladies-toilet-6w_f6_1_col",
+      "number": "Ladies-Toilet-6W",
+      "name": "Ladies Toilet (Floor 6 West)",
+      "floor": 6,
+      "type": "washroom",
+      "department": "General",
+      "doorNodeId": "door_room_ladies-toilet-6w_f6_1_col",
+      "bounds": {
+        "x": -34,
+        "y": -3,
+        "width": 5.5,
+        "depth": 9.4
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "ladies toilet 6w",
+        "girls restroom 6 west",
+        "ladies wc 6 west",
+        "washroom 6 west ladies"
+      ],
+      "description": "Ladies Toilet (Floor 6 West) on Floor 6",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_gents-toilet-6w_f6_2_col",
+      "number": "Gents-Toilet-6W",
+      "name": "Gents Toilet (Floor 6 West)",
+      "floor": 6,
+      "type": "washroom",
+      "department": "General",
+      "doorNodeId": "door_room_gents-toilet-6w_f6_2_col",
+      "bounds": {
+        "x": -34,
+        "y": -13,
+        "width": 5.5,
+        "depth": 9.4
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "gents toilet 6w",
+        "mens restroom 6 west",
+        "gents wc 6 west",
+        "washroom 6 west gents"
+      ],
+      "description": "Gents Toilet (Floor 6 West) on Floor 6",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_seminar-hall_f6_0_col",
+      "number": "Seminar-Hall",
+      "name": "Main Seminar Hall (Floor 6 East)",
+      "floor": 6,
+      "type": "seminar",
+      "department": "Administration",
+      "doorNodeId": "door_room_seminar-hall_f6_0_col",
+      "bounds": {
+        "x": 34,
+        "y": 8.25,
+        "width": 5.5,
+        "depth": 6.9
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "seminar hall",
+        "main auditorium",
+        "conference hall",
+        "auditorium floor 6",
+        "seminar room"
+      ],
+      "description": "Main Seminar Hall (Floor 6 East) on Floor 6",
+      "accessible": true,
+      "occupant": null,
+      "visitorPermitted": true
+    },
+    {
+      "id": "room_gents-toilet-6e_f6_1_col",
+      "number": "Gents-Toilet-6E",
+      "name": "Gents Toilet (Floor 6 East)",
+      "floor": 6,
+      "type": "washroom",
+      "department": "General",
+      "doorNodeId": "door_room_gents-toilet-6e_f6_1_col",
+      "bounds": {
+        "x": 34,
+        "y": 0.75,
+        "width": 5.5,
+        "depth": 6.9
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "gents toilet 6e",
+        "mens restroom 6 east",
+        "gents wc 6 east",
+        "washroom 6 east gents"
+      ],
+      "description": "Gents Toilet (Floor 6 East) on Floor 6",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_ladies-toilet-6e_f6_2_col",
+      "number": "Ladies-Toilet-6E",
+      "name": "Ladies Toilet (Floor 6 East)",
+      "floor": 6,
+      "type": "washroom",
+      "department": "General",
+      "doorNodeId": "door_room_ladies-toilet-6e_f6_2_col",
+      "bounds": {
+        "x": 34,
+        "y": -6.75,
+        "width": 5.5,
+        "depth": 6.9
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "ladies toilet 6e",
+        "girls restroom 6 east",
+        "ladies wc 6 east",
+        "washroom 6 east ladies"
+      ],
+      "description": "Ladies Toilet (Floor 6 East) on Floor 6",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_bath-6e-dup_f6_3_col",
+      "number": "Bath-6E-Dup",
+      "name": "Auxiliary Restroom (Floor 6 East)",
+      "floor": 6,
+      "type": "washroom",
+      "department": "General",
+      "doorNodeId": "door_room_bath-6e-dup_f6_3_col",
+      "bounds": {
+        "x": 34,
+        "y": -14.25,
+        "width": 5.5,
+        "depth": 6.9
+      },
+      "verified": false,
+      "confirmReason": "Third bathroom designation on Floor 6 East wing requires physical verification",
+      "aliases": [
+        "third bathroom 6",
+        "auxiliary restroom 6",
+        "bathroom confirm 6"
+      ],
+      "description": "Auxiliary Restroom (Floor 6 East) [CONFIRM] on Floor 6",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room-f6-lift",
+      "number": "Lift-6",
+      "name": "Central Lift (Floor 6)",
+      "floor": 6,
+      "type": "lift",
+      "department": "General",
+      "doorNodeId": "node_lift_f6",
+      "bounds": {
+        "x": 0,
+        "y": 14,
+        "width": 3,
+        "depth": 3
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "lift 6",
+        "elevator 6"
+      ],
+      "description": "Central Lift (Floor 6) on Floor 6",
+      "accessible": true,
+      "occupant": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "node_lift_f6",
+      "floor": 6,
+      "x": 0,
+      "y": 14,
+      "type": "lift",
+      "name": "Central Lift (Floor 6)",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_nw_f6",
+      "floor": 6,
+      "x": -28,
+      "y": 16,
+      "type": "junction",
+      "name": "North-West Junction F6",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_tl1_f6",
+      "floor": 6,
+      "x": -22,
+      "y": 16,
+      "type": "corridor",
+      "name": "node_corridor_tl1_f6",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_tl2_f6",
+      "floor": 6,
+      "x": -16,
+      "y": 16,
+      "type": "corridor",
+      "name": "node_corridor_tl2_f6",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_tl3_f6",
+      "floor": 6,
+      "x": -10,
+      "y": 16,
+      "type": "corridor",
+      "name": "node_corridor_tl3_f6",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_tl4_f6",
+      "floor": 6,
+      "x": -4,
+      "y": 16,
+      "type": "corridor",
+      "name": "node_corridor_tl4_f6",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_core_f6",
+      "floor": 6,
+      "x": 0,
+      "y": 16,
+      "type": "junction",
+      "name": "Central Core Lobby F6",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_tr1_f6",
+      "floor": 6,
+      "x": 4,
+      "y": 16,
+      "type": "corridor",
+      "name": "node_corridor_tr1_f6",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_tr2_f6",
+      "floor": 6,
+      "x": 10,
+      "y": 16,
+      "type": "corridor",
+      "name": "node_corridor_tr2_f6",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_tr3_f6",
+      "floor": 6,
+      "x": 16,
+      "y": 16,
+      "type": "corridor",
+      "name": "node_corridor_tr3_f6",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_tr4_f6",
+      "floor": 6,
+      "x": 22,
+      "y": 16,
+      "type": "corridor",
+      "name": "node_corridor_tr4_f6",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_ne_f6",
+      "floor": 6,
+      "x": 28,
+      "y": 16,
+      "type": "junction",
+      "name": "North-East Junction F6",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_w1_f6",
+      "floor": 6,
+      "x": -28,
+      "y": 8,
+      "type": "corridor",
+      "name": "node_corridor_w1_f6",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_w2_f6",
+      "floor": 6,
+      "x": -28,
+      "y": 0,
+      "type": "corridor",
+      "name": "node_corridor_w2_f6",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_w3_f6",
+      "floor": 6,
+      "x": -28,
+      "y": -8,
+      "type": "corridor",
+      "name": "node_corridor_w3_f6",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_w4_f6",
+      "floor": 6,
+      "x": -28,
+      "y": -16,
+      "type": "corridor",
+      "name": "node_corridor_w4_f6",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_e1_f6",
+      "floor": 6,
+      "x": 28,
+      "y": 8,
+      "type": "corridor",
+      "name": "node_corridor_e1_f6",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_e2_f6",
+      "floor": 6,
+      "x": 28,
+      "y": 0,
+      "type": "corridor",
+      "name": "node_corridor_e2_f6",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_e3_f6",
+      "floor": 6,
+      "x": 28,
+      "y": -8,
+      "type": "corridor",
+      "name": "node_corridor_e3_f6",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_e4_f6",
+      "floor": 6,
+      "x": 28,
+      "y": -16,
+      "type": "corridor",
+      "name": "node_corridor_e4_f6",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_603_f6_0",
+      "floor": 6,
+      "x": -23.6,
+      "y": 17.5,
+      "type": "door",
+      "name": "Door to Room 603",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_604_f6_1",
+      "floor": 6,
+      "x": -18.8,
+      "y": 17.5,
+      "type": "door",
+      "name": "Door to Room 604",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_605_f6_2",
+      "floor": 6,
+      "x": -14,
+      "y": 17.5,
+      "type": "door",
+      "name": "Door to Room 605",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_606_f6_3",
+      "floor": 6,
+      "x": -9.2,
+      "y": 17.5,
+      "type": "door",
+      "name": "Door to Room 606",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_607_f6_4",
+      "floor": 6,
+      "x": -4.4,
+      "y": 17.5,
+      "type": "door",
+      "name": "Door to Room 607",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_608_f6_0",
+      "floor": 6,
+      "x": 8,
+      "y": 17.5,
+      "type": "door",
+      "name": "Door to Room 608 [CONFIRM Missing]",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_609_f6_1",
+      "floor": 6,
+      "x": 20,
+      "y": 17.5,
+      "type": "door",
+      "name": "Door to Room 609",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_602_f6_0_col",
+      "floor": 6,
+      "x": -29.5,
+      "y": 7,
+      "type": "door",
+      "name": "Door to Room 602",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_ladies-toilet-6w_f6_1_col",
+      "floor": 6,
+      "x": -29.5,
+      "y": -3,
+      "type": "door",
+      "name": "Door to Ladies Toilet (Floor 6 West)",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_gents-toilet-6w_f6_2_col",
+      "floor": 6,
+      "x": -29.5,
+      "y": -13,
+      "type": "door",
+      "name": "Door to Gents Toilet (Floor 6 West)",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_seminar-hall_f6_0_col",
+      "floor": 6,
+      "x": 29.5,
+      "y": 8.25,
+      "type": "door",
+      "name": "Door to Main Seminar Hall (Floor 6 East)",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_gents-toilet-6e_f6_1_col",
+      "floor": 6,
+      "x": 29.5,
+      "y": 0.75,
+      "type": "door",
+      "name": "Door to Gents Toilet (Floor 6 East)",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_ladies-toilet-6e_f6_2_col",
+      "floor": 6,
+      "x": 29.5,
+      "y": -6.75,
+      "type": "door",
+      "name": "Door to Ladies Toilet (Floor 6 East)",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_bath-6e-dup_f6_3_col",
+      "floor": 6,
+      "x": 29.5,
+      "y": -14.25,
+      "type": "door",
+      "name": "Door to Auxiliary Restroom (Floor 6 East) [CONFIRM]",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_node_lift_f5_node_lift_f6",
+      "from": "node_lift_f5",
+      "to": "node_lift_f6",
+      "distance": 4,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "lift",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_nw_f6_node_corridor_tl1_f6",
+      "from": "node_corridor_nw_f6",
+      "to": "node_corridor_tl1_f6",
+      "distance": 6,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_tl1_f6_node_corridor_tl2_f6",
+      "from": "node_corridor_tl1_f6",
+      "to": "node_corridor_tl2_f6",
+      "distance": 6,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_tl2_f6_node_corridor_tl3_f6",
+      "from": "node_corridor_tl2_f6",
+      "to": "node_corridor_tl3_f6",
+      "distance": 6,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_tl3_f6_node_corridor_tl4_f6",
+      "from": "node_corridor_tl3_f6",
+      "to": "node_corridor_tl4_f6",
+      "distance": 6,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_tl4_f6_node_corridor_core_f6",
+      "from": "node_corridor_tl4_f6",
+      "to": "node_corridor_core_f6",
+      "distance": 4,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_core_f6_node_corridor_tr1_f6",
+      "from": "node_corridor_core_f6",
+      "to": "node_corridor_tr1_f6",
+      "distance": 4,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_tr1_f6_node_corridor_tr2_f6",
+      "from": "node_corridor_tr1_f6",
+      "to": "node_corridor_tr2_f6",
+      "distance": 6,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_tr2_f6_node_corridor_tr3_f6",
+      "from": "node_corridor_tr2_f6",
+      "to": "node_corridor_tr3_f6",
+      "distance": 6,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_tr3_f6_node_corridor_tr4_f6",
+      "from": "node_corridor_tr3_f6",
+      "to": "node_corridor_tr4_f6",
+      "distance": 6,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_tr4_f6_node_corridor_ne_f6",
+      "from": "node_corridor_tr4_f6",
+      "to": "node_corridor_ne_f6",
+      "distance": 6,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_core_f6_node_lift_f6",
+      "from": "node_corridor_core_f6",
+      "to": "node_lift_f6",
+      "distance": 2,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_nw_f6_node_corridor_w1_f6",
+      "from": "node_corridor_nw_f6",
+      "to": "node_corridor_w1_f6",
+      "distance": 8,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_w1_f6_node_corridor_w2_f6",
+      "from": "node_corridor_w1_f6",
+      "to": "node_corridor_w2_f6",
+      "distance": 8,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_w2_f6_node_corridor_w3_f6",
+      "from": "node_corridor_w2_f6",
+      "to": "node_corridor_w3_f6",
+      "distance": 8,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_w3_f6_node_corridor_w4_f6",
+      "from": "node_corridor_w3_f6",
+      "to": "node_corridor_w4_f6",
+      "distance": 8,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_ne_f6_node_corridor_e1_f6",
+      "from": "node_corridor_ne_f6",
+      "to": "node_corridor_e1_f6",
+      "distance": 8,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_e1_f6_node_corridor_e2_f6",
+      "from": "node_corridor_e1_f6",
+      "to": "node_corridor_e2_f6",
+      "distance": 8,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_e2_f6_node_corridor_e3_f6",
+      "from": "node_corridor_e2_f6",
+      "to": "node_corridor_e3_f6",
+      "distance": 8,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_e3_f6_node_corridor_e4_f6",
+      "from": "node_corridor_e3_f6",
+      "to": "node_corridor_e4_f6",
+      "distance": 8,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_603_f6_0_node_corridor_tl1_f6",
+      "from": "door_room_603_f6_0",
+      "to": "node_corridor_tl1_f6",
+      "distance": 2.19,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_604_f6_1_node_corridor_tl2_f6",
+      "from": "door_room_604_f6_1",
+      "to": "node_corridor_tl2_f6",
+      "distance": 3.18,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_605_f6_2_node_corridor_tl2_f6",
+      "from": "door_room_605_f6_2",
+      "to": "node_corridor_tl2_f6",
+      "distance": 2.5,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_606_f6_3_node_corridor_tl3_f6",
+      "from": "door_room_606_f6_3",
+      "to": "node_corridor_tl3_f6",
+      "distance": 1.7,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_607_f6_4_node_corridor_tl4_f6",
+      "from": "door_room_607_f6_4",
+      "to": "node_corridor_tl4_f6",
+      "distance": 1.55,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_608_f6_0_node_corridor_tr2_f6",
+      "from": "door_room_608_f6_0",
+      "to": "node_corridor_tr2_f6",
+      "distance": 2.5,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_609_f6_1_node_corridor_tr4_f6",
+      "from": "door_room_609_f6_1",
+      "to": "node_corridor_tr4_f6",
+      "distance": 2.5,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_602_f6_0_col_node_corridor_w1_f6",
+      "from": "door_room_602_f6_0_col",
+      "to": "node_corridor_w1_f6",
+      "distance": 1.8,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_ladies-toilet-6w_f6_1_col_node_corridor_w2_f6",
+      "from": "door_room_ladies-toilet-6w_f6_1_col",
+      "to": "node_corridor_w2_f6",
+      "distance": 3.35,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_gents-toilet-6w_f6_2_col_node_corridor_w4_f6",
+      "from": "door_room_gents-toilet-6w_f6_2_col",
+      "to": "node_corridor_w4_f6",
+      "distance": 3.35,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_seminar-hall_f6_0_col_node_corridor_e1_f6",
+      "from": "door_room_seminar-hall_f6_0_col",
+      "to": "node_corridor_e1_f6",
+      "distance": 1.52,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_gents-toilet-6e_f6_1_col_node_corridor_e2_f6",
+      "from": "door_room_gents-toilet-6e_f6_1_col",
+      "to": "node_corridor_e2_f6",
+      "distance": 1.68,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_ladies-toilet-6e_f6_2_col_node_corridor_e3_f6",
+      "from": "door_room_ladies-toilet-6e_f6_2_col",
+      "to": "node_corridor_e3_f6",
+      "distance": 1.95,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_bath-6e-dup_f6_3_col_node_corridor_e4_f6",
+      "from": "door_room_bath-6e-dup_f6_3_col",
+      "to": "node_corridor_e4_f6",
+      "distance": 2.3,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    }
+  ]
+}

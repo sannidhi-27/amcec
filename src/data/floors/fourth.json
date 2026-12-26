@@ -1,0 +1,1606 @@
+{
+  "floor": 4,
+  "name": "Fourth Floor",
+  "shortName": "4",
+  "elevation": 16,
+  "geometryVerified": false,
+  "verificationNote": "Schematic Floor 4 layout — coordinates marked verified: false pending official floor plan upload.",
+  "walls": [
+    {
+      "id": "w-north-f4",
+      "x1": -37,
+      "y1": 25,
+      "x2": 37,
+      "y2": 25,
+      "thickness": 0.35,
+      "kind": "exterior",
+      "verified": false
+    },
+    {
+      "id": "w-west-f4",
+      "x1": -37,
+      "y1": 25,
+      "x2": -37,
+      "y2": -25,
+      "thickness": 0.35,
+      "kind": "exterior",
+      "verified": false
+    },
+    {
+      "id": "w-east-f4",
+      "x1": 37,
+      "y1": 25,
+      "x2": 37,
+      "y2": -25,
+      "thickness": 0.35,
+      "kind": "exterior",
+      "verified": false
+    },
+    {
+      "id": "w-south-l-f4",
+      "x1": -37,
+      "y1": -25,
+      "x2": -3,
+      "y2": -25,
+      "thickness": 0.35,
+      "kind": "exterior",
+      "verified": false
+    },
+    {
+      "id": "w-south-r-f4",
+      "x1": 3,
+      "y1": -25,
+      "x2": 37,
+      "y2": -25,
+      "thickness": 0.35,
+      "kind": "exterior",
+      "verified": false
+    },
+    {
+      "id": "w-inner-n-l-f4",
+      "x1": -25.5,
+      "y1": 13.5,
+      "x2": -8,
+      "y2": 13.5,
+      "thickness": 0.25,
+      "kind": "partition",
+      "verified": false
+    },
+    {
+      "id": "w-inner-n-r-f4",
+      "x1": 8,
+      "y1": 13.5,
+      "x2": 25.5,
+      "y2": 13.5,
+      "thickness": 0.25,
+      "kind": "partition",
+      "verified": false
+    },
+    {
+      "id": "w-inner-w-f4",
+      "x1": -25.5,
+      "y1": 13.5,
+      "x2": -25.5,
+      "y2": -19.5,
+      "thickness": 0.25,
+      "kind": "partition",
+      "verified": false
+    },
+    {
+      "id": "w-inner-e-f4",
+      "x1": 25.5,
+      "y1": 13.5,
+      "x2": 25.5,
+      "y2": -19.5,
+      "thickness": 0.25,
+      "kind": "partition",
+      "verified": false
+    },
+    {
+      "id": "w-inner-s-l-f4",
+      "x1": -25.5,
+      "y1": -19.5,
+      "x2": -3,
+      "y2": -19.5,
+      "thickness": 0.25,
+      "kind": "partition",
+      "verified": false
+    },
+    {
+      "id": "w-inner-s-r-f4",
+      "x1": 3,
+      "y1": -19.5,
+      "x2": 25.5,
+      "y2": -19.5,
+      "thickness": 0.25,
+      "kind": "partition",
+      "verified": false
+    }
+  ],
+  "rooms": [
+    {
+      "id": "room_404_f4_0",
+      "number": "404",
+      "name": "Room 404",
+      "floor": 4,
+      "type": "classroom",
+      "department": "General",
+      "doorNodeId": "door_room_404_f4_0",
+      "bounds": {
+        "x": -24.67,
+        "y": 22,
+        "width": 2.27,
+        "depth": 5
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "404",
+        "Room 404"
+      ],
+      "description": "Room 404 on Floor 4",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_405_f4_1",
+      "number": "405",
+      "name": "Room 405",
+      "floor": 4,
+      "type": "classroom",
+      "department": "General",
+      "doorNodeId": "door_room_405_f4_1",
+      "bounds": {
+        "x": -22,
+        "y": 22,
+        "width": 2.27,
+        "depth": 5
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "405",
+        "Room 405"
+      ],
+      "description": "Room 405 on Floor 4",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_406_f4_2",
+      "number": "406",
+      "name": "Room 406",
+      "floor": 4,
+      "type": "classroom",
+      "department": "General",
+      "doorNodeId": "door_room_406_f4_2",
+      "bounds": {
+        "x": -19.33,
+        "y": 22,
+        "width": 2.27,
+        "depth": 5
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "406",
+        "Room 406"
+      ],
+      "description": "Room 406 on Floor 4",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_407_f4_3",
+      "number": "407",
+      "name": "Room 407",
+      "floor": 4,
+      "type": "classroom",
+      "department": "General",
+      "doorNodeId": "door_room_407_f4_3",
+      "bounds": {
+        "x": -16.67,
+        "y": 22,
+        "width": 2.27,
+        "depth": 5
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "407",
+        "Room 407"
+      ],
+      "description": "Room 407 on Floor 4",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_408_f4_4",
+      "number": "408",
+      "name": "Room 408",
+      "floor": 4,
+      "type": "classroom",
+      "department": "General",
+      "doorNodeId": "door_room_408_f4_4",
+      "bounds": {
+        "x": -14,
+        "y": 22,
+        "width": 2.27,
+        "depth": 5
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "408",
+        "Room 408"
+      ],
+      "description": "Room 408 on Floor 4",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_409_f4_5",
+      "number": "409",
+      "name": "Room 409",
+      "floor": 4,
+      "type": "classroom",
+      "department": "General",
+      "doorNodeId": "door_room_409_f4_5",
+      "bounds": {
+        "x": -11.33,
+        "y": 22,
+        "width": 2.27,
+        "depth": 5
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "409",
+        "Room 409"
+      ],
+      "description": "Room 409 on Floor 4",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_410_f4_6",
+      "number": "410",
+      "name": "Room 410",
+      "floor": 4,
+      "type": "classroom",
+      "department": "General",
+      "doorNodeId": "door_room_410_f4_6",
+      "bounds": {
+        "x": -8.67,
+        "y": 22,
+        "width": 2.27,
+        "depth": 5
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "410",
+        "Room 410"
+      ],
+      "description": "Room 410 on Floor 4",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_411_f4_7",
+      "number": "411",
+      "name": "Room 411",
+      "floor": 4,
+      "type": "classroom",
+      "department": "General",
+      "doorNodeId": "door_room_411_f4_7",
+      "bounds": {
+        "x": -6,
+        "y": 22,
+        "width": 2.27,
+        "depth": 5
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "411",
+        "Room 411"
+      ],
+      "description": "Room 411 on Floor 4",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_412_f4_8",
+      "number": "412",
+      "name": "Room 412",
+      "floor": 4,
+      "type": "classroom",
+      "department": "General",
+      "doorNodeId": "door_room_412_f4_8",
+      "bounds": {
+        "x": -3.33,
+        "y": 22,
+        "width": 2.27,
+        "depth": 5
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "412",
+        "Room 412"
+      ],
+      "description": "Room 412 on Floor 4",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_413_f4_0",
+      "number": "413",
+      "name": "Room 413",
+      "floor": 4,
+      "type": "classroom",
+      "department": "General",
+      "doorNodeId": "door_room_413_f4_0",
+      "bounds": {
+        "x": 4,
+        "y": 22,
+        "width": 3.6,
+        "depth": 5
+      },
+      "verified": false,
+      "confirmReason": "Floor 4 top-right wing numbering requires physical verification",
+      "aliases": [
+        "413",
+        "Room 413"
+      ],
+      "description": "Room 413 [CONFIRM] on Floor 4",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_414_f4_1",
+      "number": "414",
+      "name": "Room 414",
+      "floor": 4,
+      "type": "classroom",
+      "department": "General",
+      "doorNodeId": "door_room_414_f4_1",
+      "bounds": {
+        "x": 8,
+        "y": 22,
+        "width": 3.6,
+        "depth": 5
+      },
+      "verified": false,
+      "confirmReason": "Floor 4 top-right wing numbering requires physical verification",
+      "aliases": [
+        "414",
+        "Room 414"
+      ],
+      "description": "Room 414 [CONFIRM] on Floor 4",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_415_f4_2",
+      "number": "415",
+      "name": "Room 415",
+      "floor": 4,
+      "type": "classroom",
+      "department": "General",
+      "doorNodeId": "door_room_415_f4_2",
+      "bounds": {
+        "x": 12,
+        "y": 22,
+        "width": 3.6,
+        "depth": 5
+      },
+      "verified": false,
+      "confirmReason": "Floor 4 top-right wing numbering requires physical verification",
+      "aliases": [
+        "415",
+        "Room 415"
+      ],
+      "description": "Room 415 [CONFIRM] on Floor 4",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_416_f4_3",
+      "number": "416",
+      "name": "Room 416",
+      "floor": 4,
+      "type": "classroom",
+      "department": "General",
+      "doorNodeId": "door_room_416_f4_3",
+      "bounds": {
+        "x": 16,
+        "y": 22,
+        "width": 3.6,
+        "depth": 5
+      },
+      "verified": false,
+      "confirmReason": "Floor 4 top-right wing numbering requires physical verification",
+      "aliases": [
+        "416",
+        "Room 416"
+      ],
+      "description": "Room 416 [CONFIRM] on Floor 4",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_417_f4_4",
+      "number": "417",
+      "name": "Room 417",
+      "floor": 4,
+      "type": "classroom",
+      "department": "General",
+      "doorNodeId": "door_room_417_f4_4",
+      "bounds": {
+        "x": 20,
+        "y": 22,
+        "width": 3.6,
+        "depth": 5
+      },
+      "verified": false,
+      "confirmReason": "Floor 4 top-right wing numbering requires physical verification",
+      "aliases": [
+        "417",
+        "Room 417"
+      ],
+      "description": "Room 417 [CONFIRM] on Floor 4",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_418_f4_5",
+      "number": "418",
+      "name": "Room 418",
+      "floor": 4,
+      "type": "classroom",
+      "department": "General",
+      "doorNodeId": "door_room_418_f4_5",
+      "bounds": {
+        "x": 24,
+        "y": 22,
+        "width": 3.6,
+        "depth": 5
+      },
+      "verified": false,
+      "confirmReason": "Floor 4 top-right wing numbering requires physical verification",
+      "aliases": [
+        "418",
+        "Room 418"
+      ],
+      "description": "Room 418 [CONFIRM] on Floor 4",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_403_f4_0_col",
+      "number": "403",
+      "name": "Room 403",
+      "floor": 4,
+      "type": "classroom",
+      "department": "General",
+      "doorNodeId": "door_room_403_f4_0_col",
+      "bounds": {
+        "x": -34,
+        "y": 7,
+        "width": 5.5,
+        "depth": 9.4
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "403",
+        "Room 403"
+      ],
+      "description": "Room 403 on Floor 4",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_402_f4_1_col",
+      "number": "402",
+      "name": "Room 402",
+      "floor": 4,
+      "type": "classroom",
+      "department": "General",
+      "doorNodeId": "door_room_402_f4_1_col",
+      "bounds": {
+        "x": -34,
+        "y": -3,
+        "width": 5.5,
+        "depth": 9.4
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "402",
+        "Room 402"
+      ],
+      "description": "Room 402 on Floor 4",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_401_f4_2_col",
+      "number": "401",
+      "name": "Room 401",
+      "floor": 4,
+      "type": "classroom",
+      "department": "General",
+      "doorNodeId": "door_room_401_f4_2_col",
+      "bounds": {
+        "x": -34,
+        "y": -13,
+        "width": 5.5,
+        "depth": 9.4
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "401",
+        "Room 401"
+      ],
+      "description": "Room 401 on Floor 4",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room_419_f4_0_col",
+      "number": "419",
+      "name": "HOD Office (Room 419)",
+      "floor": 4,
+      "type": "hod",
+      "department": "General",
+      "doorNodeId": "door_room_419_f4_0_col",
+      "bounds": {
+        "x": 34,
+        "y": 4.5,
+        "width": 5.5,
+        "depth": 14.4
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "419",
+        "HOD 419",
+        "head 419",
+        "hod room 419"
+      ],
+      "description": "HOD Office (Room 419) on Floor 4",
+      "accessible": true,
+      "occupant": "Head of Department (Floor 4)"
+    },
+    {
+      "id": "room_staff-4_f4_1_col",
+      "number": "Staff-4",
+      "name": "Faculty Staff Room (Floor 4 Right)",
+      "floor": 4,
+      "type": "staff",
+      "department": "General",
+      "doorNodeId": "door_room_staff-4_f4_1_col",
+      "bounds": {
+        "x": 34,
+        "y": -10.5,
+        "width": 5.5,
+        "depth": 14.4
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "Staff room 4",
+        "faculty staff room 4",
+        "staff 4"
+      ],
+      "description": "Faculty Staff Room (Floor 4 Right) on Floor 4",
+      "accessible": true,
+      "occupant": null
+    },
+    {
+      "id": "room-f4-lift",
+      "number": "Lift-4",
+      "name": "Central Lift (Floor 4)",
+      "floor": 4,
+      "type": "lift",
+      "department": "General",
+      "doorNodeId": "node_lift_f4",
+      "bounds": {
+        "x": 0,
+        "y": 14,
+        "width": 3,
+        "depth": 3
+      },
+      "verified": false,
+      "confirmReason": "Order/room verified; exact CAD coordinates pending official floor plan",
+      "aliases": [
+        "lift 4",
+        "elevator 4"
+      ],
+      "description": "Central Lift (Floor 4) on Floor 4",
+      "accessible": true,
+      "occupant": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "node_lift_f4",
+      "floor": 4,
+      "x": 0,
+      "y": 14,
+      "type": "lift",
+      "name": "Central Lift (Floor 4)",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_stairs_core_f4",
+      "floor": 4,
+      "x": 0,
+      "y": 20,
+      "type": "stairs",
+      "name": "Central Core Stairs (Floor 4)",
+      "roomId": null,
+      "isExit": false,
+      "accessible": false
+    },
+    {
+      "id": "node_stairs_bl_f4",
+      "floor": 4,
+      "x": -28,
+      "y": -22,
+      "type": "stairs",
+      "name": "South-West Stairs (Floor 4)",
+      "roomId": null,
+      "isExit": false,
+      "accessible": false
+    },
+    {
+      "id": "node_stairs_br_f4",
+      "floor": 4,
+      "x": 28,
+      "y": -22,
+      "type": "stairs",
+      "name": "South-East Stairs (Floor 4)",
+      "roomId": null,
+      "isExit": false,
+      "accessible": false
+    },
+    {
+      "id": "node_corridor_nw_f4",
+      "floor": 4,
+      "x": -28,
+      "y": 16,
+      "type": "junction",
+      "name": "North-West Junction F4",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_tl1_f4",
+      "floor": 4,
+      "x": -22,
+      "y": 16,
+      "type": "corridor",
+      "name": "node_corridor_tl1_f4",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_tl2_f4",
+      "floor": 4,
+      "x": -16,
+      "y": 16,
+      "type": "corridor",
+      "name": "node_corridor_tl2_f4",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_tl3_f4",
+      "floor": 4,
+      "x": -10,
+      "y": 16,
+      "type": "corridor",
+      "name": "node_corridor_tl3_f4",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_tl4_f4",
+      "floor": 4,
+      "x": -4,
+      "y": 16,
+      "type": "corridor",
+      "name": "node_corridor_tl4_f4",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_core_f4",
+      "floor": 4,
+      "x": 0,
+      "y": 16,
+      "type": "junction",
+      "name": "Central Core Lobby F4",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_tr1_f4",
+      "floor": 4,
+      "x": 4,
+      "y": 16,
+      "type": "corridor",
+      "name": "node_corridor_tr1_f4",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_tr2_f4",
+      "floor": 4,
+      "x": 10,
+      "y": 16,
+      "type": "corridor",
+      "name": "node_corridor_tr2_f4",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_tr3_f4",
+      "floor": 4,
+      "x": 16,
+      "y": 16,
+      "type": "corridor",
+      "name": "node_corridor_tr3_f4",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_tr4_f4",
+      "floor": 4,
+      "x": 22,
+      "y": 16,
+      "type": "corridor",
+      "name": "node_corridor_tr4_f4",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_ne_f4",
+      "floor": 4,
+      "x": 28,
+      "y": 16,
+      "type": "junction",
+      "name": "North-East Junction F4",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_w1_f4",
+      "floor": 4,
+      "x": -28,
+      "y": 8,
+      "type": "corridor",
+      "name": "node_corridor_w1_f4",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_w2_f4",
+      "floor": 4,
+      "x": -28,
+      "y": 0,
+      "type": "corridor",
+      "name": "node_corridor_w2_f4",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_w3_f4",
+      "floor": 4,
+      "x": -28,
+      "y": -8,
+      "type": "corridor",
+      "name": "node_corridor_w3_f4",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_w4_f4",
+      "floor": 4,
+      "x": -28,
+      "y": -16,
+      "type": "corridor",
+      "name": "node_corridor_w4_f4",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_e1_f4",
+      "floor": 4,
+      "x": 28,
+      "y": 8,
+      "type": "corridor",
+      "name": "node_corridor_e1_f4",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_e2_f4",
+      "floor": 4,
+      "x": 28,
+      "y": 0,
+      "type": "corridor",
+      "name": "node_corridor_e2_f4",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_e3_f4",
+      "floor": 4,
+      "x": 28,
+      "y": -8,
+      "type": "corridor",
+      "name": "node_corridor_e3_f4",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "node_corridor_e4_f4",
+      "floor": 4,
+      "x": 28,
+      "y": -16,
+      "type": "corridor",
+      "name": "node_corridor_e4_f4",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_404_f4_0",
+      "floor": 4,
+      "x": -24.67,
+      "y": 17.5,
+      "type": "door",
+      "name": "Door to Room 404",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_405_f4_1",
+      "floor": 4,
+      "x": -22,
+      "y": 17.5,
+      "type": "door",
+      "name": "Door to Room 405",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_406_f4_2",
+      "floor": 4,
+      "x": -19.33,
+      "y": 17.5,
+      "type": "door",
+      "name": "Door to Room 406",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_407_f4_3",
+      "floor": 4,
+      "x": -16.67,
+      "y": 17.5,
+      "type": "door",
+      "name": "Door to Room 407",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_408_f4_4",
+      "floor": 4,
+      "x": -14,
+      "y": 17.5,
+      "type": "door",
+      "name": "Door to Room 408",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_409_f4_5",
+      "floor": 4,
+      "x": -11.33,
+      "y": 17.5,
+      "type": "door",
+      "name": "Door to Room 409",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_410_f4_6",
+      "floor": 4,
+      "x": -8.67,
+      "y": 17.5,
+      "type": "door",
+      "name": "Door to Room 410",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_411_f4_7",
+      "floor": 4,
+      "x": -6,
+      "y": 17.5,
+      "type": "door",
+      "name": "Door to Room 411",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_412_f4_8",
+      "floor": 4,
+      "x": -3.33,
+      "y": 17.5,
+      "type": "door",
+      "name": "Door to Room 412",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_413_f4_0",
+      "floor": 4,
+      "x": 4,
+      "y": 17.5,
+      "type": "door",
+      "name": "Door to Room 413 [CONFIRM]",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_414_f4_1",
+      "floor": 4,
+      "x": 8,
+      "y": 17.5,
+      "type": "door",
+      "name": "Door to Room 414 [CONFIRM]",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_415_f4_2",
+      "floor": 4,
+      "x": 12,
+      "y": 17.5,
+      "type": "door",
+      "name": "Door to Room 415 [CONFIRM]",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_416_f4_3",
+      "floor": 4,
+      "x": 16,
+      "y": 17.5,
+      "type": "door",
+      "name": "Door to Room 416 [CONFIRM]",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_417_f4_4",
+      "floor": 4,
+      "x": 20,
+      "y": 17.5,
+      "type": "door",
+      "name": "Door to Room 417 [CONFIRM]",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_418_f4_5",
+      "floor": 4,
+      "x": 24,
+      "y": 17.5,
+      "type": "door",
+      "name": "Door to Room 418 [CONFIRM]",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_403_f4_0_col",
+      "floor": 4,
+      "x": -29.5,
+      "y": 7,
+      "type": "door",
+      "name": "Door to Room 403",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_402_f4_1_col",
+      "floor": 4,
+      "x": -29.5,
+      "y": -3,
+      "type": "door",
+      "name": "Door to Room 402",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_401_f4_2_col",
+      "floor": 4,
+      "x": -29.5,
+      "y": -13,
+      "type": "door",
+      "name": "Door to Room 401",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_419_f4_0_col",
+      "floor": 4,
+      "x": 29.5,
+      "y": 4.5,
+      "type": "door",
+      "name": "Door to HOD Office (Room 419)",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    },
+    {
+      "id": "door_room_staff-4_f4_1_col",
+      "floor": 4,
+      "x": 29.5,
+      "y": -10.5,
+      "type": "door",
+      "name": "Door to Faculty Staff Room (Floor 4 Right)",
+      "roomId": null,
+      "isExit": false,
+      "accessible": true
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_node_lift_f3_node_lift_f4",
+      "from": "node_lift_f3",
+      "to": "node_lift_f4",
+      "distance": 4,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "lift",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_lift_f4_node_lift_f5",
+      "from": "node_lift_f4",
+      "to": "node_lift_f5",
+      "distance": 4,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "lift",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_stairs_core_f3_node_stairs_core_f4",
+      "from": "node_stairs_core_f3",
+      "to": "node_stairs_core_f4",
+      "distance": 5.5,
+      "isApproximate": true,
+      "accessible": false,
+      "type": "stairs",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_stairs_core_f4_node_stairs_core_f5",
+      "from": "node_stairs_core_f4",
+      "to": "node_stairs_core_f5",
+      "distance": 5.5,
+      "isApproximate": true,
+      "accessible": false,
+      "type": "stairs",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_stairs_bl_f3_node_stairs_bl_f4",
+      "from": "node_stairs_bl_f3",
+      "to": "node_stairs_bl_f4",
+      "distance": 5.5,
+      "isApproximate": true,
+      "accessible": false,
+      "type": "stairs",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_stairs_bl_f4_node_stairs_bl_f5",
+      "from": "node_stairs_bl_f4",
+      "to": "node_stairs_bl_f5",
+      "distance": 5.5,
+      "isApproximate": true,
+      "accessible": false,
+      "type": "stairs",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_stairs_br_f3_node_stairs_br_f4",
+      "from": "node_stairs_br_f3",
+      "to": "node_stairs_br_f4",
+      "distance": 5.5,
+      "isApproximate": true,
+      "accessible": false,
+      "type": "stairs",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_stairs_br_f4_node_stairs_br_f5",
+      "from": "node_stairs_br_f4",
+      "to": "node_stairs_br_f5",
+      "distance": 5.5,
+      "isApproximate": true,
+      "accessible": false,
+      "type": "stairs",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_nw_f4_node_corridor_tl1_f4",
+      "from": "node_corridor_nw_f4",
+      "to": "node_corridor_tl1_f4",
+      "distance": 6,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_tl1_f4_node_corridor_tl2_f4",
+      "from": "node_corridor_tl1_f4",
+      "to": "node_corridor_tl2_f4",
+      "distance": 6,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_tl2_f4_node_corridor_tl3_f4",
+      "from": "node_corridor_tl2_f4",
+      "to": "node_corridor_tl3_f4",
+      "distance": 6,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_tl3_f4_node_corridor_tl4_f4",
+      "from": "node_corridor_tl3_f4",
+      "to": "node_corridor_tl4_f4",
+      "distance": 6,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_tl4_f4_node_corridor_core_f4",
+      "from": "node_corridor_tl4_f4",
+      "to": "node_corridor_core_f4",
+      "distance": 4,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_core_f4_node_corridor_tr1_f4",
+      "from": "node_corridor_core_f4",
+      "to": "node_corridor_tr1_f4",
+      "distance": 4,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_tr1_f4_node_corridor_tr2_f4",
+      "from": "node_corridor_tr1_f4",
+      "to": "node_corridor_tr2_f4",
+      "distance": 6,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_tr2_f4_node_corridor_tr3_f4",
+      "from": "node_corridor_tr2_f4",
+      "to": "node_corridor_tr3_f4",
+      "distance": 6,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_tr3_f4_node_corridor_tr4_f4",
+      "from": "node_corridor_tr3_f4",
+      "to": "node_corridor_tr4_f4",
+      "distance": 6,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_tr4_f4_node_corridor_ne_f4",
+      "from": "node_corridor_tr4_f4",
+      "to": "node_corridor_ne_f4",
+      "distance": 6,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_core_f4_node_lift_f4",
+      "from": "node_corridor_core_f4",
+      "to": "node_lift_f4",
+      "distance": 2,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_core_f4_node_stairs_core_f4",
+      "from": "node_corridor_core_f4",
+      "to": "node_stairs_core_f4",
+      "distance": 4,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_nw_f4_node_corridor_w1_f4",
+      "from": "node_corridor_nw_f4",
+      "to": "node_corridor_w1_f4",
+      "distance": 8,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_w1_f4_node_corridor_w2_f4",
+      "from": "node_corridor_w1_f4",
+      "to": "node_corridor_w2_f4",
+      "distance": 8,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_w2_f4_node_corridor_w3_f4",
+      "from": "node_corridor_w2_f4",
+      "to": "node_corridor_w3_f4",
+      "distance": 8,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_w3_f4_node_corridor_w4_f4",
+      "from": "node_corridor_w3_f4",
+      "to": "node_corridor_w4_f4",
+      "distance": 8,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_w4_f4_node_stairs_bl_f4",
+      "from": "node_corridor_w4_f4",
+      "to": "node_stairs_bl_f4",
+      "distance": 6,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_ne_f4_node_corridor_e1_f4",
+      "from": "node_corridor_ne_f4",
+      "to": "node_corridor_e1_f4",
+      "distance": 8,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_e1_f4_node_corridor_e2_f4",
+      "from": "node_corridor_e1_f4",
+      "to": "node_corridor_e2_f4",
+      "distance": 8,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_e2_f4_node_corridor_e3_f4",
+      "from": "node_corridor_e2_f4",
+      "to": "node_corridor_e3_f4",
+      "distance": 8,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_e3_f4_node_corridor_e4_f4",
+      "from": "node_corridor_e3_f4",
+      "to": "node_corridor_e4_f4",
+      "distance": 8,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_node_corridor_e4_f4_node_stairs_br_f4",
+      "from": "node_corridor_e4_f4",
+      "to": "node_stairs_br_f4",
+      "distance": 6,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "corridor",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_404_f4_0_node_corridor_tl1_f4",
+      "from": "door_room_404_f4_0",
+      "to": "node_corridor_tl1_f4",
+      "distance": 3.06,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_405_f4_1_node_corridor_tl1_f4",
+      "from": "door_room_405_f4_1",
+      "to": "node_corridor_tl1_f4",
+      "distance": 1.5,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_406_f4_2_node_corridor_tl1_f4",
+      "from": "door_room_406_f4_2",
+      "to": "node_corridor_tl1_f4",
+      "distance": 3.06,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_407_f4_3_node_corridor_tl2_f4",
+      "from": "door_room_407_f4_3",
+      "to": "node_corridor_tl2_f4",
+      "distance": 1.64,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_408_f4_4_node_corridor_tl2_f4",
+      "from": "door_room_408_f4_4",
+      "to": "node_corridor_tl2_f4",
+      "distance": 2.5,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_409_f4_5_node_corridor_tl3_f4",
+      "from": "door_room_409_f4_5",
+      "to": "node_corridor_tl3_f4",
+      "distance": 2,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_410_f4_6_node_corridor_tl3_f4",
+      "from": "door_room_410_f4_6",
+      "to": "node_corridor_tl3_f4",
+      "distance": 2,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_411_f4_7_node_corridor_tl4_f4",
+      "from": "door_room_411_f4_7",
+      "to": "node_corridor_tl4_f4",
+      "distance": 2.5,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_412_f4_8_node_corridor_tl4_f4",
+      "from": "door_room_412_f4_8",
+      "to": "node_corridor_tl4_f4",
+      "distance": 1.64,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_413_f4_0_node_corridor_tr1_f4",
+      "from": "door_room_413_f4_0",
+      "to": "node_corridor_tr1_f4",
+      "distance": 1.5,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_414_f4_1_node_corridor_tr2_f4",
+      "from": "door_room_414_f4_1",
+      "to": "node_corridor_tr2_f4",
+      "distance": 2.5,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_415_f4_2_node_corridor_tr2_f4",
+      "from": "door_room_415_f4_2",
+      "to": "node_corridor_tr2_f4",
+      "distance": 2.5,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_416_f4_3_node_corridor_tr3_f4",
+      "from": "door_room_416_f4_3",
+      "to": "node_corridor_tr3_f4",
+      "distance": 1.5,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_417_f4_4_node_corridor_tr4_f4",
+      "from": "door_room_417_f4_4",
+      "to": "node_corridor_tr4_f4",
+      "distance": 2.5,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_418_f4_5_node_corridor_tr4_f4",
+      "from": "door_room_418_f4_5",
+      "to": "node_corridor_tr4_f4",
+      "distance": 2.5,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_403_f4_0_col_node_corridor_w1_f4",
+      "from": "door_room_403_f4_0_col",
+      "to": "node_corridor_w1_f4",
+      "distance": 1.8,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_402_f4_1_col_node_corridor_w2_f4",
+      "from": "door_room_402_f4_1_col",
+      "to": "node_corridor_w2_f4",
+      "distance": 3.35,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_401_f4_2_col_node_corridor_w4_f4",
+      "from": "door_room_401_f4_2_col",
+      "to": "node_corridor_w4_f4",
+      "distance": 3.35,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_419_f4_0_col_node_corridor_e1_f4",
+      "from": "door_room_419_f4_0_col",
+      "to": "node_corridor_e1_f4",
+      "distance": 3.81,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    },
+    {
+      "id": "e_door_room_staff-4_f4_1_col_node_corridor_e3_f4",
+      "from": "door_room_staff-4_f4_1_col",
+      "to": "node_corridor_e3_f4",
+      "distance": 2.92,
+      "isApproximate": true,
+      "accessible": true,
+      "type": "door",
+      "bidirectional": true
+    }
+  ]
+}

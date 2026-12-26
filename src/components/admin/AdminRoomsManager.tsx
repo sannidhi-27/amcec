@@ -292,7 +292,7 @@ export const AdminRoomsManager: React.FC = () => {
                   type="text"
                   value={editingRoom.occupant || ''}
                   onChange={(e) => setEditingRoom({ ...editingRoom, occupant: e.target.value })}
-                  placeholder="e.g. Dr. Sunita Rao"
+                  placeholder="e.g. Official HOD / Faculty Name"
                   className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-white"
                 />
               </div>
