@@ -39,6 +39,7 @@ import { QrScannerModal } from '../features/qr/QrScannerModal';
 import { campusDataService } from '../services/campusDataService';
 import { useAuthStore } from '../store/useAuthStore';
 import { logNavHistory } from '../services/firestoreTelemetry';
+import { LocationStatusBar } from '../components/location/LocationStatusBar';
 
 export const NavigatePage: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -132,12 +133,14 @@ export const NavigatePage: React.FC = () => {
     }
 
     const destRoom = getRoomById(destinationRoomId);
-    if (!destRoom) return;
+    const destNodeFallback = !destRoom ? nodes[destinationRoomId] : null;
+    const targetNodeId = destRoom ? destRoom.doorNodeId : destNodeFallback?.id;
+    if (!targetNodeId) return;
 
-    const routes = findAlternativeRoutes(startNodeId, destRoom.doorNodeId, {
+    const routes = findAlternativeRoutes(startNodeId, targetNodeId, {
       mode,
       blockedEdges,
-      destinationRoomId,
+      destinationRoomId: destRoom ? destinationRoomId : undefined,
     });
 
     if (routes.length > 0) {
@@ -149,17 +152,23 @@ export const NavigatePage: React.FC = () => {
 
       // Log active destination selection to Firestore so Admin Console sees where signed-in user is going
       const uid = useAuthStore.getState().user?.id;
-      const routeSig = `${startNodeId}->${destRoom.id}`;
+      const destId = destRoom ? destRoom.id : targetNodeId;
+      const destLabel = destRoom
+        ? `${destRoom.number} — ${destRoom.name}`
+        : destNodeFallback?.name || targetNodeId;
+      const destFloorNum = destRoom ? destRoom.floor : destNodeFallback?.floor ?? 0;
+
+      const routeSig = `${startNodeId}->${destId}`;
       if (uid && lastLoggedRouteRef.current !== routeSig) {
         lastLoggedRouteRef.current = routeSig;
         logNavHistory({
           uid,
           startNodeId,
           startLabel: nodes[startNodeId]?.name || startNodeId,
-          destinationRoomId: destRoom.id,
-          destinationName: `${destRoom.number} — ${destRoom.name}`,
+          destinationRoomId: destId,
+          destinationName: destLabel,
           floorFrom: nodes[startNodeId]?.floor ?? 0,
-          floorTo: destRoom.floor,
+          floorTo: destFloorNum,
           distanceM: routes[0].totalDistance,
         });
       }
@@ -340,6 +349,7 @@ export const NavigatePage: React.FC = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 lg:px-8 pt-6 space-y-5">
+        <LocationStatusBar compact onScanQrClick={() => setQrModalOpen(true)} />
         {/* Origin / Destination / Options Card */}
         <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">

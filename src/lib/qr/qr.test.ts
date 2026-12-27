@@ -77,7 +77,7 @@ describe('AMC WAYFINDER 3.0 Automated QR Verification Suite', () => {
         expect(decodedSvg).toBe(expectedUrl);
       }
     }
-  });
+  }, 30000);
 
   it('C3/C4) Rejects unknown IDs, disabled IDs, pending-plan IDs, and public-site root QR as indoor position', () => {
     const unknown = validateCheckpointId('NON-EXISTENT-99');

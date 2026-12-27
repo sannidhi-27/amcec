@@ -43,6 +43,7 @@ import { AdminQrCheckpoint } from './data/defaultCheckpoints';
 import { ExportableUserRecord, buildUsersCsv } from './utils/adminCsv';
 import { AdminLogin } from './components/AdminLogin';
 import { QrManagerSection } from './components/QrManagerSection';
+import { LiveLocationBoard } from './components/LiveLocationBoard';
 
 type AdminTab = 'overview' | 'users' | 'logins' | 'visitors' | 'analytics' | 'qr';
 
@@ -411,6 +412,9 @@ export default function App() {
                   </div>
                 ))}
               </div>
+
+              {/* VISUAL 7-FLOOR & CAMPUS LOCATION BOARD */}
+              <LiveLocationBoard journeys={filteredJourneys} />
 
               {/* LIVE WEBSITE 1 ACTIVITY TRACKER: WHO LOGGED IN & WHERE THEY ARE GOING */}
               <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">

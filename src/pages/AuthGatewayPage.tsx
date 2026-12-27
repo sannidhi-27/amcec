@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, useLocation, useSearchParams } from 'react-router-dom';
+import { useNavigate, useLocation, useSearchParams, Link } from 'react-router-dom';
 import {
   GraduationCap,
   Briefcase,
@@ -272,6 +272,22 @@ export const AuthGatewayPage: React.FC<AuthGatewayPageProps> = ({
                 <span>
                   Your official name, ID, login timestamps, QR scans, and active indoor destinations sync live to the AMC Administrator Console.
                 </span>
+              </div>
+              <div className="pt-2 flex flex-wrap gap-2">
+                <Link
+                  to="/campus"
+                  className="px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-[#050B1F] font-bold text-xs flex items-center gap-1.5 shadow"
+                >
+                  <Compass className="w-3.5 h-3.5" />
+                  <span>Open 3D Campus Map</span>
+                </Link>
+                <Link
+                  to="/navigate"
+                  className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs flex items-center gap-1.5"
+                >
+                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>Indoor Navigation (Floors G–6)</span>
+                </Link>
               </div>
             </div>
           </div>

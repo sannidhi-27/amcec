@@ -104,111 +104,20 @@ export default function App() {
             <Route path="/checkpoint/:checkpointId" element={<CheckpointLandingPage />} />
             <Route path="/qr/:nodeId" element={<CheckpointLandingPage />} />
 
-            {/* Protected Campus Hub & Navigation Routes */}
-            <Route
-              path="/home"
-              element={
-                <AuthGuard>
-                  <LandingPage />
-                </AuthGuard>
-              }
-            />
-            <Route
-              path="/campus"
-              element={
-                <AuthGuard>
-                  <CampusMapPage />
-                </AuthGuard>
-              }
-            />
-            <Route
-              path="/dashboard"
-              element={
-                <AuthGuard>
-                  <DashboardPage />
-                </AuthGuard>
-              }
-            />
-            <Route
-              path="/explorer"
-              element={
-                <AuthGuard>
-                  <ExplorerPage />
-                </AuthGuard>
-              }
-            />
-            <Route
-              path="/indoor"
-              element={
-                <AuthGuard>
-                  <ExplorerPage />
-                </AuthGuard>
-              }
-            />
-            <Route
-              path="/search"
-              element={
-                <AuthGuard>
-                  <SearchPage />
-                </AuthGuard>
-              }
-            />
-            <Route
-              path="/floors"
-              element={
-                <AuthGuard>
-                  <FloorsPage />
-                </AuthGuard>
-              }
-            />
-            <Route
-              path="/departments"
-              element={
-                <AuthGuard>
-                  <DepartmentsPage />
-                </AuthGuard>
-              }
-            />
-            <Route
-              path="/rooms/:number"
-              element={
-                <AuthGuard>
-                  <RoomDetailsPage />
-                </AuthGuard>
-              }
-            />
-            <Route
-              path="/navigate"
-              element={
-                <AuthGuard>
-                  <NavigatePage />
-                </AuthGuard>
-              }
-            />
-            <Route
-              path="/camera-explore"
-              element={
-                <AuthGuard>
-                  <ExploreCameraPage />
-                </AuthGuard>
-              }
-            />
-            <Route
-              path="/tour"
-              element={
-                <AuthGuard>
-                  <VirtualTourPage />
-                </AuthGuard>
-              }
-            />
-            <Route
-              path="/qr"
-              element={
-                <AuthGuard>
-                  <QrCheckpointsPage />
-                </AuthGuard>
-              }
-            />
+            {/* Campus Maps & Wayfinding Routes (Dashboards remain strictly role-guarded) */}
+            <Route path="/home" element={<LandingPage />} />
+            <Route path="/campus" element={<CampusMapPage />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/explorer" element={<ExplorerPage />} />
+            <Route path="/indoor" element={<ExplorerPage />} />
+            <Route path="/search" element={<SearchPage />} />
+            <Route path="/floors" element={<FloorsPage />} />
+            <Route path="/departments" element={<DepartmentsPage />} />
+            <Route path="/rooms/:number" element={<RoomDetailsPage />} />
+            <Route path="/navigate" element={<NavigatePage />} />
+            <Route path="/camera-explore" element={<ExploreCameraPage />} />
+            <Route path="/tour" element={<VirtualTourPage />} />
+            <Route path="/qr" element={<QrCheckpointsPage />} />
             <Route path="/emergency" element={<EmergencyPage />} />
 
             {/* Role-Isolated Dashboards */}

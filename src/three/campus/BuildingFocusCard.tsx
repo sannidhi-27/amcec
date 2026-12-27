@@ -36,10 +36,22 @@ export const BuildingFocusCard: React.FC = () => {
   };
 
   const handleNavigateHere = () => {
-    // Set destination to entrance node
-    const entranceNodeId = `node_${building.id.replace(/-/g, '_')}_entry`;
-    setStartNodeId('node_north_gate', 'North Main Gate');
-    setDestinationRoomId(entranceNodeId, `${building.name} Entrance`);
+    const buildingToTargetRoom: Record<string, { id: string; label: string }> = {
+      'main-academic-block': { id: 'node_exit_north', label: 'Main Building Entrance' },
+      'admin-building': { id: 'node_entry_admin', label: 'Admin Block Entrance' },
+      'mechanical-building': { id: 'node_entry_mechanical', label: 'Mechanical Block' },
+      'boys-hostel': { id: 'node_entry_boys_hostel', label: "Boys' Hostel" },
+      'girls-hostel': { id: 'node_entry_girls_hostel', label: "Girls' Hostel" },
+      'student-center-canteen': { id: 'node_entry_canteen', label: 'Campus Canteen' },
+    };
+
+    const target = buildingToTargetRoom[building.id] || {
+      id: building.entryNodeId || 'node_exit_north',
+      label: `${building.name} Entrance`,
+    };
+
+    setStartNodeId('node_gate_north', 'AMC Main Gate');
+    setDestinationRoomId(target.id, target.label);
     navigate('/navigate');
   };
 

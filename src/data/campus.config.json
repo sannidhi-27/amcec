@@ -49,7 +49,7 @@
         "Laboratories",
         "Ganesha Shrine"
       ],
-      "imageUrl": "/campusnav-3d/amc_aerial.jpg"
+      "imageUrl": "./amc_aerial.jpg"
     },
     {
       "id": "mechanical-building",
@@ -81,7 +81,7 @@
         "CAD Labs",
         "Seminar Room"
       ],
-      "imageUrl": "/campusnav-3d/amc_campus_3d_map.jpg"
+      "imageUrl": "./amc_campus_3d_map.jpg"
     },
     {
       "id": "boys-hostel",
@@ -113,7 +113,7 @@
         "Study Lounges",
         "Mess Hall"
       ],
-      "imageUrl": "/campusnav-3d/amc_campus_3d_map.jpg"
+      "imageUrl": "./amc_campus_3d_map.jpg"
     },
     {
       "id": "girls-hostel",
@@ -145,7 +145,7 @@
         "Security Desk",
         "Recreation Hall"
       ],
-      "imageUrl": "/campusnav-3d/amc_campus_3d_map.jpg"
+      "imageUrl": "./amc_campus_3d_map.jpg"
     },
     {
       "id": "student-center-canteen",
@@ -177,7 +177,7 @@
         "Juice Bar",
         "Bakery"
       ],
-      "imageUrl": "/campusnav-3d/amc_campus_3d_map.jpg"
+      "imageUrl": "./amc_campus_3d_map.jpg"
     },
     {
       "id": "admin-building",
@@ -211,7 +211,7 @@
         "Boardroom",
         "Admissions Office"
       ],
-      "imageUrl": "/campusnav-3d/amc_campus_3d_map.jpg"
+      "imageUrl": "./amc_campus_3d_map.jpg"
     },
     {
       "id": "north-gate",
@@ -242,7 +242,7 @@
         "Visitor Checkpoint",
         "Security Post"
       ],
-      "imageUrl": "/campusnav-3d/amc_campus_3d_map.jpg"
+      "imageUrl": "./amc_campus_3d_map.jpg"
     },
     {
       "id": "sports-pavilion",
@@ -274,7 +274,7 @@
         "Outfield Track",
         "Pavilion"
       ],
-      "imageUrl": "/campusnav-3d/amc_campus_3d_map.jpg"
+      "imageUrl": "./amc_campus_3d_map.jpg"
     },
     {
       "id": "central-library",
@@ -305,7 +305,7 @@
         "Full Court Lines",
         "Dual Hoops"
       ],
-      "imageUrl": "/campusnav-3d/amc_campus_3d_map.jpg"
+      "imageUrl": "./amc_campus_3d_map.jpg"
     },
     {
       "id": "admin-management-college",
@@ -336,7 +336,7 @@
         "Event Stage",
         "Assembly Square"
       ],
-      "imageUrl": "/campusnav-3d/amc_campus_3d_map.jpg"
+      "imageUrl": "./amc_campus_3d_map.jpg"
     }
   ],
   "floors": [

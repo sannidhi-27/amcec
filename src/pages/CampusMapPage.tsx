@@ -18,6 +18,7 @@ import { CampusCanvas } from '../three/campus/CampusCanvas';
 import { BuildingFocusCard } from '../three/campus/BuildingFocusCard';
 import { CampusMinimap } from '../three/campus/CampusMinimap';
 import { RealPhotoReferenceWidget } from '../three/campus/RealPhotoReferenceWidget';
+import { LocationStatusBar } from '../components/location/LocationStatusBar';
 import { useCampusStore } from '../store/useCampusStore';
 import { useNavStore } from '../store/useNavStore';
 
@@ -153,12 +154,17 @@ export const CampusMapPage: React.FC = () => {
       {/* Building Detail Overlay Card */}
       <BuildingFocusCard />
 
+      {/* Live Location & GPS Proximity Bar */}
+      <div className="fixed bottom-16 right-4 left-4 lg:left-auto lg:w-[560px] z-30">
+        <LocationStatusBar compact />
+      </div>
+
       {/* Floating Bottom Status Bar with Keyboard Navigation Hints */}
       <div className="absolute bottom-4 left-4 right-4 md:right-auto z-20 pointer-events-none">
         <div className="inline-flex flex-wrap items-center gap-3 px-4 py-2 rounded-xl bg-[#050B1F]/85 backdrop-blur-md border border-cyan-500/20 text-xs font-mono text-gray-300 shadow-xl">
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-white font-bold">AMC Engineering College • AMC WAYFINDER</span>
+            <span className="text-white font-bold">AMC Engineering College • 12.8399° N, 77.5973° E</span>
           </div>
           <span className="text-gray-600">|</span>
           <span className="text-cyan-400 font-semibold">10 Campus Buildings</span>
