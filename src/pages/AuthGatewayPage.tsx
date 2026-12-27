@@ -21,7 +21,11 @@ import {
   QrCode,
 } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore';
-import { isFirebaseConfigured, missingFirebaseVars } from '../lib/firebase';
+import {
+  isFirebaseConfigured,
+  missingFirebaseVars,
+  checkFirebaseConnection,
+} from '../lib/firebase';
 import { PublicUserRole, validatePasswordStrength, validateRegistrationInput } from '../utils/validation';
 import { getDashboardPathForRole } from '../components/auth/AuthGuard';
 import { CampusQrCard } from '../components/qr/CampusQrCard';
@@ -82,6 +86,21 @@ export const AuthGatewayPage: React.FC<AuthGatewayPageProps> = ({
 
   const [formError, setFormError] = useState<string | null>(null);
   const [formInfo, setFormInfo] = useState<string | null>(null);
+  const [connState, setConnState] = useState<{
+    status: 'checking' | 'connected' | 'error';
+    reason?: string;
+  }>({ status: 'checking' });
+
+  const verifyBackend = () => {
+    setConnState({ status: 'checking' });
+    checkFirebaseConnection().then((res) => {
+      setConnState(res.ok ? { status: 'connected' } : { status: 'error', reason: res.reason });
+    });
+  };
+
+  useEffect(() => {
+    verifyBackend();
+  }, []);
 
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
@@ -311,19 +330,39 @@ export const AuthGatewayPage: React.FC<AuthGatewayPageProps> = ({
 
         <div className="lg:col-span-7">
           <div className="bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-6">
-            {(!isFirebaseConfigured || missingFirebaseVars.length > 0) && (
-              <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 text-xs space-y-1.5">
-                <div className="font-bold flex items-center gap-1.5">
-                  <AlertCircle className="w-4 h-4 text-amber-600" />
-                  <span>Firebase Backend Connection Required</span>
+            {connState.status !== 'connected' && (
+              <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="space-y-1">
+                  <div className="font-bold flex items-center gap-1.5">
+                    <AlertCircle className="w-4 h-4 text-amber-600" />
+                    <span>
+                      {connState.status === 'checking'
+                        ? 'Checking Firebase Backend Connection...'
+                        : 'Firebase Backend Connection Required'}
+                    </span>
+                  </div>
+                  <p>
+                    {missingFirebaseVars.length > 0 ? (
+                      <>
+                        Missing environment variable(s):{' '}
+                        <code className="font-mono font-bold bg-amber-100 px-1.5 py-0.5 rounded">
+                          {missingFirebaseVars.join(', ')}
+                        </code>
+                        . Set them in <code className="font-mono">.env</code> / GitHub Actions Variables (<code className="font-mono">vars.*</code>).
+                      </>
+                    ) : (
+                      connState.reason || 'Connecting to Cloud Firestore...'
+                    )}
+                  </p>
                 </div>
-                <p>
-                  Missing environment variable(s):{' '}
-                  <code className="font-mono font-bold bg-amber-100 px-1.5 py-0.5 rounded">
-                    {missingFirebaseVars.join(', ')}
-                  </code>
-                  . Configure them in <code className="font-mono">.env</code> (local) and GitHub Actions Variables (<code className="font-mono">vars.*</code>) without any fallback credentials.
-                </p>
+                <button
+                  type="button"
+                  onClick={verifyBackend}
+                  disabled={connState.status === 'checking'}
+                  className="px-3.5 py-2 rounded-xl bg-amber-900 hover:bg-amber-800 text-white font-bold text-xs shrink-0 self-start sm:self-center disabled:opacity-50"
+                >
+                  {connState.status === 'checking' ? 'Checking...' : 'Retry'}
+                </button>
               </div>
             )}
 

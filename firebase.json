@@ -6,12 +6,12 @@
   "hosting": [
     {
       "target": "user-portal",
-      "public": "dist",
+      "public": "dist-user",
       "ignore": ["firebase.json", "**/.*", "**/node_modules/**"]
     },
     {
       "target": "admin-portal",
-      "public": "admin-portal/dist",
+      "public": "dist-admin",
       "ignore": ["firebase.json", "**/.*", "**/node_modules/**"]
     }
   ]

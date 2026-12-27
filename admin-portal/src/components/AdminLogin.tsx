@@ -1,11 +1,16 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   signInWithEmailAndPassword,
   sendPasswordResetEmail,
   signOut,
 } from 'firebase/auth';
 import { ShieldAlert, Mail, Lock, Eye, EyeOff, AlertCircle, CheckCircle2, KeyRound } from 'lucide-react';
-import { auth, isFirebaseConfigured, missingFirebaseVars } from '../lib/firebase';
+import {
+  auth,
+  isFirebaseConfigured,
+  missingFirebaseVars,
+  checkFirebaseConnection,
+} from '../lib/firebase';
 import {
   AdminProfile,
   verifyAdminRecord,
@@ -25,6 +30,21 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onAdminVerified }) => {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [infoMsg, setInfoMsg] = useState<string | null>(null);
+  const [connState, setConnState] = useState<{
+    status: 'checking' | 'connected' | 'error';
+    reason?: string;
+  }>({ status: 'checking' });
+
+  const verifyBackend = () => {
+    setConnState({ status: 'checking' });
+    checkFirebaseConnection().then((res) => {
+      setConnState(res.ok ? { status: 'connected' } : { status: 'error', reason: res.reason });
+    });
+  };
+
+  useEffect(() => {
+    verifyBackend();
+  }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -114,12 +134,28 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onAdminVerified }) => {
           </p>
         </div>
 
-        {(!isFirebaseConfigured || missingFirebaseVars.length > 0) && (
-          <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-1">
-            <div className="font-bold">Missing Firebase Config in admin-portal/.env:</div>
-            <div className="font-mono font-semibold break-all">
-              {missingFirebaseVars.join(', ')}
+        {connState.status !== 'connected' && (
+          <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start justify-between gap-2">
+            <div className="space-y-1">
+              <div className="font-bold">
+                {connState.status === 'checking'
+                  ? 'Checking Firebase connection...'
+                  : 'Firebase Backend Connection Required'}
+              </div>
+              <div className="font-mono font-semibold break-all">
+                {missingFirebaseVars.length > 0
+                  ? `Missing: ${missingFirebaseVars.join(', ')}`
+                  : connState.reason}
+              </div>
             </div>
+            <button
+              type="button"
+              onClick={verifyBackend}
+              disabled={connState.status === 'checking'}
+              className="px-3 py-1.5 rounded-lg bg-amber-900 text-white font-bold text-[11px] shrink-0"
+            >
+              Retry
+            </button>
           </div>
         )}
 

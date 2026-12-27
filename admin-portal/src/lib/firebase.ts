@@ -1,6 +1,6 @@
 import { initializeApp, getApps, FirebaseApp } from 'firebase/app';
 import { getAuth, Auth } from 'firebase/auth';
-import { getFirestore, Firestore } from 'firebase/firestore';
+import { getFirestore, Firestore, doc, getDocFromServer } from 'firebase/firestore';
 
 export const REQUIRED_FIREBASE_ENV_VARS = [
   'VITE_FIREBASE_API_KEY',
@@ -51,6 +51,32 @@ if (isFirebaseConfigured) {
   app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
   auth = getAuth(app);
   db = getFirestore(app);
+}
+
+export async function checkFirebaseConnection(): Promise<{
+  ok: boolean;
+  reason?: string;
+}> {
+  if (!isFirebaseConfigured || !db || missingFirebaseVars.length > 0) {
+    return {
+      ok: false,
+      reason: `Missing env variable(s): ${missingFirebaseVars.join(', ')}`,
+    };
+  }
+  try {
+    await getDocFromServer(doc(db, 'qrCheckpoints', 'SITE-GATE-01'));
+    return { ok: true };
+  } catch (err: unknown) {
+    const code = (err as { code?: string })?.code || '';
+    const msg = (err as { message?: string })?.message || 'Unable to reach Firebase servers.';
+    if (code === 'permission-denied') {
+      return { ok: true };
+    }
+    return {
+      ok: false,
+      reason: code ? `${code}: ${msg}` : msg,
+    };
+  }
 }
 
 export { app, auth, db, firebaseConfig };
