@@ -130,13 +130,13 @@ describe('AMC WAYFINDER Navigation & Positioning System', () => {
 
   it('7) QR checkpoint parser and 4-language voice translations behave accurately', () => {
     const cp = QR_CHECKPOINTS[2];
-    const parsedUrl = parseCheckpointQrPayload(`https://sannidhi-27.github.io/amcec/#/checkpoint/${cp.id}`);
+    const parsedUrl = parseCheckpointQrPayload(`https://sannidhi-27.github.io/amcec/#/qr/${cp.nodeId}`);
     expect(parsedUrl.valid).toBe(true);
     expect(parsedUrl.nodeId).toBe(cp.nodeId);
 
-    const parsedQrNodeUrl = parseCheckpointQrPayload(`https://sannidhi-27.github.io/amcec/#/qr/${cp.nodeId}`);
-    expect(parsedQrNodeUrl.valid).toBe(true);
-    expect(parsedQrNodeUrl.checkpoint?.id).toBe(cp.id);
+    const parsedCpUrl = parseCheckpointQrPayload(`https://sannidhi-27.github.io/amcec/#/checkpoint/${cp.id}`);
+    expect(parsedCpUrl.valid).toBe(true);
+    expect(parsedCpUrl.checkpoint?.id).toBe(cp.id);
 
     const parsedCode = parseCheckpointQrPayload(`amcwayfinder:${cp.id}`);
     expect(parsedCode.checkpoint?.id).toBe(cp.id);

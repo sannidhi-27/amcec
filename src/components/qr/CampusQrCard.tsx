@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Download, Copy, Check, Printer, FileCode, QrCode, ExternalLink } from 'lucide-react';
-import { getPublicBaseUrl } from '../../data/qrCheckpoints';
+import { getPublicBaseUrl } from '../../lib/appUrl';
 import { generateQrPngDataUrl, generateQrSvgString } from '../../lib/qr/qrGenerator';
 
 interface CampusQrCardProps {

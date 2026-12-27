@@ -22,7 +22,7 @@ export const QrManagerSection: React.FC<QrManagerSectionProps> = ({
   const [feedback, setFeedback] = useState<string | null>(null);
 
   const buildUrl = (cp: AdminQrCheckpoint) =>
-    `${USER_PORTAL_URL}/#/checkpoint/${encodeURIComponent(cp.id)}`;
+    `${USER_PORTAL_URL}/#/qr/${encodeURIComponent(cp.nodeId)}`;
 
   useEffect(() => {
     let active = true;
@@ -142,7 +142,7 @@ export const QrManagerSection: React.FC<QrManagerSectionProps> = ({
         <div>
           <h2 className="text-lg font-extrabold text-[#0B173D]">QR Checkpoint Placards &amp; Posters</h2>
           <p className="text-xs text-slate-600">
-            All generated QR codes point to <code className="font-mono text-indigo-700">{USER_PORTAL_URL}/#/checkpoint/&lt;ID&gt;</code>
+            All generated QR codes point to <code className="font-mono text-indigo-700">{USER_PORTAL_URL}/#/qr/&lt;nodeId&gt;</code>
           </p>
         </div>
         <button

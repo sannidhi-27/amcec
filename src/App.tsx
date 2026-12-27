@@ -100,9 +100,9 @@ export default function App() {
             <Route path="/teacher/login" element={<TeacherLoginPage />} />
             <Route path="/visitor" element={<VisitorPage />} />
 
-            {/* QR cold-open hash routes (validate checkpoint & enforce sign-in before navigation) */}
+            {/* QR cold-open hash routes (validate checkpoint & enforce sign-in when Firebase is active) */}
+            <Route path="/qr/:checkpointId" element={<CheckpointLandingPage />} />
             <Route path="/checkpoint/:checkpointId" element={<CheckpointLandingPage />} />
-            <Route path="/qr/:nodeId" element={<CheckpointLandingPage />} />
 
             {/* Campus Maps & Wayfinding Routes (Dashboards remain strictly role-guarded) */}
             <Route path="/home" element={<LandingPage />} />

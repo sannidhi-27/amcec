@@ -9,8 +9,9 @@ import {
   PUBLIC_SITE_URL,
   buildCheckpointQrUrl,
   validateCheckpointId,
-  parseCheckpointQrPayload,
 } from '../../data/qrCheckpoints';
+import { DEPLOYED_APP_URL, getPublicBaseUrl } from '../appUrl';
+import { buildCheckpointUrl, parseCheckpointPayload } from './checkpoint';
 import { generateQrPngBuffer, generateQrSvgString } from './qrGenerator';
 
 function decodePngBufferWithJsQr(pngBuffer: Buffer): string | null {
@@ -33,15 +34,20 @@ describe('AMC WAYFINDER 3.0 Automated QR Verification Suite', () => {
     await initWasm(wasmBuf);
   });
 
-  it('C1.1) Public site QR PNG decodes identically at printed size (1200x1200) and downscaled phone-sim size (300x300)', async () => {
-    const png1200 = await generateQrPngBuffer(PUBLIC_SITE_URL, { size: 1200, errorCorrectionLevel: 'M', margin: 4 });
+  it('C1.1) Public site QR opens deployed site root, never localhost, and decodes at 1200px & 300px', async () => {
+    const publicUrl = getPublicBaseUrl();
+    expect(publicUrl).toBe(DEPLOYED_APP_URL);
+    expect(publicUrl.startsWith('https://sannidhi-27.github.io/amcec/')).toBe(true);
+    expect(publicUrl.toLowerCase()).not.toContain('localhost');
+
+    const png1200 = await generateQrPngBuffer(publicUrl, { size: 1200, errorCorrectionLevel: 'M', margin: 4 });
     const parsed1200 = PNG.sync.read(png1200);
     expect(parsed1200.width).toBeGreaterThanOrEqual(1200);
     expect(parsed1200.height).toBeGreaterThanOrEqual(1200);
-    expect(decodePngBufferWithJsQr(png1200)).toBe(PUBLIC_SITE_URL);
+    expect(decodePngBufferWithJsQr(png1200)).toBe(publicUrl);
 
-    const png300 = await generateQrPngBuffer(PUBLIC_SITE_URL, { size: 300, errorCorrectionLevel: 'M', margin: 4 });
-    expect(decodePngBufferWithJsQr(png300)).toBe(PUBLIC_SITE_URL);
+    const png300 = await generateQrPngBuffer(publicUrl, { size: 300, errorCorrectionLevel: 'M', margin: 4 });
+    expect(decodePngBufferWithJsQr(png300)).toBe(publicUrl);
   });
 
   it('C1.2) Public site QR vector SVG renders cleanly and decodes after rasterisation', async () => {
@@ -55,13 +61,22 @@ describe('AMC WAYFINDER 3.0 Automated QR Verification Suite', () => {
     expect(decoded).toBe(PUBLIC_SITE_URL);
   });
 
-  it('C2.1) Every ready checkpoint QR PNG decodes identically at 1200px & 300px and rasterised SVG', async () => {
+  it('C2.1) Every checkpoint URL starts with deployed address (#/qr/<nodeId>), round-trips parseCheckpointPayload, and decodes PNG/SVG', async () => {
     const readyCheckpoints = DEFAULT_QR_CHECKPOINTS.filter((cp) => cp.status === 'ready' && cp.enabled);
     expect(readyCheckpoints.length).toBeGreaterThanOrEqual(10);
 
     for (const cp of readyCheckpoints) {
       const expectedUrl = buildCheckpointQrUrl(cp);
-      expect(expectedUrl).toBe(`${PUBLIC_SITE_URL}#/checkpoint/${cp.id}`);
+      const fromHelper = buildCheckpointUrl(cp.nodeId);
+      expect(expectedUrl).toBe(fromHelper);
+      expect(expectedUrl.startsWith('https://sannidhi-27.github.io/amcec/')).toBe(true);
+      expect(expectedUrl).toBe(`${PUBLIC_SITE_URL}#/qr/${cp.nodeId}`);
+      expect(expectedUrl.toLowerCase()).not.toContain('localhost');
+
+      const parsed = parseCheckpointPayload(expectedUrl);
+      expect(parsed.valid).toBe(true);
+      expect(parsed.nodeId).toBe(cp.nodeId);
+      expect(parsed.checkpoint?.id).toBe(cp.id);
 
       const png1200 = await generateQrPngBuffer(expectedUrl, { size: 1200, errorCorrectionLevel: 'M', margin: 4 });
       expect(decodePngBufferWithJsQr(png1200)).toBe(expectedUrl);
@@ -69,7 +84,6 @@ describe('AMC WAYFINDER 3.0 Automated QR Verification Suite', () => {
       const png300 = await generateQrPngBuffer(expectedUrl, { size: 300, errorCorrectionLevel: 'M', margin: 4 });
       expect(decodePngBufferWithJsQr(png300)).toBe(expectedUrl);
 
-      // Rasterise SVG for first 3 checkpoints to keep test crisp & thorough
       if (readyCheckpoints.indexOf(cp) < 3) {
         const svg = await generateQrSvgString(expectedUrl);
         const resvg = new Resvg(svg, { fitTo: { mode: 'width', value: 500 } });
@@ -86,7 +100,6 @@ describe('AMC WAYFINDER 3.0 Automated QR Verification Suite', () => {
     const pending = validateCheckpointId('GF-003-PENDING');
     expect(pending.valid).toBe(false);
 
-    // Disabled checkpoint rejection
     const modifiedRegistry = DEFAULT_QR_CHECKPOINTS.map((c) =>
       c.id === 'GF-ENT-01' ? { ...c, enabled: false } : c
     );
@@ -94,8 +107,7 @@ describe('AMC WAYFINDER 3.0 Automated QR Verification Suite', () => {
     expect(disabledRes.valid).toBe(false);
     expect(disabledRes.reason).toContain('disabled');
 
-    // Public-site QR must NEVER set indoor position
-    const rootQrParse = parseCheckpointQrPayload(PUBLIC_SITE_URL);
+    const rootQrParse = parseCheckpointPayload(PUBLIC_SITE_URL);
     expect(rootQrParse.valid).toBe(false);
     expect(rootQrParse.nodeId).toBeUndefined();
   });

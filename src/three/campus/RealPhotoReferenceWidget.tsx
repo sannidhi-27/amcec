@@ -221,8 +221,8 @@ export const RealPhotoReferenceWidget: React.FC = () => {
             onError={(e) => {
               (e.target as HTMLImageElement).src =
                 activeTab === '3d_map'
-                  ? '/campusnav-3d/amc_campus_3d_map.jpg'
-                  : '/campusnav-3d/amc_aerial.jpg';
+                  ? './amc_campus_3d_map.jpg'
+                  : './amc_aerial.jpg';
             }}
           />
 

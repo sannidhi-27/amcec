@@ -1,3 +1,5 @@
+import { DEPLOYED_APP_URL, getPublicBaseUrl } from '../lib/appUrl';
+
 export interface QrCheckpoint {
   id: string; // Short opaque unique ID (e.g. GF-ENT-01, F1-STR-L)
   nodeId: string;
@@ -12,7 +14,7 @@ export interface QrCheckpoint {
   enabled: boolean;
 }
 
-export const PUBLIC_SITE_URL = 'https://sannidhi-27.github.io/amcec/';
+export const PUBLIC_SITE_URL = DEPLOYED_APP_URL;
 
 export const DEFAULT_QR_CHECKPOINTS: QrCheckpoint[] = [
   {
@@ -246,15 +248,11 @@ export function saveRegisteredCheckpoints(list: QrCheckpoint[]): void {
 
 export const QR_CHECKPOINTS = DEFAULT_QR_CHECKPOINTS;
 
-export function getPublicBaseUrl(): string {
-  const envUrl = (import.meta.env.VITE_PUBLIC_URL as string | undefined)?.trim();
-  if (envUrl) return envUrl.endsWith('/') ? envUrl : `${envUrl}/`;
-  return PUBLIC_SITE_URL;
-}
+export { getPublicBaseUrl };
 
 export function buildCheckpointQrUrl(checkpoint: QrCheckpoint): string {
   const base = getPublicBaseUrl().replace(/\/+$/, '');
-  return `${base}/#/checkpoint/${encodeURIComponent(checkpoint.id)}`;
+  return `${base}/#/qr/${encodeURIComponent(checkpoint.nodeId)}`;
 }
 
 export function validateCheckpointId(

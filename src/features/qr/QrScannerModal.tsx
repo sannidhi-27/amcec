@@ -11,13 +11,20 @@ import {
   ExternalLink,
   Upload,
   ShieldCheck,
+  Compass,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useNavStore } from '../../store/useNavStore';
 import { useVisitorStore } from '../../store/useVisitorStore';
 import { useAuthStore } from '../../store/useAuthStore';
+import { isFirebaseConfigured } from '../../lib/firebase';
 import { nodes } from '../../data/building';
-import { getRegisteredCheckpoints, parseCheckpointQrPayload, QrCheckpoint } from '../../data/qrCheckpoints';
+import {
+  getRegisteredCheckpoints,
+  parseCheckpointQrPayload,
+  getPublicBaseUrl,
+  QrCheckpoint,
+} from '../../data/qrCheckpoints';
 import { fetchLiveCheckpoints } from '../../services/firestoreTelemetry';
 
 interface QrScannerModalProps {
@@ -29,20 +36,24 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({ isOpen, onClose 
   const navigate = useNavigate();
   const { setStartNodeId, setSelectedFloor } = useNavStore();
   const recordCheckpointScan = useVisitorStore((s) => s.recordCheckpointScan);
-
   const { user, isAuthenticated } = useAuthStore();
+
   const [cameraActive, setCameraActive] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [isPublicCampusQr, setIsPublicCampusQr] = useState(false);
   const [scannedResult, setScannedResult] = useState<string | null>(null);
   const [manualId, setManualId] = useState('');
   const [registry, setRegistry] = useState<QrCheckpoint[]>(() => getRegisteredCheckpoints());
   const scannerRef = useRef<Html5Qrcode | null>(null);
+  const processingRef = useRef(false);
 
   useEffect(() => {
     if (isOpen) {
+      processingRef.current = false;
       fetchLiveCheckpoints().then(setRegistry);
     }
   }, [isOpen, isAuthenticated]);
+
   const isSecure =
     typeof window !== 'undefined' &&
     (window.location.protocol === 'https:' ||
@@ -54,45 +65,53 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({ isOpen, onClose 
       stopCamera();
       setScannedResult(null);
       setErrorMsg(null);
+      setIsPublicCampusQr(false);
+      processingRef.current = false;
     }
   }, [isOpen]);
 
   const startCamera = async () => {
     setErrorMsg(null);
+    setIsPublicCampusQr(false);
     if (!isSecure) {
       setErrorMsg('Camera QR scanning requires HTTPS. Please upload a QR photo or type the checkpoint ID below.');
       return;
     }
 
-    try {
-      const html5QrCode = new Html5Qrcode('qr-reader');
-      scannerRef.current = html5QrCode;
-      setCameraActive(true);
+    setCameraActive(true);
+    // Allow React to reveal the #qr-reader container before Html5Qrcode initializes
+    setTimeout(async () => {
+      try {
+        const html5QrCode = new Html5Qrcode('qr-reader');
+        scannerRef.current = html5QrCode;
 
-      await html5QrCode.start(
-        { facingMode: 'environment' }, // Prefer rear camera
-        {
-          fps: 10,
-          qrbox: { width: 240, height: 240 },
-        },
-        (decodedText) => {
-          handleQrResult(decodedText);
-        },
-        () => {}
-      );
-    } catch (err) {
-      console.warn('QR camera error:', err);
-      setErrorMsg(
-        'Camera permission was denied or unavailable on this device. Use "Upload QR Image" or enter the checkpoint ID manually below.'
-      );
-      setCameraActive(false);
-    }
+        await html5QrCode.start(
+          { facingMode: 'environment' },
+          {
+            fps: 10,
+            qrbox: { width: 220, height: 220 },
+          },
+          (decodedText) => {
+            handleQrResult(decodedText);
+          },
+          () => {}
+        );
+      } catch (err) {
+        console.warn('QR camera error:', err);
+        setErrorMsg(
+          'Camera permission was denied or unavailable on this device. Use "Upload QR Image" or enter the checkpoint ID manually below.'
+        );
+        setCameraActive(false);
+      }
+    }, 60);
   };
 
   const stopCamera = async () => {
-    if (scannerRef.current && scannerRef.current.isScanning) {
+    if (scannerRef.current) {
       try {
-        await scannerRef.current.stop();
+        if (scannerRef.current.isScanning) {
+          await scannerRef.current.stop();
+        }
         scannerRef.current.clear();
       } catch (e) {
         console.warn('Error stopping scanner:', e);
@@ -101,28 +120,58 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({ isOpen, onClose 
     setCameraActive(false);
   };
 
+  const decodeFileViaImageElement = (file: File): Promise<ImageData> =>
+    new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth || img.width;
+        canvas.height = img.naturalHeight || img.height;
+        const ctx = canvas.getContext('2d');
+        URL.revokeObjectURL(url);
+        if (!ctx) return reject(new Error('No 2D canvas context'));
+        ctx.drawImage(img, 0, 0);
+        resolve(ctx.getImageData(0, 0, canvas.width, canvas.height));
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error('Could not load QR image'));
+      };
+      img.src = url;
+    });
+
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
     setErrorMsg(null);
+    setIsPublicCampusQr(false);
+    processingRef.current = false;
 
     try {
-      const bitmap = await createImageBitmap(file);
-      const canvas = document.createElement('canvas');
-      canvas.width = bitmap.width;
-      canvas.height = bitmap.height;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) {
-        setErrorMsg('Unable to process uploaded image.');
-        return;
+      let imgData: ImageData;
+      if (typeof createImageBitmap === 'function') {
+        const bitmap = await createImageBitmap(file);
+        const canvas = document.createElement('canvas');
+        canvas.width = bitmap.width;
+        canvas.height = bitmap.height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          setErrorMsg('Unable to process uploaded image.');
+          return;
+        }
+        ctx.drawImage(bitmap, 0, 0);
+        imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      } else {
+        imgData = await decodeFileViaImageElement(file);
       }
-      ctx.drawImage(bitmap, 0, 0);
-      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+
       const decoded = jsQR(imgData.data, imgData.width, imgData.height);
       if (decoded?.data) {
-        handleQrResult(decoded.data);
+        await handleQrResult(decoded.data);
       } else {
-        setErrorMsg('Could not detect a valid QR code in the uploaded image. Try a clearer photo or type the Checkpoint ID.');
+        setErrorMsg('Could not detect a valid QR code in that image. Try a clearer crop or enter the Checkpoint ID below.');
       }
     } catch {
       setErrorMsg('Failed to read image file for QR decoding.');
@@ -130,6 +179,23 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({ isOpen, onClose 
   };
 
   const handleQrResult = async (rawText: string) => {
+    if (processingRef.current) return;
+
+    const normalized = rawText.trim().replace(/\/+$/, '').toLowerCase();
+    const publicBase = getPublicBaseUrl().replace(/\/+$/, '').toLowerCase();
+    if (
+      normalized === publicBase ||
+      normalized === `${publicBase}/#` ||
+      normalized === `${publicBase}/#/`
+    ) {
+      setIsPublicCampusQr(true);
+      setErrorMsg(
+        'Detected Public Campus Website QR. Public site QRs launch the portal and do not lock an indoor room position — select a floor checkpoint QR placard inside the building, or open the Campus Overview below.'
+      );
+      await stopCamera();
+      return;
+    }
+
     const parsed = parseCheckpointQrPayload(rawText, registry);
     if (!parsed.valid || !parsed.nodeId || !parsed.checkpoint) {
       setErrorMsg(parsed.reason || 'Invalid or disabled checkpoint QR.');
@@ -142,8 +208,10 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({ isOpen, onClose 
       return;
     }
 
-    // Never bypass auth via QR code
-    if (!isAuthenticated || !user) {
+    processingRef.current = true;
+
+    // Enforce authentication gate when Firebase is active
+    if (isFirebaseConfigured && (!isAuthenticated || !user)) {
       sessionStorage.setItem('amc_pending_qr_checkpoint', parsed.checkpoint.id);
       await stopCamera();
       onClose();
@@ -159,7 +227,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({ isOpen, onClose 
     setTimeout(() => {
       onClose();
       navigate('/navigate');
-    }, 1000);
+    }, 900);
   };
 
   if (!isOpen) return null;
@@ -189,23 +257,26 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({ isOpen, onClose 
           </button>
         </div>
 
-        {/* Permission explanation */}
         <div className="p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 flex items-start gap-2">
           <ShieldCheck className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
           <span>
-            Camera video is decoded locally on your device strictly to read wall/floor checkpoint QR codes. Public campus entry QRs cannot set your indoor room location.
+            Camera video is decoded locally on your device to read wall/floor checkpoint QR codes. Public website QRs open the portal only and do not set an indoor room position.
           </span>
         </div>
 
         {/* Viewfinder */}
-        <div className="relative aspect-[4/3] w-full rounded-xl bg-[#0B173D] border border-slate-200 overflow-hidden flex flex-col items-center justify-center">
-          <div id="qr-reader" className="w-full h-full" />
+        <div className="relative aspect-[4/3] w-full rounded-xl bg-[#0B173D] border border-slate-200 overflow-hidden">
+          <div id="qr-reader" className={cameraActive ? 'w-full h-full' : 'hidden'} />
 
           {!cameraActive && !scannedResult && (
-            <div className="text-center p-6 space-y-3">
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 space-y-3">
               <Camera className="w-10 h-10 text-blue-300 mx-auto" />
+              <div className="text-xs text-blue-100">
+                Point your rear camera at an AMC checkpoint QR placard or upload a QR photo
+              </div>
               <div className="flex flex-wrap justify-center gap-2">
                 <button
+                  type="button"
                   onClick={startCamera}
                   className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 text-white font-bold text-xs shadow-lg"
                 >
@@ -220,6 +291,16 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({ isOpen, onClose 
             </div>
           )}
 
+          {cameraActive && !scannedResult && (
+            <button
+              type="button"
+              onClick={stopCamera}
+              className="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold shadow-lg"
+            >
+              Stop Camera
+            </button>
+          )}
+
           {scannedResult && (
             <div className="absolute inset-0 bg-[#0B173D]/95 flex flex-col items-center justify-center p-4 text-center space-y-2">
               <CheckCircle2 className="w-12 h-12 text-emerald-400 animate-bounce" />
@@ -232,13 +313,28 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({ isOpen, onClose 
         </div>
 
         {errorMsg && (
-          <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-mono text-amber-800 flex items-start gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
-            <span>{errorMsg}</span>
+          <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-mono text-amber-900 space-y-2">
+            <div className="flex items-start gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
+              <span>{errorMsg}</span>
+            </div>
+            {isPublicCampusQr && (
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  navigate('/campus');
+                }}
+                className="px-3 py-1.5 rounded-lg bg-[#0B173D] text-white text-xs font-bold inline-flex items-center gap-1.5"
+              >
+                <Compass className="w-3.5 h-3.5 text-cyan-300" />
+                <span>Open 3D Campus Overview</span>
+              </button>
+            )}
           </div>
         )}
 
-        {/* Fallback: Type Checkpoint ID or choose verified checkpoint */}
+        {/* Manual Checkpoint ID & Quick Placard Picker */}
         <div className="pt-2 border-t border-slate-100 space-y-2.5">
           <div className="flex items-center justify-between text-[11px] font-mono text-slate-600">
             <span className="flex items-center gap-1 font-semibold">
@@ -246,6 +342,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({ isOpen, onClose 
               TYPE CHECKPOINT ID OR PICK VERIFIED LANDMARK:
             </span>
             <button
+              type="button"
               onClick={() => {
                 onClose();
                 navigate('/qr');
@@ -285,6 +382,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({ isOpen, onClose 
               .slice(0, 6)
               .map((cp) => (
                 <button
+                  type="button"
                   key={cp.id}
                   onClick={() => handleQrResult(cp.id)}
                   className="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 text-[10px] font-semibold truncate text-left"

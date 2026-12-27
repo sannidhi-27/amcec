@@ -17,7 +17,7 @@ import {
   updateDoc,
   serverTimestamp,
 } from 'firebase/firestore';
-import { auth, db, isFirebaseConfigured } from '../lib/firebase';
+import { auth, db, isFirebaseConfigured, missingFirebaseVars } from '../lib/firebase';
 import { User, UserRole } from '../data/types';
 import {
   PublicUserRole,
@@ -156,8 +156,7 @@ class FirebaseAuthService {
     if (!isFirebaseConfigured || !auth || !db) {
       return {
         success: false,
-        error:
-          'Firebase Authentication is not connected yet. Configure VITE_FIREBASE_* variables from your Firebase project to enable live accounts.',
+        error: `Firebase Authentication is not connected. Missing env variable(s): ${missingFirebaseVars.join(', ')}.`,
       };
     }
 
@@ -226,8 +225,7 @@ class FirebaseAuthService {
     if (!isFirebaseConfigured || !auth || !db) {
       return {
         success: false,
-        error:
-          'Firebase Authentication is not connected yet. Configure VITE_FIREBASE_* variables from your Firebase project to sign in.',
+        error: `Firebase Authentication is not connected. Missing env variable(s): ${missingFirebaseVars.join(', ')}.`,
       };
     }
 

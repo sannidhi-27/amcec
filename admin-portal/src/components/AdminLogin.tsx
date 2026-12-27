@@ -5,7 +5,7 @@ import {
   signOut,
 } from 'firebase/auth';
 import { ShieldAlert, Mail, Lock, Eye, EyeOff, AlertCircle, CheckCircle2, KeyRound } from 'lucide-react';
-import { auth, isFirebaseConfigured } from '../lib/firebase';
+import { auth, isFirebaseConfigured, missingFirebaseVars } from '../lib/firebase';
 import {
   AdminProfile,
   verifyAdminRecord,
@@ -114,9 +114,12 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onAdminVerified }) => {
           </p>
         </div>
 
-        {!isFirebaseConfigured && (
-          <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs">
-            Configure shared Firebase project keys (<code className="font-mono">VITE_FIREBASE_*</code>) in <code className="font-mono">admin-portal/.env</code> to load live Website 1 student, faculty, visitor, and navigation records.
+        {(!isFirebaseConfigured || missingFirebaseVars.length > 0) && (
+          <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-1">
+            <div className="font-bold">Missing Firebase Config in admin-portal/.env:</div>
+            <div className="font-mono font-semibold break-all">
+              {missingFirebaseVars.join(', ')}
+            </div>
           </div>
         )}
 

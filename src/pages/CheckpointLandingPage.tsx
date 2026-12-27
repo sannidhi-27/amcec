@@ -19,6 +19,7 @@ import {
   QrCheckpoint,
 } from '../data/qrCheckpoints';
 import { fetchLiveCheckpoints, logQrScan } from '../services/firestoreTelemetry';
+import { isFirebaseConfigured } from '../lib/firebase';
 import { roomsList, nodes } from '../data/building';
 import { useNavStore } from '../store/useNavStore';
 import { useAuthStore } from '../store/useAuthStore';
@@ -53,7 +54,7 @@ export const CheckpointLandingPage: React.FC = () => {
     };
   }, [isAuthenticated]);
 
-  const validation = useMemo(() => {
+  const validation = useMemo<{ valid: boolean; checkpoint?: QrCheckpoint; reason?: string }>(() => {
     if (!rawLookup) {
       return { valid: false, reason: 'No checkpoint identifier provided in QR URL.' };
     }
@@ -65,6 +66,33 @@ export const CheckpointLandingPage: React.FC = () => {
     if (byNode) {
       return validateCheckpointId(byNode.id, registry);
     }
+
+    // Resolve any valid indoor room doorNodeId (e.g. /#/qr/door_room_004_f0_2)
+    const mappedNode = nodes[rawLookup];
+    if (mappedNode) {
+      const linkedRoom = roomsList.find((r) => r.doorNodeId === mappedNode.id);
+      const roomLabel = linkedRoom
+        ? `Room ${linkedRoom.number} — ${linkedRoom.name}`
+        : mappedNode.name || mappedNode.id;
+      const fLabel = mappedNode.floor === 0 ? 'Ground Floor' : `Floor ${mappedNode.floor}`;
+      return {
+        valid: true,
+        checkpoint: {
+          id: mappedNode.id,
+          nodeId: mappedNode.id,
+          label: roomLabel,
+          shortLabel: linkedRoom ? `Room ${linkedRoom.number}` : roomLabel,
+          floor: mappedNode.floor,
+          floorLabel: fLabel,
+          zone: 'corridor',
+          description: `Verified indoor room node (${mappedNode.id}) on ${fLabel}.`,
+          arHeadingDeg: 0,
+          status: 'ready',
+          enabled: true,
+        },
+      };
+    }
+
     return direct;
   }, [rawLookup, registry]);
 
@@ -90,7 +118,9 @@ export const CheckpointLandingPage: React.FC = () => {
   };
 
   const handleStartNavigation = async () => {
-    if (!validation.valid || !validation.checkpoint || !user) return;
+    if (!validation.valid || !validation.checkpoint) return;
+    if (isFirebaseConfigured && !user) return;
+
     const cp = validation.checkpoint;
     const targetRoom = roomsList.find((r) => r.id === selectedDestId) || roomsList[0];
 
@@ -99,21 +129,23 @@ export const CheckpointLandingPage: React.FC = () => {
     setDestinationRoomId(targetRoom.id, targetRoom.number);
     setCameraViewMode('2d-plan');
 
-    const normalizedRole =
-      user.role === 'teacher'
-        ? 'faculty'
-        : user.role === 'student' || user.role === 'faculty' || user.role === 'visitor'
-        ? user.role
-        : 'visitor';
+    if (user) {
+      const normalizedRole =
+        user.role === 'teacher'
+          ? 'faculty'
+          : user.role === 'student' || user.role === 'faculty' || user.role === 'visitor'
+          ? user.role
+          : 'visitor';
 
-    await logQrScan({
-      uid: user.id,
-      checkpointId: cp.id,
-      nodeId: cp.nodeId,
-      label: cp.label,
-      floor: cp.floor,
-      role: normalizedRole,
-    });
+      await logQrScan({
+        uid: user.id,
+        checkpointId: cp.id,
+        nodeId: cp.nodeId,
+        label: cp.label,
+        floor: cp.floor,
+        role: normalizedRole,
+      });
+    }
 
     navigate('/navigate');
   };
@@ -155,8 +187,8 @@ export const CheckpointLandingPage: React.FC = () => {
 
   const cp = validation.checkpoint;
 
-  // Enforce authentication: QR must NEVER bypass sign-in or role permissions
-  if (!isAuthenticated || !user) {
+  // Enforce authentication when Firebase Auth is connected; if Firebase isn't configured yet, allow public route preview from this checkpoint
+  if (isFirebaseConfigured && (!isAuthenticated || !user)) {
     return (
       <div className="min-h-[calc(100vh-80px)] bg-[#050B1F] text-slate-100 py-10 px-4 flex items-center justify-center">
         <div className="max-w-lg w-full bg-white text-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-2xl space-y-5">
@@ -227,7 +259,10 @@ export const CheckpointLandingPage: React.FC = () => {
             </h1>
             <div className="text-xs font-mono text-blue-700 font-semibold mt-0.5 flex items-center gap-1">
               <MapPin className="w-3.5 h-3.5" />
-              <span>{cp.floorLabel} • Signed in as {user.name} ({user.role})</span>
+              <span>
+                {cp.floorLabel}
+                {user ? ` • Signed in as ${user.name} (${user.role})` : ' • Verified Indoor Placard'}
+              </span>
             </div>
             <p className="text-xs text-slate-600 mt-1">{cp.description}</p>
           </div>

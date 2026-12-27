@@ -122,7 +122,7 @@ export const QrCheckpointsPage: React.FC = () => {
               Campus Entry & Indoor Checkpoint QR System
             </h1>
             <p className="text-sm text-slate-300 mt-1 max-w-2xl">
-              Public QR launches the web app. Indoor checkpoint QRs lock verified coordinates via GitHub Pages-compatible hash links (<code className="text-cyan-300">#/checkpoint/&lt;ID&gt;</code>).
+              Public QR launches the site root (<code className="text-cyan-300">https://sannidhi-27.github.io/amcec/</code>). Room &amp; indoor checkpoint QRs lock verified coordinates via GitHub Pages-compatible hash links (<code className="text-cyan-300">#/qr/&lt;nodeId&gt;</code>).
             </p>
           </div>
 
@@ -258,7 +258,7 @@ export const QrCheckpointsPage: React.FC = () => {
                         <span>Poster</span>
                       </button>
                       <Link
-                        to={`/checkpoint/${cp.id}`}
+                        to={`/qr/${cp.nodeId}`}
                         className="py-1.5 px-2.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold border border-blue-200"
                       >
                         Open

@@ -21,7 +21,7 @@ import {
   QrCode,
 } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore';
-import { isFirebaseConfigured } from '../lib/firebase';
+import { isFirebaseConfigured, missingFirebaseVars } from '../lib/firebase';
 import { PublicUserRole, validatePasswordStrength, validateRegistrationInput } from '../utils/validation';
 import { getDashboardPathForRole } from '../components/auth/AuthGuard';
 import { CampusQrCard } from '../components/qr/CampusQrCard';
@@ -311,14 +311,18 @@ export const AuthGatewayPage: React.FC<AuthGatewayPageProps> = ({
 
         <div className="lg:col-span-7">
           <div className="bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-6">
-            {!isFirebaseConfigured && (
-              <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 text-xs space-y-1">
+            {(!isFirebaseConfigured || missingFirebaseVars.length > 0) && (
+              <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 text-xs space-y-1.5">
                 <div className="font-bold flex items-center gap-1.5">
                   <AlertCircle className="w-4 h-4 text-amber-600" />
                   <span>Firebase Backend Connection Required</span>
                 </div>
                 <p>
-                  This build does not have your Firebase Web App credentials loaded yet. Add <code className="font-mono bg-amber-100 px-1 rounded">VITE_FIREBASE_*</code> keys in <code className="font-mono">.env</code> (and complete Firebase CLI sign-in) so live Student, Faculty, Visitor, and Admin data can sync.
+                  Missing environment variable(s):{' '}
+                  <code className="font-mono font-bold bg-amber-100 px-1.5 py-0.5 rounded">
+                    {missingFirebaseVars.join(', ')}
+                  </code>
+                  . Configure them in <code className="font-mono">.env</code> (local) and GitHub Actions Variables (<code className="font-mono">vars.*</code>) without any fallback credentials.
                 </p>
               </div>
             )}

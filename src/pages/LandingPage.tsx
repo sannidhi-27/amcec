@@ -478,9 +478,8 @@ export const LandingPage: React.FC = () => {
       {/* Scan to Explore AMC Campus (QR Code Section) */}
       <section className="py-10 px-4 lg:px-8 max-w-7xl mx-auto border-t border-cyan/15">
         <CampusQrCard 
-          targetPath="campus"
           title="Scan to Explore AMC Campus in 3D"
-          description="Open your smartphone camera to explore the interactive 3D digital twin of AMC Engineering College and navigate indoors across all 7 floors with zero app install."
+          description="Open your smartphone camera to visit the deployed AMC WAYFINDER platform and navigate across campus and all 7 floors with zero app install."
         />
       </section>
 

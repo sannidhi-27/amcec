@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { 
   Navigation, 
@@ -11,10 +11,14 @@ import {
   Building2,
   Users,
   Compass,
-  CornerDownRight
+  CornerDownRight,
+  QrCode,
+  Download
 } from 'lucide-react';
 import { getRoomByNumber, getRoomsByFloor } from '../data/building';
 import { useNavStore } from '../store/useNavStore';
+import { buildCheckpointUrl } from '../lib/qr/checkpoint';
+import { generateQrPngDataUrl } from '../lib/qr/qrGenerator';
 
 export const RoomDetailsPage: React.FC = () => {
   const { number } = useParams<{ number: string }>();
@@ -29,6 +33,21 @@ export const RoomDetailsPage: React.FC = () => {
 
   const roomNumber = number ? decodeURIComponent(number) : '';
   const room = getRoomByNumber(roomNumber);
+  const [roomQrPng, setRoomQrPng] = useState('');
+  const roomQrUrl = room ? buildCheckpointUrl(room.doorNodeId) : '';
+
+  useEffect(() => {
+    if (!roomQrUrl) return;
+    let active = true;
+    generateQrPngDataUrl(roomQrUrl, { size: 1200, errorCorrectionLevel: 'M', margin: 4 }).then(
+      (url) => {
+        if (active) setRoomQrPng(url);
+      }
+    );
+    return () => {
+      active = false;
+    };
+  }, [roomQrUrl]);
 
   if (!room) {
     return (
@@ -196,6 +215,37 @@ export const RoomDetailsPage: React.FC = () => {
               {room.accessible ? '100% Accessible' : 'Stairs Only'}
             </div>
           </div>
+        </div>
+
+        {/* Official Room Checkpoint QR Code (#/qr/<nodeId>) */}
+        <div className="pt-4 border-t border-cyan/15 flex flex-col sm:flex-row items-center gap-4 bg-white text-slate-900 p-4 rounded-2xl">
+          <div className="p-2 bg-white border border-slate-200 rounded-xl shrink-0">
+            {roomQrPng ? (
+              <img src={roomQrPng} alt={`QR for Room ${room.number}`} className="w-24 h-24 object-contain" />
+            ) : (
+              <div className="w-24 h-24 flex items-center justify-center text-[10px] font-mono text-slate-400">
+                QR...
+              </div>
+            )}
+          </div>
+          <div className="flex-1 text-center sm:text-left space-y-1">
+            <div className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-indigo-700 uppercase">
+              <QrCode className="w-3.5 h-3.5" /> Official Door QR Placard
+            </div>
+            <div className="font-heading font-bold text-sm text-[#0B173D]">
+              Room {room.number} Door Node ({room.doorNodeId})
+            </div>
+            <div className="text-[11px] font-mono text-blue-700 break-all">{roomQrUrl}</div>
+          </div>
+          {roomQrPng && (
+            <a
+              href={roomQrPng}
+              download={`amc-room-${room.number}-qr.png`}
+              className="px-3.5 py-2 rounded-xl bg-[#0B173D] text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0"
+            >
+              <Download className="w-3.5 h-3.5" /> Download PNG
+            </a>
+          )}
         </div>
       </div>
 
